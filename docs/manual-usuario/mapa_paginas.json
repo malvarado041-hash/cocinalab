@@ -1,0 +1,248 @@
+[
+  {
+    "pagina": 4,
+    "rol": "Uso común",
+    "titulo": "Entrar y recuperar el acceso",
+    "captura": "acceso"
+  },
+  {
+    "pagina": 5,
+    "rol": "Uso común",
+    "titulo": "Navegar en computadora y móvil",
+    "captura": "navegacion-menu"
+  },
+  {
+    "pagina": 6,
+    "rol": "Uso común",
+    "titulo": "Actualizar mi cuenta",
+    "captura": "mesero-perfil"
+  },
+  {
+    "pagina": 7,
+    "rol": "Uso común",
+    "titulo": "Registrar asistencia y completar tareas",
+    "captura": "mesero-asistencia"
+  },
+  {
+    "pagina": 8,
+    "rol": "Mesero",
+    "titulo": "Comenzar el turno y revisar mis cuentas",
+    "captura": "mesero-inicio"
+  },
+  {
+    "pagina": 9,
+    "rol": "Mesero",
+    "titulo": "Abrir una mesa y registrar el pedido",
+    "captura": "mesero-nueva-cuenta"
+  },
+  {
+    "pagina": 10,
+    "rol": "Mesero",
+    "titulo": "Enviar servir y agregar nuevas rondas",
+    "captura": "mesero-cuenta"
+  },
+  {
+    "pagina": 11,
+    "rol": "Mesero",
+    "titulo": "Reservas espera y limpieza de mesas",
+    "captura": "mesero-salon"
+  },
+  {
+    "pagina": 12,
+    "rol": "Mesero",
+    "titulo": "Clientes y pedidos para recoger o repartir",
+    "captura": "mesero-clientes"
+  },
+  {
+    "pagina": 13,
+    "rol": "Cocinero",
+    "titulo": "Trabajar pedidos por estación",
+    "captura": "cocina-pedidos"
+  },
+  {
+    "pagina": 14,
+    "rol": "Cocinero",
+    "titulo": "Consultar fichas y alérgenos",
+    "captura": "cocina-fichas"
+  },
+  {
+    "pagina": 15,
+    "rol": "Cocinero",
+    "titulo": "Registrar producción por lote",
+    "captura": "cocina-produccion"
+  },
+  {
+    "pagina": 16,
+    "rol": "Cocinero",
+    "titulo": "Temperaturas incidencias y tareas",
+    "captura": "cocina-mantenimiento"
+  },
+  {
+    "pagina": 17,
+    "rol": "Capitán",
+    "titulo": "Supervisar salón reservas y plano",
+    "captura": "capitan-salon"
+  },
+  {
+    "pagina": 18,
+    "rol": "Capitán",
+    "titulo": "Asignar mesas y autorizar cancelaciones",
+    "captura": "capitan-mesas"
+  },
+  {
+    "pagina": 19,
+    "rol": "Capitán",
+    "titulo": "Organizar turnos y revisar asistencia",
+    "captura": "capitan-personal"
+  },
+  {
+    "pagina": 20,
+    "rol": "Capitán",
+    "titulo": "Gestionar limpieza equipos y listas",
+    "captura": "capitan-mantenimiento"
+  },
+  {
+    "pagina": 21,
+    "rol": "Cajero",
+    "titulo": "Abrir la caja y preparar el cobro",
+    "captura": "cajero-caja"
+  },
+  {
+    "pagina": 22,
+    "rol": "Cajero",
+    "titulo": "Cobrar efectivo tarjeta o pago mixto",
+    "captura": "cobro-formulario-compartido"
+  },
+  {
+    "pagina": 23,
+    "rol": "Cajero",
+    "titulo": "Revisar e imprimir el ticket",
+    "captura": "cajero-ticket"
+  },
+  {
+    "pagina": 24,
+    "rol": "Cajero",
+    "titulo": "Movimientos arqueo y cierre",
+    "captura": "cajero-finanzas"
+  },
+  {
+    "pagina": 25,
+    "rol": "Almacén",
+    "titulo": "Consultar y mantener productos",
+    "captura": "almacen-productos"
+  },
+  {
+    "pagina": 26,
+    "rol": "Almacén",
+    "titulo": "Administrar proveedores",
+    "captura": "almacen-proveedores"
+  },
+  {
+    "pagina": 27,
+    "rol": "Almacén",
+    "titulo": "Solicitar y recibir compras",
+    "captura": "almacen-compras"
+  },
+  {
+    "pagina": 28,
+    "rol": "Almacén",
+    "titulo": "Registrar movimientos mermas y lotes",
+    "captura": "almacen-movimientos"
+  },
+  {
+    "pagina": 29,
+    "rol": "Almacén",
+    "titulo": "Trasladar existencias y capturar conteos",
+    "captura": "almacen-existencias"
+  },
+  {
+    "pagina": 30,
+    "rol": "Administrador",
+    "titulo": "Revisar la operación y sus pendientes",
+    "captura": "administrador-inicio"
+  },
+  {
+    "pagina": 31,
+    "rol": "Administrador",
+    "titulo": "Preparar el restaurante para operar",
+    "captura": "administrador-puesta-marcha"
+  },
+  {
+    "pagina": 32,
+    "rol": "Administrador",
+    "titulo": "Activar usuarios y asignar funciones",
+    "captura": "administrador-usuarios"
+  },
+  {
+    "pagina": 33,
+    "rol": "Administrador",
+    "titulo": "Crear y mantener recetas",
+    "captura": "administrador-receta-formulario"
+  },
+  {
+    "pagina": 34,
+    "rol": "Administrador",
+    "titulo": "Vincular ingredientes y configurar menú",
+    "captura": "administrador-menu"
+  },
+  {
+    "pagina": 35,
+    "rol": "Administrador",
+    "titulo": "Autorizar compras y conciliar inventario",
+    "captura": "almacen-existencias"
+  },
+  {
+    "pagina": 36,
+    "rol": "Administrador",
+    "titulo": "Autorizar descuentos y devoluciones",
+    "captura": "administrador-finanzas"
+  },
+  {
+    "pagina": 37,
+    "rol": "Administrador",
+    "titulo": "Organizar personal y entregar propinas",
+    "captura": "administrador-personal"
+  },
+  {
+    "pagina": 38,
+    "rol": "Administrador",
+    "titulo": "Configurar los datos del restaurante",
+    "captura": "administrador-configuracion"
+  },
+  {
+    "pagina": 39,
+    "rol": "Administrador",
+    "titulo": "Consultar ventas inventario y gerencia",
+    "captura": "administrador-gerencia"
+  },
+  {
+    "pagina": 40,
+    "rol": "Sistemas",
+    "titulo": "Revisar el servicio y los accesos técnicos",
+    "captura": "sistemas-inicio"
+  },
+  {
+    "pagina": 41,
+    "rol": "Sistemas",
+    "titulo": "Administrar cuentas privilegiadas",
+    "captura": "sistemas-usuarios"
+  },
+  {
+    "pagina": 42,
+    "rol": "Sistemas",
+    "titulo": "Restaurar registros y consultar auditoría",
+    "captura": "sistemas-bajas"
+  },
+  {
+    "pagina": 43,
+    "rol": "Sistemas",
+    "titulo": "Respaldar y recuperar la aplicación",
+    "captura": "sistemas-inicio"
+  },
+  {
+    "pagina": 44,
+    "rol": "Consulta general",
+    "titulo": "Consultar el catálogo de recetas",
+    "captura": "catalogo-recetas"
+  }
+]

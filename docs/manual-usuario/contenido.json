@@ -1,0 +1,610 @@
+[
+  {
+    "rol": "Uso común",
+    "title": "Entrar y recuperar el acceso",
+    "img": "acceso",
+    "intro": "Utiliza la dirección entregada por el responsable del restaurante. En la instalación local de demostración es http://127.0.0.1:8000.",
+    "steps": [
+      "Escribe tu nombre de usuario y tu contraseña. Pulsa Acceder. La pantalla de inicio depende de tu rol.",
+      "Si necesitas una cuenta, selecciona Crear cuenta, completa el registro y espera a que administración la active y asigne el rol.",
+      "Si olvidaste la contraseña, selecciona Recupérala aquí e identifica tu usuario. La solicitud queda pendiente de atención por administración o Sistemas.",
+      "Si aparece cuenta pendiente o desactivada, contacta al administrador. No se habilita el acceso desde el formulario de inicio."
+    ],
+    "note": "Cerrar el navegador termina la sesión de acceso sin recordatorio permanente. En un equipo compartido utiliza siempre Cerrar sesión antes de retirarte.",
+    "caption": "Entrar y recuperar el acceso"
+  },
+  {
+    "rol": "Uso común",
+    "title": "Navegar en computadora y móvil",
+    "img": "navegacion-menu",
+    "intro": "El menú muestra las áreas disponibles para la cuenta con la que has entrado. Las capturas conservan la apariencia oscura del sistema de demostración.",
+    "steps": [
+      "Pulsa el icono de tres líneas en la esquina superior izquierda cuando el menú esté oculto. Elige el módulo y cierra el menú para continuar.",
+      "Desplázate hacia abajo para ver formularios, resultados e historiales. En tablas amplias desliza horizontalmente para consultar las columnas restantes.",
+      "Usa Buscar o Filtrar cuando estén disponibles y cambia de página mediante la paginación. Una pantalla no siempre muestra todos los registros a la vez.",
+      "Pulsa tu nombre o el icono de usuario para abrir Mi cuenta. Usa el control de sol o luna si quieres cambiar la apariencia.",
+      "Para salir, abre el menú y selecciona Cerrar sesión; también está disponible en el apartado Sesión de Mi cuenta."
+    ],
+    "note": "Una opción que no aparece puede corresponder a otro rol. No compartas cuentas para saltar permisos; solicita al encargado la acción necesaria.",
+    "caption": "Navegar en computadora y móvil"
+  },
+  {
+    "rol": "Uso común",
+    "title": "Actualizar mi cuenta",
+    "img": "mesero-perfil",
+    "intro": "Todos los roles disponen de Mi cuenta. Esta pantalla modifica únicamente los datos del usuario que inició sesión.",
+    "steps": [
+      "Pulsa el nombre o avatar de la cabecera. En Datos de mi cuenta revisa el nombre y el correo y guarda los cambios.",
+      "Para cambiar tu clave, baja a Cambiar contraseña. Escribe la contraseña actual, la nueva y su confirmación, y guarda.",
+      "La contraseña nueva debe tener al menos ocho caracteres. Si la contraseña actual no coincide o la confirmación es distinta, corrige el mensaje y vuelve a guardar.",
+      "En Apariencia selecciona la presentación deseada. En Sesión puedes volver a la operación o cerrar el acceso."
+    ],
+    "note": "El nombre puede usarse para iniciar sesión. Recuerda el nuevo valor si lo cambias. El rol y el estado de tu cuenta los administra personal autorizado.",
+    "caption": "Actualizar mi cuenta"
+  },
+  {
+    "rol": "Uso común",
+    "title": "Registrar asistencia y completar tareas",
+    "img": "mesero-asistencia",
+    "intro": "Mesero, cocinero, capitán, cajero y almacén registran su propia asistencia y consultan sus pendientes personales.",
+    "steps": [
+      "Abre Personal y turnos. En Mi asistencia selecciona Entrada al comenzar y pulsa Registrar asistencia.",
+      "Al terminar selecciona Salida. No se permite abrir dos entradas simultáneas ni registrar salida sin una entrada abierta.",
+      "Consulta tus horarios, incidencias y propinas entregadas. El capitán ve además la información necesaria para supervisar turnos.",
+      "Abre Mis tareas para consultar actividades asignadas. Las tareas futuras todavía no pueden completarse.",
+      "En una tarea pendiente escribe el trabajo realizado y pulsa Completar tarea. El estado cambia a realizada y queda pendiente de verificación por el encargado."
+    ],
+    "note": "Si Mis tareas aparece vacío, pide al capitán o administrador que asigne una actividad y genere la lista del día. Completar una tarea no sustituye marcar la salida.",
+    "caption": "Registrar asistencia y completar tareas"
+  },
+  {
+    "rol": "Mesero",
+    "title": "Comenzar el turno y revisar mis cuentas",
+    "img": "mesero-inicio",
+    "intro": "El mesero inicia en Mi operación. Desde aquí consulta sus mesas y pedidos abiertos y entra a sus áreas de trabajo.",
+    "steps": [
+      "Registra tu entrada en Personal y turnos y revisa Mis tareas.",
+      "En Mis mesas y pedidos abre una cuenta propia para consultar su estado. El capitán puede reasignar la atención de una mesa.",
+      "Usa Abrir mesa para consultar las mesas disponibles. Consultar pedidos abre el listado de Comandas.",
+      "En Comandas aplica los filtros de estado, tipo o búsqueda y entra en la cuenta que vas a atender."
+    ],
+    "note": "El mesero opera sus propias cuentas. Puede ver la ocupación general del salón sin recibir un enlace de edición a cuentas de otro mesero.",
+    "caption": "Comenzar el turno y revisar mis cuentas"
+  },
+  {
+    "rol": "Mesero",
+    "title": "Abrir una mesa y registrar el pedido",
+    "img": "mesero-nueva-cuenta",
+    "intro": "Antes de abrir una cuenta, comprueba que la mesa esté libre y tenga capacidad para el grupo.",
+    "steps": [
+      "En Mesas elige una mesa Libre y pulsa Abrir cuenta. Las mesas ocupadas, reservadas o pendientes de limpieza no se ofrecen como libres.",
+      "Comprueba Mesa registrada, el tipo Mesa y la cantidad de Comensales. Añade notas generales cuando sean necesarias.",
+      "Pulsa Agregar platillo. Selecciona la receta y la cantidad. Repite para incluir los demás productos y revisa el total estimado.",
+      "Guarda con Abrir cuenta. Comprueba que el detalle corresponde a la mesa y al mesero correctos.",
+      "Para una venta sin mesa, usa el tipo Para llevar, deja Mesa registrada sin seleccionar y escribe una etiqueta en Mesa / Cuenta."
+    ],
+    "note": "El precio corresponde a una porción de venta. Las recetas sin precio o no disponibles en menú deben ser revisadas por administración antes de venderse.",
+    "caption": "Abrir una mesa y registrar el pedido"
+  },
+  {
+    "rol": "Mesero",
+    "title": "Enviar servir y agregar nuevas rondas",
+    "img": "mesero-cuenta",
+    "intro": "El detalle de la cuenta reúne platillos, comensales, notas, total e historial. Los botones cambian según el estado de cada platillo.",
+    "steps": [
+      "Revisa el pedido y pulsa Enviar platillos nuevos. Cocina recibe únicamente los productos pendientes que aún no se habían enviado.",
+      "Espera el aviso de platillos listos. Pulsa Servir platillo al entregar uno, o Marcar servida cuando la cuenta esté lista para completar el servicio.",
+      "Para otra ronda utiliza Agregar platillo en el detalle, indica cantidad, comensal y notas o extra cuando corresponda. Envía los productos nuevos a cocina.",
+      "Antes de enviar se pueden quitar platillos pendientes y usar Unir o dividir cuenta abierta. Revisa siempre la cuenta destino y las cantidades.",
+      "Solicita al capitán una cancelación individual cuando corresponda. Una preparación ya consumida puede quedar como merma y no restituye stock."
+    ],
+    "note": "Caja necesita la cuenta servida para cobrar. Una cuenta cobrada deja de admitir cambios. Las modificaciones de platillos pueden exigir una nueva autorización del descuento.",
+    "caption": "Enviar servir y agregar nuevas rondas"
+  },
+  {
+    "rol": "Mesero",
+    "title": "Reservas espera y limpieza de mesas",
+    "img": "mesero-salon",
+    "intro": "Salón y reservas permite recibir grupos y coordinar disponibilidad. Las horas se interpretan con la zona horaria del restaurante.",
+    "steps": [
+      "En Nueva reserva selecciona mesa, nombre, personas e intervalo de inicio y fin; agrega contacto o cliente si corresponde y pulsa Reservar.",
+      "Consulta las reservas existentes. Marca Grupo sentado, Cancelada o No asistió según la situación. Sentar al grupo no crea por sí solo su cuenta.",
+      "Para una llegada sin mesa agrega el nombre y las personas a Lista de espera. Cuando exista capacidad, elige la mesa y pulsa Sentar grupo; después abre su cuenta.",
+      "Al terminar el cobro, limpia físicamente la mesa. En su tarjeta de Salón pulsa Confirmar mesa limpia para devolverla a disponible.",
+      "Si necesitas cambiar el plano, crear zonas o trasladar una cuenta a otra mesa, solicita la acción al capitán."
+    ],
+    "note": "La confirmación de limpieza se rechaza si todavía existe una cuenta abierta en la mesa. No confirmes una limpieza antes de realizarla.",
+    "caption": "Reservas espera y limpieza de mesas"
+  },
+  {
+    "rol": "Mesero",
+    "title": "Clientes y pedidos para recoger o repartir",
+    "img": "mesero-clientes",
+    "intro": "Clientes y pedidos externos guarda los contactos y el seguimiento interno de las entregas. El servicio y el cobro siguen ligados a una cuenta.",
+    "steps": [
+      "Busca al cliente antes de crear uno. En Nuevo cliente captura nombre y los datos de contacto necesarios; registra su autorización comercial real.",
+      "Abre una cuenta Para llevar y agrega los platillos. En Pedido para recoger o repartir selecciona esa cuenta y el cliente.",
+      "Elige Recoger o Reparto. Para reparto indica dirección; registra cargo de envío, hora prometida y una referencia única. Pulsa Vincular pedido.",
+      "Envía la cuenta a cocina y avanza el seguimiento a Preparando. Cuando la preparación esté lista, registra Listo.",
+      "Para reparto asigna repartidor y marca En ruta. Tras servir y cobrar, registra Entregado. Para recoger no se requiere salir en ruta."
+    ],
+    "note": "Los avisos al cliente, el servicio de reparto y los pagos se realizan fuera de esta pantalla. El envío aumenta el total. Una entrega no puede terminar antes del cobro; la cancelación exige capitán o administrador.",
+    "caption": "Clientes y pedidos para recoger o repartir"
+  },
+  {
+    "rol": "Cocinero",
+    "title": "Trabajar pedidos por estación",
+    "img": "cocina-pedidos",
+    "intro": "Cocina es el inicio del cocinero. Permite preparar pedidos de caliente, fría, barra y postres con el mismo rol.",
+    "steps": [
+      "Elige tu estación en el filtro o Todas para coordinar la preparación. Actualizar permite refrescar la lista manualmente.",
+      "Identifica la cuenta, cantidad y notas. Pulsa Tomar para pasar un platillo pendiente a preparación.",
+      "Al terminar pulsa Listo. El sistema registra el consumo de ingredientes y cambia el estado del platillo.",
+      "Si una cuenta combina estaciones, cada una completa sus platillos; el mesero sirve los productos listos.",
+      "Ante falta de stock, lote vencido, ingredientes sin vincular o unidades incompatibles, avisa a almacén y administración para corregir antes de reintentar."
+    ],
+    "note": "Marcar Listo descuenta inventario una sola vez. No marques un producto listo antes de prepararlo. La pantalla consulta actualizaciones periódicamente; los retrasos se muestran dentro de la aplicación.",
+    "caption": "Trabajar pedidos por estación"
+  },
+  {
+    "rol": "Cocinero",
+    "title": "Consultar fichas y alérgenos",
+    "img": "cocina-fichas",
+    "intro": "Fichas de recetas permite consultar la información de preparación sin acceder al editor administrativo.",
+    "steps": [
+      "Abre Fichas de recetas desde el menú o desde Menú y producción.",
+      "Busca por nombre y recorre la paginación para encontrar el platillo.",
+      "Comprueba estación, porciones, cantidades, unidades y procedimiento antes de preparar.",
+      "Consulta los alérgenos declarados. Si el texto está vacío, confirma la composición con el responsable antes de responder a una consulta del cliente.",
+      "Comunica a administración cualquier ingrediente, procedimiento o alérgeno que deba corregirse."
+    ],
+    "note": "Las porciones describen el rendimiento de la receta; no sustituyen la cantidad pedida. El cocinero consulta estas fichas y registra producción, mientras administración modifica la composición y el menú.",
+    "caption": "Consultar fichas y alérgenos"
+  },
+  {
+    "rol": "Cocinero",
+    "title": "Registrar producción por lote",
+    "img": "cocina-produccion",
+    "intro": "Preparación por lote transforma ingredientes en un producto terminado que ingresa al almacén central.",
+    "steps": [
+      "Abre Menú y producción. Selecciona la receta de preparación y las porciones de receta utilizadas.",
+      "Elige el Producto de salida que representa el preparado. Mide el rendimiento real en la unidad indicada para ese producto.",
+      "Captura un código de lote nuevo y su caducidad cuando corresponda. Pulsa Registrar producción.",
+      "Comprueba la producción en Producciones recientes y comunica a almacén la disponibilidad para trasladarla a su área de uso.",
+      "Si el registro es rechazado, revisa receta, stock y código de lote antes de volver a enviar."
+    ],
+    "note": "La producción descuenta los insumos y calcula el costo del producto resultante. No registres una compra adicional del mismo preparado para representar esa misma producción.",
+    "caption": "Registrar producción por lote"
+  },
+  {
+    "rol": "Cocinero",
+    "title": "Temperaturas incidencias y tareas",
+    "img": "cocina-mantenimiento",
+    "intro": "Además de sus tareas personales, cocina puede registrar controles de equipos e informar problemas.",
+    "steps": [
+      "En Limpieza y mantenimiento selecciona el equipo y escribe la temperatura medida en grados Celsius. Pulsa Guardar.",
+      "Si queda fuera del rango configurado, revisa la incidencia generada y avisa al encargado.",
+      "Para una falla o servicio previsto elige equipo, detalle, prioridad y fecha programada cuando aplique.",
+      "Completa tus actividades desde Mis tareas con observaciones claras sobre lo realizado.",
+      "El capitán o administrador configura equipos y rangos, verifica tareas y registra la resolución de incidencias."
+    ],
+    "note": "El rango lo define el restaurante para cada equipo. La aplicación registra lecturas e incidencias; no controla físicamente los equipos ni reemplaza una revisión operativa.",
+    "caption": "Temperaturas incidencias y tareas"
+  },
+  {
+    "rol": "Capitán",
+    "title": "Supervisar salón reservas y plano",
+    "img": "capitan-salon",
+    "intro": "El capitán inicia en Salón y reservas y comparte con el mesero el registro de grupos, reservas y espera.",
+    "steps": [
+      "Revisa ocupación, reservas vigentes, grupos en espera y mesas pendientes de limpieza antes del servicio.",
+      "Para crear una zona usa Nueva zona. En cada mesa selecciona zona, columna y fila del plano y guarda.",
+      "Actualiza el estado de servicio solo después de comprobar la limpieza y disponibilidad física.",
+      "Para trasladar una cuenta utiliza Trasladar cuenta, selecciona una mesa destino disponible y confirma.",
+      "Si una reserva no puede atenderse, actualiza su estado y coordina el cambio con el grupo fuera del sistema."
+    ],
+    "note": "La distribución del plano es una cuadrícula. El traslado conserva la cuenta; no equivale a cobrarla o cancelarla. Se rechazan destinos ocupados o incompatibles.",
+    "caption": "Supervisar salón reservas y plano"
+  },
+  {
+    "rol": "Capitán",
+    "title": "Asignar mesas y autorizar cancelaciones",
+    "img": "capitan-mesas",
+    "intro": "El capitán coordina la atención del salón y puede intervenir en cuentas de otros meseros.",
+    "steps": [
+      "En Mesas consulta el responsable de cada cuenta ocupada. Selecciona al mesero activo y pulsa Asignar mesero.",
+      "Para una mesa nueva usa Crear mesa y captura nombre y capacidad. Después asígnala a una zona desde Salón.",
+      "Abre la cuenta que requiere revisión y verifica cantidades, comensales y estado de preparación.",
+      "Para cancelar un platillo indica el Motivo de cancelación y pulsa Autorizar cancelación. Comprueba el total actualizado y el historial.",
+      "Para unir o dividir cuentas utiliza las herramientas disponibles antes del envío. Para descuentos o devoluciones solicita autorización de administración."
+    ],
+    "note": "Los platillos que ya consumieron inventario pueden clasificarse como merma al cancelarse. La cancelación operativa no equivale a una devolución de dinero.",
+    "caption": "Asignar mesas y autorizar cancelaciones"
+  },
+  {
+    "rol": "Capitán",
+    "title": "Organizar turnos y revisar asistencia",
+    "img": "capitan-personal",
+    "intro": "Personal y turnos permite al capitán supervisar horarios, asistencias e incidencias del personal.",
+    "steps": [
+      "En Asignar turno y área selecciona empleado, área y horas de inicio y fin. Guarda y verifica el turno en el listado.",
+      "Evita horarios superpuestos para la misma persona. El sistema rechaza un intervalo incompatible.",
+      "Para cambiar un turno cancela el existente con motivo y registra el reemplazo; la cancelación conserva el historial.",
+      "En Permisos y cambios registra empleado, fecha, tipo y detalle de la incidencia.",
+      "Revisa las entradas y salidas. Cada empleado registra su propia asistencia; comunica omisiones a administración."
+    ],
+    "note": "El capitán no entrega propinas desde esta pantalla. El reparto de dinero permanece reservado a administración.",
+    "caption": "Organizar turnos y revisar asistencia"
+  },
+  {
+    "rol": "Capitán",
+    "title": "Gestionar limpieza equipos y listas",
+    "img": "capitan-mantenimiento",
+    "intro": "El capitán configura tareas recurrentes, genera listas y verifica el trabajo realizado por los responsables.",
+    "steps": [
+      "Registra el equipo con nombre, área y rangos de temperatura definidos por el restaurante.",
+      "Crea la tarea recurrente con nombre, tipo, área, responsable y frecuencia. Para frecuencia semanal indica el día de lunes a domingo.",
+      "En Generar lista del día selecciona la fecha y pulsa Generar lista. Repetir la generación no duplica las tareas de esa fecha.",
+      "Revisa Listas de tareas. Cuando una esté realizada, comprueba el trabajo y pulsa Verificar tarea.",
+      "Para un equipo en mantenimiento actualiza su estado y motivo. Atiende incidencias y registra su resolución al terminarlas."
+    ],
+    "note": "La lista no se genera por un calendario automático habilitado en esta instalación. Una lectura fuera de rango genera una incidencia que requiere atención humana.",
+    "caption": "Gestionar limpieza equipos y listas"
+  },
+  {
+    "rol": "Cajero",
+    "title": "Abrir la caja y preparar el cobro",
+    "img": "cajero-caja",
+    "intro": "El cajero inicia en Caja y cobros. Cada usuario trabaja con su propia caja abierta.",
+    "steps": [
+      "Cuenta el fondo físico inicial, introdúcelo en Fondo inicial y pulsa Abrir caja.",
+      "Comprueba el identificador de caja y su fondo. Si ya tienes una abierta, continúa con esa caja.",
+      "Consulta Cuentas pendientes de cobro. Solo aparecen cuentas servidas y pendientes de pago.",
+      "Si una cuenta aún está en preparación o lista, pide al mesero que complete el servicio antes de cobrar.",
+      "Verifica mesa, cuenta, total y descuento autorizado con el cliente. Los descuentos se gestionan con administración."
+    ],
+    "note": "La captura muestra la caja del cajero cerrada y las cuentas pendientes. Los formularios de pago aparecen después de abrir su caja.",
+    "caption": "Abrir la caja y preparar el cobro"
+  },
+  {
+    "rol": "Cajero",
+    "title": "Cobrar efectivo tarjeta o pago mixto",
+    "img": "cobro-formulario-compartido",
+    "intro": "Con la caja abierta aparece un formulario de pago por cuenta. La imagen muestra ese formulario compartido usando la cuenta administradora.",
+    "steps": [
+      "Indica la propina acordada. Los importes de las filas deben sumar el total de la cuenta más esa propina.",
+      "Para efectivo, elige Efectivo, captura el importe aplicado y el dinero recibido. El sistema calcula el cambio.",
+      "Para tarjeta, cobra primero en la terminal externa y registra el importe confirmado. CocinaLab no procesa tarjetas.",
+      "Para pago mixto reparte el total entre las dos filas. Si solo usarás una, pulsa Quitar pago mixto para no dejar una segunda fila obligatoria vacía.",
+      "Pulsa Registrar pago y cerrar cuenta una sola vez. Revisa el ticket resultante antes de entregar el cambio."
+    ],
+    "note": "Ejemplo: consumo $530, propina $53, importe aplicado $583, recibido $600 y cambio $17. El sistema rechaza sumas incorrectas y evita volver a cobrar una cuenta cerrada.",
+    "caption": "Cobrar efectivo tarjeta o pago mixto"
+  },
+  {
+    "rol": "Cajero",
+    "title": "Revisar e imprimir el ticket",
+    "img": "cajero-ticket",
+    "intro": "Después del cobro se abre el ticket de la cuenta. Los datos del restaurante provienen de Configuración.",
+    "steps": [
+      "Comprueba número de cuenta, mesa, fecha, cantidades y precios de los productos.",
+      "Revisa subtotal, descuento, envío, propina, total pagado y los pagos registrados.",
+      "En efectivo verifica Recibido y Cambio antes de entregar dinero al cliente.",
+      "Pulsa Imprimir ticket y selecciona la impresora disponible o Guardar como PDF en el diálogo del navegador.",
+      "Para corregir un pago ya confirmado solicita a administración el registro de devolución que corresponda; no abras otra cuenta para ocultar la diferencia."
+    ],
+    "note": "El ticket de las capturas está marcado DEMO y sin valor comercial. El comprobante imprimible del sistema no constituye una factura fiscal ni acredita integración con una impresora específica.",
+    "caption": "Revisar e imprimir el ticket"
+  },
+  {
+    "rol": "Cajero",
+    "title": "Movimientos arqueo y cierre",
+    "img": "cajero-finanzas",
+    "intro": "Administración de caja reúne movimientos y cierres de tu operación. Las cuentas abiertas se comparten para facilitar la atención del cobro.",
+    "steps": [
+      "Con caja abierta registra Ingreso, Gasto o Retiro en Movimiento de efectivo, con importe, motivo y referencia única.",
+      "Cuenta el dinero físico al terminar. Puedes cerrar desde Caja y cobros indicando el total contado, o usar el Arqueo por denominaciones.",
+      "En el arqueo introduce cuántas piezas hay de cada denominación, no el valor total de esa denominación. Pulsa Cerrar caja con arqueo.",
+      "Compara Esperado, Contado y Diferencia en Últimos cierres. Informa cualquier diferencia y entrega el efectivo según el procedimiento del restaurante.",
+      "Para una cuenta servida con comensales identificados puede usarse Separar cuenta antes del cobro; verifica ambos totales resultantes."
+    ],
+    "note": "Los cierres, movimientos, gastos y devoluciones consultados por el cajero se limitan a su operación. Administración autoriza descuentos, registra devoluciones y revisa cierres. La captura no muestra el arqueo porque la caja de ese usuario está cerrada.",
+    "caption": "Movimientos arqueo y cierre"
+  },
+  {
+    "rol": "Almacén",
+    "title": "Consultar y mantener productos",
+    "img": "almacen-productos",
+    "intro": "Control de Almacén es el inicio de este rol. La ficha conserva clasificación, unidad, existencias y precio de referencia.",
+    "steps": [
+      "Busca el producto y aplica filtros de categoría, subcategoría o bajo stock para localizarlo.",
+      "Para uno nuevo utiliza la opción de alta y completa los campos solicitados, en especial nombre, categoría, subcategoría, unidad y precio.",
+      "Antes de crear un producto comprueba que no exista otro con la misma finalidad y unidad.",
+      "Consulta la ficha y edita sus datos cuando sea necesario. Registra las entradas, salidas y mermas desde los módulos operativos para conservar trazabilidad.",
+      "Las bajas recuperables se atienden posteriormente desde Sistemas si es necesario restaurar el registro."
+    ],
+    "note": "El stock de la ficha representa el total del restaurante, no únicamente el central. No cambies unidades para corregir una diferencia: un producto con historial puede tener esa modificación bloqueada.",
+    "caption": "Consultar y mantener productos"
+  },
+  {
+    "rol": "Almacén",
+    "title": "Administrar proveedores",
+    "img": "almacen-proveedores",
+    "intro": "Proveedores concentra los datos de quienes abastecen al restaurante y se utiliza al registrar compras.",
+    "steps": [
+      "Busca al proveedor antes de agregarlo para evitar duplicados.",
+      "Abre el formulario de alta y registra nombre y los datos disponibles de teléfono, correo y dirección.",
+      "Guarda y verifica que pueda seleccionarse al crear una Solicitud de compra.",
+      "Usa la edición para mantener datos de contacto actualizados; consulta las compras e historial antes de dar de baja un proveedor.",
+      "Para revisar saldos o cotizaciones entra a Compras. Los pagos al proveedor los registra administración después de realizarlos externamente."
+    ],
+    "note": "Dar de baja no representa liquidar un saldo ni elimina la necesidad de conciliar compras previas.",
+    "caption": "Administrar proveedores"
+  },
+  {
+    "rol": "Almacén",
+    "title": "Solicitar y recibir compras",
+    "img": "almacen-compras",
+    "intro": "El abastecimiento formal separa solicitud, aprobación y recepción. Una orden solicitada todavía no incrementa el inventario.",
+    "steps": [
+      "En Compras selecciona proveedor y motivo. Completa las líneas de producto, cantidad y precio cotizado y pulsa Solicitar compra.",
+      "Espera la aprobación de administración. Revisa el estado de la orden antes de recibir mercancía.",
+      "En una orden aprobada o parcial captura la cantidad efectivamente recibida, una referencia única, factura o remisión si aplica, lote y caducidad.",
+      "Pulsa Recibir compra. Verifica el recibido acumulado y el stock. Se permiten entregas parciales sin exceder la cantidad pendiente.",
+      "Para devolver mercancía utiliza Devoluciones por recepción con cantidad y motivo. Revisa que aún exista disponible en el lote central."
+    ],
+    "note": "La recepción aumenta stock y actualiza el precio de referencia. No registres además una Entrada del mismo ingreso en Movimientos: duplicaría existencias. Los saldos se consultan en esta pantalla.",
+    "caption": "Solicitar y recibir compras"
+  },
+  {
+    "rol": "Almacén",
+    "title": "Registrar movimientos mermas y lotes",
+    "img": "almacen-movimientos",
+    "intro": "Movimientos y lotes permite documentar ingresos directos y mermas, y consultar la trazabilidad del inventario.",
+    "steps": [
+      "Elige producto, tipo de movimiento, cantidad en su unidad y un motivo identificable.",
+      "Para una entrada directa agrega proveedor, precio unitario y los datos del lote y caducidad correspondientes.",
+      "Para merma registra la cantidad perdida y la causa. Guarda y revisa el stock resultante en Historial.",
+      "En Lotes disponibles consulta existencias, caducidades y avisos de vencimiento. Usa el filtro por producto para revisar movimientos.",
+      "Consulta Sugerencias de compra para productos por debajo del mínimo; coordina el abastecimiento con la operación."
+    ],
+    "note": "Las salidas priorizan lotes próximos a vencer; un lote vencido no se utiliza para preparar. Los ajustes administrativos quedan reservados a administración. No registres dos veces una compra ya recibida desde una orden.",
+    "caption": "Registrar movimientos mermas y lotes"
+  },
+  {
+    "rol": "Almacén",
+    "title": "Trasladar existencias y capturar conteos",
+    "img": "almacen-existencias",
+    "intro": "Inventario por área muestra el saldo de una ubicación y permite trasladar productos sin cambiar el total del restaurante.",
+    "steps": [
+      "En Traslado interno elige producto, origen, destino, cantidad y motivo. Almacén central se selecciona dejando el área correspondiente sin asignar.",
+      "Pulsa Trasladar y verifica los saldos de ambas áreas. No se puede trasladar más de lo disponible en el origen.",
+      "Para contar, selecciona el área, busca el producto y consulta su cantidad teórica.",
+      "Cuenta físicamente, captura Cantidad física contada y el motivo, y pulsa Enviar conteo a aprobación.",
+      "Revisa Conteos enviados a aprobación. Administración aplicará la conciliación; la captura del conteo por almacén no cambia stock."
+    ],
+    "note": "Si hubo movimientos después de la captura, administración no podrá aprobar un teórico desactualizado. Vuelve a contar y presenta una solicitud nueva. Compras y producción ingresan al central antes de distribuirse.",
+    "caption": "Trasladar existencias y capturar conteos"
+  },
+  {
+    "rol": "Administrador",
+    "title": "Revisar la operación y sus pendientes",
+    "img": "administrador-inicio",
+    "intro": "Administración inicia en Operación de hoy y supervisa todas las áreas comerciales del restaurante.",
+    "steps": [
+      "Revisa ventas, cuentas cobradas, mesas ocupadas, platillos en cocina, stock bajo y lotes por vencer.",
+      "En Pendientes por área entra a las compras y conteos por aprobar, cierres con diferencias y tareas vencidas o por verificar.",
+      "Usa los accesos a Gerencia, Servicio, Cocina, Ventas y costos y Puesta en marcha según la tarea.",
+      "Delega la captura operativa al rol correspondiente y revisa el resultado antes de autorizar acciones sensibles."
+    ],
+    "note": "Los indicadores del día respetan la zona horaria configurada. Administración puede operar las áreas de negocio, pero las restauraciones y eliminaciones definitivas están reservadas a Sistemas.",
+    "caption": "Revisar la operación y sus pendientes"
+  },
+  {
+    "rol": "Administrador",
+    "title": "Preparar el restaurante para operar",
+    "img": "administrador-puesta-marcha",
+    "intro": "Puesta en marcha identifica datos pendientes que pueden impedir venta, preparación, inventario o cobro.",
+    "steps": [
+      "Comprueba usuarios activos con rol adecuado, mesas disponibles y una persona autorizada para caja.",
+      "Revisa precios, porciones, ingredientes vinculados, cantidades y unidades de las recetas.",
+      "Completa los precios y rendimientos disponibles en esta pantalla; utiliza el editor de Recetas para completar composición y procedimiento.",
+      "Confirma existencias reales, áreas y lotes. Si una estación consume desde una ubicación, abastece esa área antes del servicio.",
+      "Haz un recorrido de prueba con mesero, cocina y caja antes de iniciar la operación del restaurante."
+    ],
+    "note": "Los datos identificados como DEMO son ficticios. Sustituye recetas, cantidades, precios, rangos y datos comerciales por los aprobados para tu restaurante.",
+    "caption": "Preparar el restaurante para operar"
+  },
+  {
+    "rol": "Administrador",
+    "title": "Activar usuarios y asignar funciones",
+    "img": "administrador-usuarios",
+    "intro": "Usuarios permite revisar registros pendientes y administrar las cuentas operativas.",
+    "steps": [
+      "Localiza al usuario y abre su detalle o edición. Revisa identidad, código de empleado y el puesto asignado.",
+      "Asigna el rol operativo: mesero, cocinero, capitán, cajero o almacén, según su responsabilidad.",
+      "Cambia el estado a Activo para habilitar el acceso. Pendiente espera aprobación e Inactivo impide iniciar sesión.",
+      "Guarda y pide al usuario volver a entrar para comprobar sus pantallas.",
+      "Si solicitó recuperación de contraseña, atiende la solicitud en la edición. Los cambios directos sin solicitud y la gestión de cuentas privilegiadas corresponden a Sistemas."
+    ],
+    "note": "El administrador no asigna el rol Sistemas ni modifica cuentas administradoras o técnicas. Cada empleado debe usar su propia cuenta para conservar el responsable de las acciones.",
+    "caption": "Activar usuarios y asignar funciones"
+  },
+  {
+    "rol": "Administrador",
+    "title": "Crear y mantener recetas",
+    "img": "administrador-receta-formulario",
+    "intro": "Recetas administra la preparación base, los ingredientes y la documentación de cada platillo.",
+    "steps": [
+      "En Recetas busca primero el platillo. Usa Nueva receta para crear uno o Editar para modificar el existente.",
+      "Captura los datos del platillo, tipo, porciones y los demás campos solicitados.",
+      "Agrega ingredientes seleccionando productos de almacén. Define cantidades numéricas y unidades compatibles para el rendimiento completo de la receta.",
+      "Registra el procedimiento y las fotografías disponibles. Revisa el resumen y guarda.",
+      "Consulta costo y margen. Si aparecen incompletos, corrige unidades, cantidades, vínculos o precios antes de operar."
+    ],
+    "note": "La composición se define para las porciones que rinde la receta. La venta corresponde a una porción. Editar ingredientes no ajusta automáticamente el stock físico.",
+    "caption": "Crear y mantener recetas"
+  },
+  {
+    "rol": "Administrador",
+    "title": "Vincular ingredientes y configurar menú",
+    "img": "administrador-menu",
+    "intro": "Menú y producción define la oferta comercial y su estación. Los ingredientes antiguos pueden vincularse desde la pantalla correspondiente.",
+    "steps": [
+      "En Vincular ingredientes con almacén selecciona el producto correcto y pulsa Guardar vínculo. Después completa cantidades y unidades desde Recetas.",
+      "En Menú y producción crea un producto directo, variante, combo, subreceta o extra con nombre, precio y estación.",
+      "Para composiciones selecciona recetas base y porciones; para venta directa indica producto y cantidad de inventario por venta.",
+      "En el listado de recetas actualiza Disponible en menú, precio, estación, categoría y alérgenos. Guarda cada ficha.",
+      "Verifica la ficha de cocina y que los productos vendibles aparezcan al registrar una comanda."
+    ],
+    "note": "Crear variantes y combos copia su composición en ese momento. Los cambios posteriores de una base no actualizan automáticamente los productos derivados: revisa su receta antes de venderlos.",
+    "caption": "Vincular ingredientes y configurar menú"
+  },
+  {
+    "rol": "Administrador",
+    "title": "Autorizar compras y conciliar inventario",
+    "img": "almacen-existencias",
+    "intro": "Administración revisa solicitudes y autoriza cambios que afectan inventario o saldos de proveedores.",
+    "steps": [
+      "En Compras revisa proveedor, cantidades, precio y motivo de una orden solicitada. Si procede pulsa Aprobar compra para habilitar su recepción.",
+      "Revisa recepciones, devoluciones y saldos. Usa Registrar pago ya realizado para documentar pagos externos con referencia única.",
+      "En Inventario por área crea las ubicaciones necesarias y asocia una estación cuando corresponda.",
+      "Revisa los conteos pendientes de almacén y pulsa Aprobar y conciliar. Comprueba el movimiento y el saldo resultante.",
+      "Si el teórico cambió, solicita un nuevo conteo. Para una captura administrativa directa usa Conciliar conteo después de verificar la cantidad física."
+    ],
+    "note": "La captura muestra la vista operativa de almacén, que envía solicitudes. Administración dispone además de aprobación, creación de áreas y conciliación. Una solicitud aprobada no se aplica dos veces.",
+    "caption": "Autorizar compras y conciliar inventario"
+  },
+  {
+    "rol": "Administrador",
+    "title": "Autorizar descuentos y devoluciones",
+    "img": "administrador-finanzas",
+    "intro": "Administración de caja añade las autorizaciones y la revisión financiera a los movimientos operativos.",
+    "steps": [
+      "Antes de cobrar, localiza la cuenta y registra Descuento total autorizado y motivo. Pulsa Autorizar descuento.",
+      "Si se modifican o cancelan platillos, comprueba si el descuento requiere una nueva autorización.",
+      "Para devolver un pago confirmado selecciona la cuenta cerrada, método original, importe, motivo y referencia única. Registra la devolución realizada.",
+      "Para efectivo debe existir una caja propia abierta con saldo suficiente. La devolución no modifica el comprobante de cobro original.",
+      "Registra gastos pagados fuera de caja únicamente en su apartado. Revisa cierres con diferencias y guarda el comentario de revisión."
+    ],
+    "note": "Un gasto pagado desde caja se registra como movimiento de gasto y no se repite como gasto externo. Las devoluciones se limitan a los importes cobrados por el método correspondiente.",
+    "caption": "Autorizar descuentos y devoluciones"
+  },
+  {
+    "rol": "Administrador",
+    "title": "Organizar personal y entregar propinas",
+    "img": "administrador-personal",
+    "intro": "Administración dispone de la supervisión de personal y de la entrega registrada de propinas.",
+    "steps": [
+      "Asigna turnos con empleado, área y horario. Cancela con motivo los que deban reemplazarse y captura permisos o cambios.",
+      "Revisa asistencias e incidencias. Cada empleado marca su propia entrada y salida.",
+      "Para repartir propinas abre primero tu caja de pago y selecciona una caja origen ya cerrada.",
+      "Elige empleado, importe y referencia única en Entregar propinas en efectivo. Confirma la entrega efectuada.",
+      "Revisa el reparto en el historial y su efecto en el efectivo esperado de la caja de pago."
+    ],
+    "note": "La entrega no puede exceder las propinas pendientes de origen ni el efectivo disponible en tu caja actual. El capitán supervisa turnos, pero no dispone de este reparto financiero.",
+    "caption": "Organizar personal y entregar propinas"
+  },
+  {
+    "rol": "Administrador",
+    "title": "Configurar los datos del restaurante",
+    "img": "administrador-configuracion",
+    "intro": "Configuración define la identificación comercial, la presentación del ticket y las referencias de fecha y moneda.",
+    "steps": [
+      "Actualiza nombre del restaurante, dirección, teléfono, horarios y mensaje del ticket.",
+      "Comprueba moneda y zona horaria antes de empezar a cobrar. Guarda con Guardar configuración.",
+      "Abre un ticket para verificar los datos que aparecerán en el comprobante.",
+      "Usa Historial de acciones para revisar eventos y coordina con Sistemas los respaldos o la recuperación."
+    ],
+    "note": "La moneda se bloquea después del primer cobro para evitar mezclar importes de distintas denominaciones. Las fechas de operación se muestran según la zona configurada.",
+    "caption": "Configurar los datos del restaurante"
+  },
+  {
+    "rol": "Administrador",
+    "title": "Consultar ventas inventario y gerencia",
+    "img": "administrador-gerencia",
+    "intro": "Los reportes permiten revisar operación e inventario, mientras Gerencia reúne resultados y alertas del período.",
+    "steps": [
+      "En Ventas y costos selecciona las fechas y revisa ventas por día, forma de pago, caja y platillo, además de tiempos de preparación.",
+      "En Reportes de inventario consulta valoración, productos bajo mínimo y caducidades por lote. Usa su exportación CSV cuando la necesites.",
+      "En Gerencia elige el período, de hasta 366 días, y revisa ventas netas, propinas, ticket medio, costos, gastos y mermas.",
+      "Consulta indicadores por mesero, mesa y estación, así como alertas de costos o inventario incompletos.",
+      "Exporta el resumen CSV desde Gerencia si necesitas analizarlo en una hoja de cálculo."
+    ],
+    "note": "Las propinas se separan de ventas. El resultado operativo es estimado y no incluye impuestos o costos no registrados. Un costo histórico incompleto debe investigarse antes de interpretar el margen como resultado definitivo.",
+    "caption": "Consultar ventas inventario y gerencia"
+  },
+  {
+    "rol": "Sistemas",
+    "title": "Revisar el servicio y los accesos técnicos",
+    "img": "sistemas-inicio",
+    "intro": "Sistemas inicia en su panel técnico y no dispone de operación de caja, compras o resultados comerciales.",
+    "steps": [
+      "Revisa Estado del servicio para comprobar la disponibilidad de la conexión a la base de datos.",
+      "Consulta Usuarios y accesos para gestionar cuentas, Auditoría para revisar acciones y las opciones de bajas para recuperar registros.",
+      "En Respaldos disponibles revisa los archivos SQL locales y su fecha.",
+      "Coordina con administración cualquier cambio técnico que afecte la operación y comprueba los accesos al terminar."
+    ],
+    "note": "La lista de respaldos no implica que estén copiados fuera del servidor ni que exista una tarea automática configurada. Crear o restaurar respaldos utiliza la consola del servidor.",
+    "caption": "Revisar el servicio y los accesos técnicos"
+  },
+  {
+    "rol": "Sistemas",
+    "title": "Administrar cuentas privilegiadas",
+    "img": "sistemas-usuarios",
+    "intro": "Sistemas puede gestionar las cuentas que administración operativa no puede editar.",
+    "steps": [
+      "En Usuarios localiza a la persona y abre su edición. Revisa nombre, código, rol y estado.",
+      "Asigna un rol operativo o Administrador según la autorización organizativa correspondiente.",
+      "Activa, deja pendiente o desactiva la cuenta y guarda. Comprueba con el responsable que el resultado es el solicitado.",
+      "Para restablecer acceso utiliza los campos de nueva contraseña y confirmación cuando corresponda y comunica la recuperación mediante el procedimiento interno.",
+      "Para modificar tus datos personales utiliza Mi cuenta; la edición de usuarios no permite editar tu propia cuenta."
+    ],
+    "note": "El rol Sistemas no se asigna ni se retira desde este editor. Los cambios de permisos y acceso deben corresponder al puesto real de la persona.",
+    "caption": "Administrar cuentas privilegiadas"
+  },
+  {
+    "rol": "Sistemas",
+    "title": "Restaurar registros y consultar auditoría",
+    "img": "sistemas-bajas",
+    "intro": "El panel técnico enlaza las bajas de usuarios, productos, proveedores, recetas y comandas.",
+    "steps": [
+      "Entra en el módulo de dados de baja adecuado y localiza el registro. Revisa su identificación antes de actuar.",
+      "Usa Restaurar cuando el registro deba volver a estar disponible. Verifica el mensaje y pide al área responsable confirmar su disponibilidad.",
+      "La eliminación definitiva solo corresponde a registros cuya pérdida permanente haya sido autorizada; no es una alternativa a corregir un movimiento.",
+      "En Auditoría recorre el historial de acciones y consulta responsable, fecha, acción y detalle disponible.",
+      "Para aclarar una incidencia relaciona el evento con el número de cuenta, movimiento u orden y conserva la información necesaria para el seguimiento."
+    ],
+    "note": "Restaurar una comanda no deshace consumos ni cobros previos. La eliminación definitiva no se puede recuperar desde la papelera. Las restricciones de historial pueden impedir borrar registros vinculados.",
+    "caption": "Restaurar registros y consultar auditoría"
+  },
+  {
+    "rol": "Sistemas",
+    "title": "Respaldar y recuperar la aplicación",
+    "img": "sistemas-inicio",
+    "intro": "Este procedimiento se realiza en la consola del servidor por el responsable técnico. El panel únicamente informa de respaldos disponibles.",
+    "steps": [
+      "Para crear un respaldo ejecuta php artisan db:backup desde la carpeta del proyecto. Conserva el SQL y su archivo .sha256 en almacenamiento protegido.",
+      "Copia por separado las imágenes de storage/app/public y resguarda la configuración del servidor. El respaldo SQL cubre la base de datos.",
+      "Antes de recuperar, prueba el respaldo en una base de recuperación y confirma el destino. Pon la aplicación en mantenimiento con php artisan down y respalda su estado previo.",
+      "Con la conexión apuntando al destino correcto ejecuta php artisan db:restore /ruta/respaldo.sql --confirm-database=nombre_base. La restauración reemplaza los datos y verifica el checksum.",
+      "Recupera imágenes si corresponde, ejecuta php artisan migrate y php artisan optimize:clear; comprueba acceso, inventario y cuentas y reabre con php artisan up."
+    ],
+    "note": "Requiere cliente MySQL o MariaDB. No publiques respaldos en la carpeta pública. Conserva el archivo .sha256 junto al SQL y confirma el nombre de la base antes de restaurar.",
+    "caption": "Respaldar y recuperar la aplicación"
+  },
+  {
+    "rol": "Consulta general",
+    "title": "Consultar el catálogo de recetas",
+    "img": "catalogo-recetas",
+    "intro": "Ver sitio abre el catálogo de recetas disponible para los roles con acceso a esa sección; el rol almacén trabaja desde sus módulos operativos.",
+    "steps": [
+      "Abre Ver sitio desde el menú para consultar el recetario general.",
+      "Busca o filtra los platillos y abre la receta que necesitas revisar.",
+      "Consulta ingredientes, preparación e imágenes. Para la información operativa de cocina y alérgenos utiliza Fichas de recetas.",
+      "Para volver al trabajo utiliza los enlaces de navegación del panel o regresa al inicio de tu rol."
+    ],
+    "note": "El catálogo permite consulta. La disponibilidad comercial, el precio de venta y la estación se administran en Menú y producción.",
+    "caption": "Consultar el catálogo de recetas"
+  }
+]
