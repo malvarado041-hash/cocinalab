@@ -21,6 +21,7 @@ Route::middleware(['auth', 'audit.area', 'role:mesero,capitan'])->prefix('admin/
     Route::get('/', 'index')->name('index');
     Route::post('zonas', 'zona')->name('zona');
     Route::put('mesas/{mesa}', 'mesa')->name('mesa');
+    Route::put('mesas/{mesa}/limpiar', 'limpiar')->name('limpiar');
     Route::post('reservas', 'reserva')->name('reserva');
     Route::put('reservas/{reserva}', 'reservaEstado')->name('reserva-estado');
     Route::post('espera', 'espera')->name('espera');

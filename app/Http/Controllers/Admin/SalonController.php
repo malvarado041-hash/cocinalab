@@ -41,6 +41,18 @@ class SalonController extends Controller
         return back()->with('success', 'Plano y estado actualizados.');
     }
 
+    public function limpiar(Mesa $mesa)
+    {
+        DB::transaction(function () use ($mesa) {
+            $mesa = Mesa::lockForUpdate()->findOrFail($mesa->id);
+            abort_if(Comanda::abiertas()->where('mesa_id', $mesa->id)->exists(), 422, 'La mesa está ocupada.');
+            abort_unless($mesa->servicio === 'limpieza', 422, 'La mesa no está pendiente de limpieza.');
+            $mesa->update(['servicio' => 'disponible']);
+            EventoOperacion::create(['user_id' => auth()->id(), 'accion' => 'mesa_limpia', 'detalle' => 'Mesa #'.$mesa->id]);
+        });
+        return back()->with('success', 'Mesa limpia y disponible.');
+    }
+
     public function reserva(Request $r)
     {
         $d = $r->validate(['cliente_id' => 'nullable|exists:clientes,id', 'mesa_id' => 'required|exists:mesas,id', 'nombre' => 'required|string|max:100', 'telefono' => 'nullable|string|max:40', 'personas' => 'required|integer|min:1|max:100', 'inicio' => 'required|date', 'fin' => 'required|date|after:inicio']);
