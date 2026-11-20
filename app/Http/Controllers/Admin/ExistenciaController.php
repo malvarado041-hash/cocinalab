@@ -17,7 +17,7 @@ class ExistenciaController extends Controller
         $r->validate(['ubicacion_id' => 'nullable|exists:ubicaciones,id', 'q' => 'nullable|string|max:100']);
         $area = $r->filled('ubicacion_id') ? (int) $r->ubicacion_id : null;
 
-        return view('admin.restaurante.existencias', ['ubicaciones' => DB::table('ubicaciones')->get(), 'listado' => AlmacenProducto::when($r->filled('q'), fn ($q) => $q->where('nombre', 'like', '%'.$r->q.'%'))->orderBy('nombre')->paginate(12)->withQueryString(), 'productos' => AlmacenProducto::orderBy('nombre')->get(), 'area' => $area, 'saldos' => app(ExistenciasArea::class), 'conteos' => DB::table('conteos_inventario')->latest('id')->limit(50)->get(), 'traslados' => DB::table('traslados_inventario')->latest('id')->limit(50)->get()]);
+        return view('admin.restaurante.existencias', ['ubicaciones' => DB::table('ubicaciones')->get(), 'listado' => AlmacenProducto::when($r->filled('q'), fn ($q) => $q->where('nombre', 'like', '%'.$r->q.'%'))->orderBy('nombre')->paginate(12)->withQueryString(), 'productos' => AlmacenProducto::orderBy('nombre')->get(), 'area' => $area, 'saldos' => app(ExistenciasArea::class), 'solicitudes' => DB::table('solicitudes_conteo')->latest('id')->limit(100)->get(), 'conteos' => DB::table('conteos_inventario')->latest('id')->limit(50)->get(), 'traslados' => DB::table('traslados_inventario')->latest('id')->limit(50)->get()]);
     }
 
     public function ubicacion(Request $r)
@@ -41,10 +41,27 @@ class ExistenciaController extends Controller
         return back()->with('success', 'Traslado registrado conservando lotes y stock total.');
     }
 
+    public function aprobar(Request $r, int $solicitud)
+    {
+        abort_unless(auth()->user()->isAdmin(), 403);
+        return DB::transaction(function () use ($r, $solicitud) {
+            $conteo = DB::table('solicitudes_conteo')->where('id', $solicitud)->lockForUpdate()->first();
+            abort_unless($conteo, 404);
+            abort_unless($conteo->estado === 'pendiente', 422, 'Conteo ya aprobado.');
+            $r->replace(collect($conteo)->only(['producto_id', 'ubicacion_id', 'teorico', 'real', 'motivo'])->all());
+            $respuesta = $this->contar($r);
+            DB::table('solicitudes_conteo')->where('id', $solicitud)->update(['estado' => 'aprobada', 'aprobado_por' => auth()->id(), 'updated_at' => now()]);
+            return $respuesta;
+        });
+    }
+
     public function contar(Request $r)
     {
-        abort_unless(auth()->user()->isPrivileged(), 403);
         $d = $r->validate(['producto_id' => 'required|exists:almacen_productos,id', 'ubicacion_id' => 'nullable|exists:ubicaciones,id', 'teorico' => 'required|numeric|min:0', 'real' => 'required|numeric|min:0|max:999999', 'motivo' => 'required|string|min:5|max:255']);
+        if (! auth()->user()->isAdmin()) {
+            DB::table('solicitudes_conteo')->insert($d + ['user_id' => auth()->id(), 'created_at' => now(), 'updated_at' => now()]);
+            return back()->with('success', 'Conteo enviado a administración. El stock no cambia hasta su aprobación.');
+        }
         DB::transaction(function () use ($d) {
             $p = AlmacenProducto::lockForUpdate()->findOrFail($d['producto_id']);
             $area = empty($d['ubicacion_id']) ? null : (int) $d['ubicacion_id'];

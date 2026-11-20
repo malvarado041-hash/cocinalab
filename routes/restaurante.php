@@ -52,6 +52,7 @@ Route::middleware(['auth', 'audit.area', 'role:almacen'])->prefix('admin/existen
     Route::post('ubicaciones', 'ubicacion')->name('ubicacion');
     Route::post('traslados', 'trasladar')->name('trasladar');
     Route::post('conteos', 'contar')->name('contar');
+    Route::put('conteos/{solicitud}/aprobar', 'aprobar')->name('aprobar');
 });
 Route::middleware(['auth', 'audit.area', 'role:cajero'])->prefix('admin/finanzas')->name('admin.finanzas.')->controller(FinanzaController::class)->group(function () {
     Route::get('/', 'index')->name('index');
