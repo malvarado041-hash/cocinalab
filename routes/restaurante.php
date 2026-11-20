@@ -101,3 +101,5 @@ Route::middleware(['auth', 'audit.area', 'role:mesero,cocinero,capitan,cajero,al
     Route::get('/', [MantenimientoController::class, 'misTareas'])->name('index');
     Route::put('{registro}', [MantenimientoController::class, 'completar'])->name('completar');
 });
+
+Route::get('admin/inicio', [\App\Http\Controllers\Admin\InicioController::class, 'index'])->middleware(['auth', 'role:mesero,cocinero,capitan,cajero,almacen'])->name('admin.inicio');

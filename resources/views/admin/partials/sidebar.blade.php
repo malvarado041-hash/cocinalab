@@ -18,6 +18,7 @@
 <a class="sidebar-link block px-4 py-3" href="{{ route('admin.users.index') }}">Usuarios</a>
 <a class="sidebar-link block px-4 py-3" href="{{ route('admin.auditoria') }}">Auditoría</a>
 @else
+<a class="sidebar-link block px-4 py-3" href="{{ route('admin.inicio') }}">Mi operación</a>
         @php
             $rolActual = auth()->user()->role;
             $esPrivilegiado = auth()->user()->isPrivileged();

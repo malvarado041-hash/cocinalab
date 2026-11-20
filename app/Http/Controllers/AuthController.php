@@ -62,8 +62,14 @@ class AuthController extends Controller
             return redirect()->route('admin.cocina.index');
         }
 
-        if ($user->hasRole('mesero') || $user->hasRole('capitan') || $user->hasRole('cajero')) {
-            return redirect()->route('admin.comandas.index');
+        if ($user->hasRole('mesero')) {
+            return redirect()->route('admin.inicio');
+        }
+        if ($user->hasRole('capitan')) {
+            return redirect()->route('admin.salon.index');
+        }
+        if ($user->hasRole('cajero')) {
+            return redirect()->route('admin.caja.index');
         }
 
         if ($user->isAdmin() || $user->isSistemas()) {
