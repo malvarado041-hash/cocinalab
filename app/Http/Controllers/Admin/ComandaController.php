@@ -229,6 +229,7 @@ class ComandaController extends Controller
             $item = $cuenta->items()->lockForUpdate()->findOrFail($item->id);
             abort_unless($cuenta->esAbierta() && $item->estado === 'pendiente', 422, 'El platillo ya está en preparación.');
             $item->delete();
+            if($cuenta->descuento>0) $cuenta->update(['descuento'=>0,'descuento_motivo'=>'Requiere autorización tras quitar platillos']);
         });
 
         return back()->with('success', 'Platillo quitado de la cuenta.');
@@ -297,6 +298,8 @@ class ComandaController extends Controller
             EventoOperacion::create(['user_id' => Auth::id(), 'comanda_id' => $comanda->id, 'accion' => 'cancelada']);
             $comanda->items()->whereNotIn('estado', ['servido', 'cancelado'])
                 ->update(['estado' => 'cancelado']);
+            $comanda->cargo_envio = 0;
+            $comanda->descuento = 0;
             $comanda->estado = 'cancelada';
             $comanda->save();
         });
@@ -334,6 +337,7 @@ class ComandaController extends Controller
             abort_unless($origen->esAbierta() && $destino->esAbierta() && ! $origen->cerrada_at && ! $destino->cerrada_at, 422, 'Solo se unen cuentas abiertas.');
             $origen->items()->update(['comanda_id' => $destino->id]);
             $destino->comensales += $origen->comensales;
+            $destino->descuento = round($destino->descuento+$origen->descuento,2);
             $destino->save();
             $origen->update(['estado' => 'cancelada', 'cerrada_at' => now()]);
             EventoOperacion::create(['user_id' => Auth::id(), 'comanda_id' => $destino->id, 'accion' => 'cuentas_unidas', 'detalle' => (string) $origen->id]);
@@ -352,10 +356,13 @@ class ComandaController extends Controller
             abort_unless($c->esAbierta() && ! $c->cerrada_at, 422, 'Solo se dividen cuentas abiertas.');
             $item = $c->items()->lockForUpdate()->findOrFail($d['item_id']);
             abort_unless($item->estado === 'pendiente' && $d['cantidad'] <= $item->cantidad, 422);
-            abort_if($c->items()->count() === 1 && $item->cantidad === $d['cantidad'], 422, 'Debe quedar al menos un platillo en la cuenta original.');
+            abort_if($c->items()->count() === 1 && (int)$item->cantidad === (int)$d['cantidad'], 422, 'Debe quedar al menos un platillo en la cuenta original.');
             $n = Comanda::create(['mesa' => $c->mesa.' (dividida)', 'mesa_id' => $c->mesa_id, 'tipo' => $c->tipo, 'mesero_id' => $c->mesero_id, 'comensales' => 1]);
+            $descuentoSeparado=round($c->descuento*($item->precio_unitario*$d['cantidad'])/max(.01,$c->subtotal),2);
+            $n->update(['descuento'=>$descuentoSeparado,'descuento_motivo'=>$c->descuento_motivo]);
+            $c->update(['descuento'=>round($c->descuento-$descuentoSeparado,2)]);
             $n->items()->create(['receta_id' => $item->receta_id, 'cantidad' => $d['cantidad'], 'precio_unitario' => $item->precio_unitario, 'notas' => $item->notas,'extra_receta_id'=>$item->extra_receta_id,'extra_nombre'=>$item->extra_nombre,'estacion'=>$item->estacion,'comensal'=>$item->comensal]);
-            if ($d['cantidad'] === $item->cantidad) {
+            if ((int)$d['cantidad'] === (int)$item->cantidad) {
                 $item->delete();
             } else {
                 $item->cantidad -= $d['cantidad'];
@@ -393,7 +400,9 @@ class ComandaController extends Controller
             $i=$c->items()->lockForUpdate()->findOrFail($item->id);
             abort_unless($c->admiteCambios() && $i->estado!=='cancelado',422);
             if($i->consumido_at) MovimientoInventario::where('comanda_item_id',$i->id)->update(['tipo'=>'merma','motivo'=>$d['motivo']]);
-            $i->update(['estado'=>'cancelado','motivo_cancelacion'=>$d['motivo']]);$c->actualizarEstadoDesdeItems();
+            $i->update(['estado'=>'cancelado','motivo_cancelacion'=>$d['motivo']]);
+            if($c->descuento>0) $c->update(['descuento'=>0,'descuento_motivo'=>'Requiere autorización tras cancelar platillos']);
+            $c->actualizarEstadoDesdeItems();
             EventoOperacion::create(['user_id'=>Auth::id(),'comanda_id'=>$c->id,'item_id'=>$i->id,'accion'=>'platillo_cancelado','detalle'=>$d['motivo']]);
         });return back()->with('success','Platillo cancelado con motivo.');
     }

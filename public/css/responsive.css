@@ -126,3 +126,8 @@ img, video { max-width: 100%; }
 .module-actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-block:1rem; align-items:center; }
 html.dark .module-card { background:#1e293b; border-color:#475569; color:#e2e8f0; }
 html.dark .module-field :is(input,select,textarea) { background:#0f172a; color:#e2e8f0; }
+
+.module-card summary { cursor: pointer; font-weight: 600; padding-block: .5rem; min-height: 44px; }
+#sidebar-nav { overflow-x: hidden; }
+#sidebar-nav .sidebar-link { white-space: normal; }
+#sidebar-nav .sidebar-text { min-width: 0; overflow-wrap: break-word; }

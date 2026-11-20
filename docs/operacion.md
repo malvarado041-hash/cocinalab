@@ -58,3 +58,11 @@ Aplicar `php artisan migrate` antes de abrir los módulos nuevos. Las migracione
 - **Gerencia:** filtrar hasta 366 días por zona local; consultar ticket medio, ventas por mesero, rotación de mesas, preparación por estación, márgenes, gastos, mermas y alertas. Exportar el resumen en CSV. El resultado operativo estimado excluye impuestos y costos no registrados. No se presenta un resultado completo si faltan consumos históricos. Las propinas se separan de ventas; las devoluciones corresponden a la fecha en que se registran. Los pagos de compras no se vuelven a restar del resultado porque su costo se reconoce al consumir inventario.
 
 Los módulos se muestran según el rol. Las autorizaciones de acciones sensibles también se comprueban en el servidor; ocultar un botón no constituye el control de acceso.
+
+Si se quitan o cancelan platillos, un descuento previo requiere nueva autorización. La auditoría de las áreas guarda acción, responsable e identificadores; no copia formularios ni datos de contacto.
+
+## Validación de la ampliación
+
+La ampliación incluye pruebas de reservas solapadas, traslados a mesas ocupadas, rondas, preparación por área, producción, compras parciales, devoluciones, conteos con stock desactualizado, caja y propinas, permisos, limpieza, pedidos externos y conservación de importes al separar/unir cuentas. La suite completa pasó con 46 pruebas y 287 aserciones en una instancia temporal aislada de MariaDB. No se usó la base operativa para las pruebas destructivas.
+
+Se revisaron en Chromium las doce pantallas de áreas a 360 y 1280 px sin desbordamiento de página ni del contenido principal. Menú, inventario por área y puesta en marcha incluyen paginación. Las pruebas en dispositivos físicos y la conexión con terminales, impresoras o plataformas externas requieren una validación específica de esas integraciones.

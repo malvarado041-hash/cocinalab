@@ -32,7 +32,7 @@ class CocinaController extends Controller
 
         $request->validate(['estacion'=>'nullable|in:caliente,fria,barra,postres']);
         $estacion = $request->input('estacion');
-        $items = ComandaItem::with(['comanda.mesero', 'receta'])
+        $items = ComandaItem::with(['comanda.mesero', 'receta', 'extraReceta'])
             ->whereIn('estado', ['pendiente', 'en_preparacion'])
             ->whereNotNull('enviada_at')
             ->when($estacion,fn($q)=>$q->where('estacion',$estacion))
@@ -56,6 +56,7 @@ class CocinaController extends Controller
             if ($item->estado !== $data['estado_actual']) {
                 return;
             }
+            abort_unless($item->enviada_at, 422, 'Envía el platillo antes de prepararlo.');
             abort_unless($cuenta->estado === 'en_cocina', 422, 'La cuenta no está en cocina.');
             $item->estado = ComandaItem::SIGUIENTE[$item->estado];
             if ($item->estado === 'listo') {

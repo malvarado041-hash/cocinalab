@@ -77,9 +77,9 @@ class GerenciaController extends Controller
             fputcsv($f, ['Indicador', 'Valor']);
             foreach ($d['resumen'] as $k => $v) {
                 fputcsv($f, [$k, $v ?? 'Costo incompleto']);
-            }fputcsv($f,['Fecha', 'Ventas cobradas sin propina']);
+            }fputcsv($f, ['Fecha', 'Ventas cobradas sin propina']);
             foreach ($d['porDia'] as $dia => $venta) {
-                fputcsv($f,[$dia, $venta]);
+                fputcsv($f, [$dia, $venta]);
             }fclose($f);
         }, 'gerencia.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
     }

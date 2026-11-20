@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // asset() y url() generen https:// y no haya contenido mixto.
         $middleware->trustProxies(at: '*');
         $middleware->alias([
+            'audit.area' => \App\Http\Middleware\AuditarArea::class,
             'role' => \App\Http\Middleware\CheckUserStatus::class,
             'deny.almacen' => \App\Http\Middleware\DenyAlmacen::class,
         ]);

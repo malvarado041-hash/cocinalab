@@ -10,5 +10,5 @@
 @forelse($pendientes as $r)<form class="module-card" method="POST" action="{{ route('admin.puesta-marcha.precio',$r) }}">@csrf @method('PUT')<h4>{{ $r->Nombre }}</h4>
 @include('admin.partials.campo',['name'=>'precio_platillo','label'=>'Precio de venta por porción','type'=>'number','step'=>'0.01','min'=>'0.01','value'=>$r->precio_platillo])
 @include('admin.partials.campo',['name'=>'porciones','label'=>'Porciones que rinde','type'=>'number','min'=>1,'value'=>$r->porciones])
-<div class="module-actions"><button class="btn-primary">Guardar</button><a class="btn-secondary" href="{{ route('admin.recetas.edit',$r) }}">Completar ingredientes y unidades</a></div></form>@empty<p>El menú está listo.</p>@endforelse</section></div>
+<div class="module-actions"><button class="btn-primary">Guardar</button><a class="btn-secondary" href="{{ route('admin.recetas.edit',$r) }}">Completar ingredientes y unidades</a></div></form>@empty<p>El menú está listo.</p>@endforelse{{ $pendientes->links() }}</section></div>
 @endsection

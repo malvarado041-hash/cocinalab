@@ -27,7 +27,9 @@
                         @foreach ($grupo as $item)
                             <div class="kitchen-item px-5 py-3 flex items-center gap-3 {{ $item->estado === 'en_preparacion' ? 'bg-amber-50' : '' }}">
                                 <div class="min-w-0 flex-1">
-                                    <p class="font-medium text-gray-800">{{ $item->cantidad }} × {{ $item->receta->Nombre ?? '—' }}</p>
+                                    <p class="font-medium text-gray-800">{{ $item->cantidad }} × {{ $item->receta->Nombre ?? '—' }} {{ $item->extra_nombre ? '+ '.$item->extra_nombre : '' }}</p>
+                                    @if($item->receta?->alergenos)<p class="text-sm font-semibold">Alérgenos declarados: {{ $item->receta->alergenos }}</p>@endif
+                                    @if($item->extraReceta?->alergenos)<p class="text-sm font-semibold">Alérgenos del extra: {{ $item->extraReceta->alergenos }}</p>@endif
                                     @if ($item->notas)
                                         <p class="text-xs text-amber-700 font-medium">{{ $item->notas }}</p>
                                     @endif

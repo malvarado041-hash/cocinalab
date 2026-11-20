@@ -32,4 +32,5 @@
 @include('admin.partials.campo',['name'=>'motivo','label'=>'Motivo de devolución','type'=>'text'])
 <button class="btn-primary">Registrar devolución</button></form>
 @endforeach</section><section class="module-card"><h3>Pagos registrados</h3>@foreach($pagos as $p)<p>{{ $p->referencia }} · ${{ $p->importe }} · {{ \App\Models\Ajuste::fecha($p->created_at) }}</p>@endforeach</section>
+<section class="module-card"><h3>Comparación de cotizaciones por proveedor</h3><div class="table-scroll" role="region" tabindex="0" aria-label="Precios cotizados"><table><thead><tr><th>Producto</th><th>Unidad</th><th>Proveedor</th><th>Mínimo</th><th>Máximo</th></tr></thead><tbody>@foreach($comparacion as $p)<tr><td>{{ $p->nombre }}</td><td>{{ $p->unidad }}</td><td>{{ $p->proveedor }}</td><td>${{ $p->minimo }}</td><td>${{ $p->maximo }}</td></tr>@endforeach</tbody></table></div></section>
 @endsection

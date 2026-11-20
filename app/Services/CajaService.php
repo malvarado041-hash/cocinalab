@@ -22,7 +22,9 @@ class CajaService
     public function cobrar(Comanda $comanda, array $pagos, float $propina = 0): void
     {
         DB::transaction(function () use ($comanda, $pagos, $propina) {
+            if($comanda->mesa_id) \App\Models\Mesa::lockForUpdate()->findOrFail($comanda->mesa_id);
             $c = Comanda::lockForUpdate()->findOrFail($comanda->id);
+            if($c->mesa_id !== $comanda->mesa_id) throw ValidationException::withMessages(['pago'=>'La cuenta cambió de mesa. Actualiza antes de cobrar.']);
             if ($c->estado !== 'servida' || $c->cerrada_at) {
                 throw ValidationException::withMessages(['pago' => 'Solo se puede cobrar una cuenta servida y pendiente de pago.']);
             }

@@ -27,7 +27,7 @@ class OperacionTest extends TestCase
         $r = Receta::create(['Nombre' => 'Pollo', 'TipoC' => 'Comida', 'Procedimiento' => 'Cocinar y servir', 'porciones' => 1, 'precio_platillo' => 80]);
         $r->ingredientes()->attach($ing->id, ['cantidad_num' => 200, 'unidad' => 'g']);
         $c = Comanda::create(['mesa' => 'Prueba', 'tipo' => 'mesa', 'mesero_id' => $user->id, 'estado' => 'en_cocina']);
-        $i = $c->items()->create(['receta_id' => $r->id, 'cantidad' => 3, 'precio_unitario' => 80, 'estado' => 'en_preparacion']);
+        $i = $c->items()->create(['receta_id' => $r->id, 'cantidad' => 3, 'precio_unitario' => 80, 'estado' => 'en_preparacion', 'enviada_at'=>now()]);
 
         return [$user, $p, $c, $i];
     }

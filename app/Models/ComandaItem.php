@@ -41,6 +41,8 @@ class ComandaItem extends Model
         return $this->belongsTo(Comanda::class);
     }
 
+    public function extraReceta() { return $this->belongsTo(Receta::class,'extra_receta_id'); }
+
     public function receta()
     {
         return $this->belongsTo(Receta::class);
