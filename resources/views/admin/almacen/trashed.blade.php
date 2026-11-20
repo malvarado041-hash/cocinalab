@@ -7,7 +7,7 @@
 @section('content')
 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden fade-in">
     <div class="px-6 py-4">
-        <a href="{{ route('admin.almacen.index') }}" title="Volver" aria-label="Volver"
+        <a href="{{ route(auth()->user()->isSistemas() ? 'admin.sistemas' : 'admin.almacen.index') }}" title="Volver" aria-label="Volver"
            class="w-10 h-10 rounded-xl bg-gray-100 hover:bg-gray-200 inline-flex items-center justify-center transition">
             <i class="fas fa-arrow-left text-gray-600"></i>
         </a>

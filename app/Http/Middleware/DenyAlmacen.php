@@ -9,8 +9,8 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Bloquea al rol almacen fuera de sus pantallas.
- * El usuario con rol almacen solo puede usar los módulos de almacén y
- * proveedores; cualquier otro intento lo redirige a admin.almacen.index.
+ * Las áreas autorizadas se definen en sus propias rutas. Este middleware
+ * protege las pantallas generales y de servicio que excluyen almacén.
  */
 class DenyAlmacen
 {
@@ -21,11 +21,11 @@ class DenyAlmacen
         if ($user && $user->isAlmacen()) {
             // Si es petición AJAX/fetch, responde 403 en vez de redirect HTML.
             if ($request->ajax() || $request->wantsJson()) {
-                abort(403, 'Tu rol solo tiene acceso al módulo de almacén.');
+                abort(403, 'Esta sección no está disponible para tu rol. Consulta tus áreas en el menú.');
             }
 
             return redirect()->route('admin.almacen.index')
-                ->with('error', 'Tu rol solo tiene acceso al módulo de almacén.');
+                ->with('error', 'Esta sección no está disponible para tu rol. Consulta tus áreas en el menú.');
         }
 
         return $next($request);
