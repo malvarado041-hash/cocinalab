@@ -1,0 +1,15 @@
+<?php
+return ['areas'=>[
+    ['titulo'=>'Puesta en marcha','ruta'=>'admin.puesta-marcha','roles'=>[]],
+    ['titulo'=>'Movimientos y lotes','ruta'=>'admin.movimientos.index','roles'=>['almacen']],
+    ['titulo'=>'Ventas y costos','ruta'=>'admin.reportes.ventas','roles'=>[]],
+    ['titulo'=>'Salón y reservas','ruta'=>'admin.salon.index','roles'=>['mesero','capitan']],
+    ['titulo'=>'Menú y producción','ruta'=>'admin.menu.index','roles'=>['cocinero','capitan']],
+    ['titulo'=>'Compras','ruta'=>'admin.compras.index','roles'=>['almacen']],
+    ['titulo'=>'Inventario por área','ruta'=>'admin.existencias.index','roles'=>['almacen']],
+    ['titulo'=>'Administración de caja','ruta'=>'admin.finanzas.index','roles'=>['cajero']],
+    ['titulo'=>'Personal y turnos','ruta'=>'admin.personal.index','roles'=>[]],
+    ['titulo'=>'Limpieza y mantenimiento','ruta'=>'admin.mantenimiento.index','roles'=>['capitan','cocinero','almacen']],
+    ['titulo'=>'Clientes y entregas','ruta'=>'admin.clientes.index','roles'=>['mesero','capitan','cajero']],
+    ['titulo'=>'Gerencia','ruta'=>'admin.gerencia.index','roles'=>[]],
+]];

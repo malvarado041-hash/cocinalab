@@ -118,6 +118,7 @@
             </ul>
         </div>
         @endif
+        @include('admin.partials.areas')
     </nav>
 
     <div class="p-4 border-t sidebar-footer shrink-0">
