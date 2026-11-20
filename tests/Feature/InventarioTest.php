@@ -35,7 +35,7 @@ class InventarioTest extends TestCase
     public function test_no_permite_consumir_lotes_vencidos_y_revierte_movimiento(): void
     {
         $p = AlmacenProducto::create(['nombre' => 'Vencido', 'categoria' => 'ingrediente', 'subcategoria' => 'proteina_fresca', 'unidad' => 'kg', 'stock' => 2]);
-        LoteInventario::create(['almacen_producto_id' => $p->id, 'codigo' => 'V', 'caducidad' => today()->subDay(), 'disponible' => 2]);
+        LoteInventario::create(['almacen_producto_id' => $p->id, 'codigo' => 'V', 'caducidad' => \Illuminate\Support\Carbon::parse(\App\Models\Ajuste::hoy())->subDay(), 'disponible' => 2]);
         try {
             DB::transaction(function () use ($p) {
                 $m = MovimientoInventario::create(['almacen_producto_id' => $p->id, 'tipo' => 'consumo', 'cantidad' => -1, 'stock_resultante' => 1, 'motivo' => 'Prueba']);

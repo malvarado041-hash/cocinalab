@@ -48,4 +48,14 @@ class RestauranteAreasTest extends TestCase {
   $this->post(route('admin.compras.pago'),['proveedor_id'=>$v->id,'importe'=>11,'referencia'=>'PAGO-1'])->assertStatus(422);
   $this->get(route('admin.compras.index'))->assertOk();
  }
+ public function test_traslados_conservan_total_y_consumo_utiliza_area_y_conteo_rechaza_stock_desactualizado(): void {
+  $u=$this->admin();$r=$this->receta();$p=AlmacenProducto::firstOrFail();
+  $this->post(route('admin.existencias.ubicacion'),['nombre'=>'Cocina QA','estacion'=>'caliente'])->assertRedirect();$a=DB::table('ubicaciones')->value('id');
+  $this->post(route('admin.existencias.trasladar'),['producto_id'=>$p->id,'destino_id'=>$a,'cantidad'=>2,'motivo'=>'Servicio de cocina'])->assertRedirect();$this->assertEquals(10,$p->fresh()->stock);$this->assertDatabaseHas('existencias_area',['ubicacion_id'=>$a,'cantidad'=>2]);
+  $c=Comanda::create(['mesa'=>'QA','mesero_id'=>$u->id,'tipo'=>'mesa','estado'=>'en_cocina']);$it=$c->items()->create(['receta_id'=>$r->id,'cantidad'=>1,'precio_unitario'=>100,'estado'=>'en_preparacion','enviada_at'=>now()]);
+  $this->put(route('admin.cocina.avanzar',$it),['estado_actual'=>'en_preparacion'])->assertRedirect();$this->assertEquals(9.8,$p->fresh()->stock);$this->assertEquals(1.8,DB::table('existencias_area')->value('cantidad'));
+  $this->post(route('admin.existencias.contar'),['producto_id'=>$p->id,'ubicacion_id'=>$a,'teorico'=>2,'real'=>1,'motivo'=>'Conteo físico'])->assertStatus(422);
+  $this->post(route('admin.existencias.contar'),['producto_id'=>$p->id,'ubicacion_id'=>$a,'teorico'=>1.8,'real'=>1.5,'motivo'=>'Conteo físico'])->assertRedirect();$this->assertEquals(9.5,$p->fresh()->stock);
+  $this->get(route('admin.existencias.index'))->assertOk();
+ }
 }
