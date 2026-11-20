@@ -13,8 +13,10 @@ $estado=$activas->isNotEmpty() ? ($activas->every(fn($c)=>$c->estado==='servida'
 @endphp
 <section class="bg-white rounded-xl p-5 border"><h3>{{ $m->nombre }} · {{ $m->capacidad }} lugares</h3>
 <p>{{ $estado }}</p>
-@if($libre)<a href="{{ route('admin.comandas.create',['mesa_id'=>$m->id]) }}" class="btn-primary mt-3">Abrir cuenta</a>@endif
-@foreach($activas as $c)<p><a href="{{ route('admin.comandas.show',$c) }}">Cuenta #{{ $c->id }} · {{ $c->comensales }} comensales · {{ $c->mesero?->name }}</a></p>
+@if($libre && !auth()->user()->hasRole('cajero'))<a href="{{ route('admin.comandas.create',['mesa_id'=>$m->id]) }}" class="btn-primary mt-3">Abrir cuenta</a>@endif
+@foreach($activas as $c)<p>@if(!auth()->user()->hasRole('mesero') || $c->mesero_id === auth()->id())<a href="{{ route('admin.comandas.show',$c) }}">@endif
+Cuenta #{{ $c->id }} · {{ $c->comensales }} comensales · {{ $c->mesero?->name }}
+@if(!auth()->user()->hasRole('mesero') || $c->mesero_id === auth()->id())</a>@endif</p>
 @if(auth()->user()->isPrivileged() || auth()->user()->hasRole('capitan'))
 <form action="{{ route('admin.mesas.asignar',$c) }}" method="POST">@csrf @method('PUT')<select name="mesero_id" class="border rounded p-2">@foreach($meseros as $u)<option value="{{ $u->id }}" @selected($c->mesero_id===$u->id)>{{ $u->name }}</option>@endforeach</select><button class="btn-secondary p-2">Asignar mesero</button></form>
 @endif @endforeach</section>

@@ -15,7 +15,7 @@ class SalonController extends Controller
 {
     public function index()
     {
-        return view('admin.restaurante.salon', ['zonas' => DB::table('zonas')->get(), 'mesas' => Mesa::where('activa', true)->get(), 'reservas' => DB::table('reservas')->orderByDesc('inicio')->limit(100)->get(), 'espera' => DB::table('lista_espera')->where('estado', 'esperando')->get(), 'cuentas' => Comanda::abiertas()->get()]);
+        return view('admin.restaurante.salon', ['reservasActuales' => DB::table('reservas')->where('estado', 'confirmada')->where('inicio', '<=', now())->where('fin', '>', now())->pluck('mesa_id'), 'zonas' => DB::table('zonas')->get(), 'mesas' => Mesa::where('activa', true)->get(), 'reservas' => DB::table('reservas')->orderByDesc('inicio')->limit(100)->get(), 'espera' => DB::table('lista_espera')->where('estado', 'esperando')->get(), 'cuentas' => Comanda::abiertas()->get()]);
     }
 
     private function capitan()
