@@ -44,22 +44,7 @@ Route::middleware(['auth', 'deny.almacen'])->group(function () {
 
 // Panel Admin (admin y sistemas; el rol almacen no entra)
 Route::middleware(['auth', 'deny.almacen', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/', fn () => view('admin.dashboard', [
-        'totalUsers' => User::where(function ($q) {
-            $q->where('role', '!=', 'sistemas')->orWhereNull('role');
-        })->count(),
-        'pendingUsers' => User::where('status', 'pendiente')->where(function ($q) {
-            $q->where('role', '!=', 'sistemas')->orWhereNull('role');
-        })->count(),
-        'activeUsers' => User::where('status', 'activo')->where(function ($q) {
-            $q->where('role', '!=', 'sistemas')->orWhereNull('role');
-        })->count(),
-        'recentUsers' => User::where(function ($q) {
-            $q->where('role', '!=', 'sistemas')->orWhereNull('role');
-        })->latest()->take(5)->get(),
-        'bajoStockCount' => AlmacenProducto::bajoStock()->count(),
-        'totalProductos' => AlmacenProducto::count(),
-    ]))->name('dashboard');
+    Route::get('/', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
 
     Route::get('configuracion', [ConfiguracionController::class, 'index'])->name('configuracion.index');
     Route::put('configuracion', [ConfiguracionController::class, 'update'])->name('configuracion.update');
