@@ -188,17 +188,20 @@ class ComandaController extends Controller
             'cantidad' => ['required', 'integer', 'min:1', 'max:99'],
             'notas' => ['nullable', 'string', 'max:255'],
             'comensal' => ['nullable','integer','min:1','max:100'],
+            'extra_id'=>['nullable','exists:recetas,id'],
         ]);
 
         $receta = Receta::findOrFail($data['receta_id']);
         $this->exigirConPrecio($receta);
 
-        $this->conCuentaBloqueada($comanda, function ($comanda) use ($receta, $data) {
+        $extra=!empty($data['extra_id']) ? Receta::where('es_extra',true)->findOrFail($data['extra_id']) : null;
+        if($extra) abort_unless($extra->precio_platillo!==null,422,'Extra sin precio.');
+        $this->conCuentaBloqueada($comanda, function ($comanda) use ($receta, $data, $extra) {
             abort_unless($comanda->admiteCambios(), 422, 'La cuenta está cerrada.');
             $comanda->items()->create([
                 'receta_id' => $receta->id, 'estacion'=>$receta->estacion,
                 'cantidad' => $data['cantidad'],
-                'precio_unitario' => $receta->precio_platillo,
+                'precio_unitario' => $receta->precio_platillo + ($extra?->precio_platillo ?? 0), 'extra_receta_id'=>$extra?->id,'extra_nombre'=>$extra?->Nombre,
                 'notas' => $data['notas'] ?? null, 'comensal'=>$data['comensal'] ?? 1,
             ]);
             $comanda->actualizarEstadoDesdeItems();
@@ -462,7 +465,7 @@ class ComandaController extends Controller
     /** Platillos vendibles: recetas con precio, no dadas de baja. */
     private function platillos()
     {
-        return Receta::whereNotNull('precio_platillo')
+        return Receta::where('vendible',true)->where('es_extra',false)->whereNotNull('precio_platillo')
             ->orderBy('Nombre')
             ->get(['id', 'Nombre', 'precio_platillo']);
     }
@@ -499,7 +502,7 @@ class ComandaController extends Controller
 
     private function exigirConPrecio(Receta $receta): void
     {
-        if ($receta->precio_platillo === null) {
+        if ($receta->precio_platillo === null || !$receta->vendible || $receta->es_extra) {
             abort(422, "«{$receta->Nombre}» no tiene precio de venta y no se puede pedir.");
         }
     }

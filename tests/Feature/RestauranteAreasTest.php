@@ -26,4 +26,14 @@ class RestauranteAreasTest extends TestCase {
   $this->put(route('admin.comandas.item-cancelar',[$c,$nuevo]),['motivo'=>'Error del pedido'])->assertRedirect();
   $this->assertSame(100.0,$c->fresh()->total);
  }
+ public function test_menu_combo_y_produccion_consumen_composicion_y_registran_rendimiento(): void {
+  $this->admin();$r=$this->receta();
+  $this->post(route('admin.menu.crear'),['nombre'=>'Combo QA','precio'=>250,'clase'=>'combo','estacion'=>'barra','partes'=>[['base_id'=>$r->id,'porciones'=>2]]])->assertRedirect();
+  $combo=Receta::where('Nombre','Combo QA')->firstOrFail();$this->assertEquals(40,$combo->costoEstimado()['total']);
+  $salida=AlmacenProducto::create(['nombre'=>'Preparado QA','categoria'=>'ingrediente','subcategoria'=>'proteina_fresca','unidad'=>'kg','stock'=>0]);
+  $this->post(route('admin.menu.producir'),['receta_id'=>$r->id,'producto_id'=>$salida->id,'porciones'=>2,'cantidad_real'=>0.3,'lote'=>'QA-1'])->assertRedirect();
+  $this->assertEquals(0.3,$salida->fresh()->stock);$this->assertEquals(9.6,AlmacenProducto::where('nombre','Ingrediente QA')->firstOrFail()->stock);
+  $this->post(route('admin.menu.producir'),['receta_id'=>$r->id,'producto_id'=>$salida->id,'porciones'=>2,'cantidad_real'=>0.3,'lote'=>'QA-1'])->assertStatus(422);
+  $this->get(route('admin.menu.index'))->assertOk();
+ }
 }

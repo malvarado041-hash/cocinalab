@@ -83,7 +83,7 @@
                 @php $ic = $itemColors[$item->estado] ?? 'gray'; @endphp
                 <div class="px-6 py-4 flex flex-wrap items-center gap-3">
                     <div class="min-w-0 flex-1">
-                        <p class="font-medium text-gray-800">{{ $item->cantidad }} × {{ $item->receta->Nombre ?? '—' }}</p>
+                        <p class="font-medium text-gray-800">{{ $item->cantidad }} × {{ $item->receta->Nombre ?? '—' }} {{ $item->extra_nombre ? '+ '.$item->extra_nombre : '' }}</p>
                         @if ($item->notas)
                             <p class="text-xs text-gray-500">{{ $item->notas }}</p>
                         @endif
@@ -115,12 +115,13 @@
                 @csrf
                 <select aria-label="Platillo" name="receta_id" required class="col-span-6 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
                     <option value="">Agregar platillo…</option>
-                    @foreach (\App\Models\Receta::whereNotNull('precio_platillo')->orderBy('Nombre')->get(['id', 'Nombre', 'precio_platillo']) as $r)
+                    @foreach (\App\Models\Receta::where('vendible',true)->where('es_extra',false)->whereNotNull('precio_platillo')->orderBy('Nombre')->get(['id', 'Nombre', 'precio_platillo']) as $r)
                         <option value="{{ $r->id }}">{{ $r->Nombre }} — ${{ number_format($r->precio_platillo, 2) }}</option>
                     @endforeach
                 </select>
                 <input aria-label="Cantidad" type="number" name="cantidad" value="1" required min="1" max="99" class="col-span-2 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
                 <input aria-label="Notas del platillo" type="text" name="notas" placeholder="Notas" maxlength="255" class="col-span-3 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+                <label class="col-span-6">Extra <select name="extra_id"><option value="">Sin extra</option>@foreach(\App\Models\Receta::where('es_extra',true)->whereNotNull('precio_platillo')->get() as $extra)<option value="{{ $extra->id }}">{{ $extra->Nombre }} +${{ $extra->precio_platillo }}</option>@endforeach</select></label>
                 <label class="col-span-3">Comensal <input type="number" name="comensal" value="1" min="1" max="100"></label>
                 <button type="submit" class="col-span-1 btn-primary text-sm px-3 py-2" aria-label="Agregar platillo" title="Agregar"><i class="fas fa-plus"></i></button>
             </form>
