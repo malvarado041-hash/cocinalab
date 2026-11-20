@@ -26,19 +26,23 @@ class CocinaController extends Controller
         }
     }
 
-    public function index()
+    public function index(Request $request)
     {
         $this->exigirCocina();
 
+        $request->validate(['estacion'=>'nullable|in:caliente,fria,barra,postres']);
+        $estacion = $request->input('estacion');
         $items = ComandaItem::with(['comanda.mesero', 'receta'])
             ->whereIn('estado', ['pendiente', 'en_preparacion'])
             ->whereNotNull('enviada_at')
+            ->when($estacion,fn($q)=>$q->where('estacion',$estacion))
             ->whereHas('comanda', fn ($q) => $q->where('estado', 'en_cocina'))
             ->orderBy('created_at')
             ->get()
             ->groupBy('comanda_id');
 
-        return view('admin.cocina.index', compact('items'));
+        if($request->boolean('fragmento')) return response()->json(['html'=>view('admin.cocina._pedidos',compact('items'))->render()]);
+        return view('admin.cocina.index', compact('items','estacion'));
     }
 
     /** Avanza pendiente → en preparación → listo y recalcula la cuenta. */

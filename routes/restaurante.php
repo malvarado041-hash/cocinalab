@@ -12,3 +12,4 @@ Route::middleware(['auth','role:mesero,capitan'])->prefix('admin/comandas/{coman
  Route::put('servir',[\App\Http\Controllers\Admin\ComandaController::class,'servirItem'])->name('item-servir');
  Route::put('cancelar',[\App\Http\Controllers\Admin\ComandaController::class,'cancelarItem'])->name('item-cancelar');
 });
+Route::get('admin/comandas/{comanda}/estado',[\App\Http\Controllers\Admin\ComandaController::class,'estado'])->middleware(['auth','role:mesero,capitan,cajero,cocinero'])->name('admin.comandas.estado');

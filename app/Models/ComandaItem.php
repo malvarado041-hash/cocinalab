@@ -28,7 +28,7 @@ class ComandaItem extends Model
     protected $casts = ['enviada_at' => 'datetime', 'iniciado_at' => 'datetime', 'listo_at' => 'datetime', 'consumido_at' => 'datetime'];
 
     protected $fillable = [
-        'comanda_id', 'comensal', 'enviada_at', 'motivo_cancelacion',
+        'comanda_id', 'estacion', 'comensal', 'enviada_at', 'motivo_cancelacion',
         'receta_id',
         'cantidad',
         'precio_unitario',

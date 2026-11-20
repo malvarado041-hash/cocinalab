@@ -196,7 +196,7 @@ class ComandaController extends Controller
         $this->conCuentaBloqueada($comanda, function ($comanda) use ($receta, $data) {
             abort_unless($comanda->admiteCambios(), 422, 'La cuenta está cerrada.');
             $comanda->items()->create([
-                'receta_id' => $receta->id,
+                'receta_id' => $receta->id, 'estacion'=>$receta->estacion,
                 'cantidad' => $data['cantidad'],
                 'precio_unitario' => $receta->precio_platillo,
                 'notas' => $data['notas'] ?? null, 'comensal'=>$data['comensal'] ?? 1,
@@ -366,6 +366,12 @@ class ComandaController extends Controller
         return redirect()->route('admin.comandas.show', $nueva)->with('success', 'Cuenta dividida.');
     }
 
+    public function estado(Comanda $comanda)
+    {
+        $this->exigirVer($comanda);
+        return response()->json(['estado'=>$comanda->estado,'listos'=>$comanda->items()->where('estado','listo')->count()]);
+    }
+
     public function servirItem(Comanda $comanda, ComandaItem $item)
     {
         $this->exigirOperar();
@@ -483,7 +489,7 @@ class ComandaController extends Controller
             $this->exigirConPrecio($receta);
 
             $comanda->items()->create([
-                'receta_id' => $receta->id,
+                'receta_id' => $receta->id, 'estacion'=>$receta->estacion,
                 'cantidad' => $item['cantidad'],
                 'precio_unitario' => $receta->precio_platillo,
                 'notas' => $item['notas'] ?? null,

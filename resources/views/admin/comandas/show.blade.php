@@ -22,6 +22,7 @@
     ];
     $color = $estadoColors[$comanda->estado] ?? 'gray';
 @endphp
+<p id="aviso-listos" role="status" aria-live="polite" class="mb-4 font-semibold"></p>
 <div class="max-w-4xl mx-auto space-y-4 fade-in">
     @if (session('error'))
         <div class="p-4 bg-red-50 border border-red-200 text-red-800 rounded-lg" role="alert">{{ session('error') }}</div>
@@ -138,3 +139,9 @@
 @endforeach</section>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+setInterval(async()=>{if(document.hidden)return;try{const r=await fetch(@json(route('admin.comandas.estado',$comanda)),{headers:{Accept:'application/json'}});if(!r.ok)return;const d=await r.json();document.getElementById('aviso-listos').textContent=d.listos?d.listos+' platillo(s) listo(s) para servir. Actualiza la cuenta para servirlos.':'';}catch(e){}},10000);
+</script>
+@endpush
