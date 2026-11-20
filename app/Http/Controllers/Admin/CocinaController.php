@@ -32,6 +32,7 @@ class CocinaController extends Controller
 
         $items = ComandaItem::with(['comanda.mesero', 'receta'])
             ->whereIn('estado', ['pendiente', 'en_preparacion'])
+            ->whereNotNull('enviada_at')
             ->whereHas('comanda', fn ($q) => $q->where('estado', 'en_cocina'))
             ->orderBy('created_at')
             ->get()

@@ -15,4 +15,15 @@ class RestauranteAreasTest extends TestCase {
   $this->put(route('admin.salon.mover',$a),['mesa_id'=>$m->id])->assertStatus(422);$this->assertNull($a->fresh()->mesa_id);
   $this->get(route('admin.salon.index'))->assertOk();
  }
+ public function test_segunda_ronda_conserva_servidos_y_no_reenvia_items(): void {
+  $u=$this->admin();$r=$this->receta();$c=Comanda::create(['mesa'=>'Mesa QA','mesero_id'=>$u->id,'tipo'=>'mesa','estado'=>'servida']);
+  $anterior=$c->items()->create(['receta_id'=>$r->id,'cantidad'=>1,'precio_unitario'=>100,'estado'=>'servido','enviada_at'=>now()]);
+  $this->post(route('admin.comandas.items.store',$c),['receta_id'=>$r->id,'cantidad'=>2,'comensal'=>2])->assertRedirect();
+  $nuevo=$c->items()->latest('id')->first();$this->assertNull($nuevo->enviada_at);$this->assertSame('servido',$anterior->fresh()->estado);
+  $this->put(route('admin.comandas.enviar-cocina',$c))->assertRedirect();$this->assertNotNull($nuevo->fresh()->enviada_at);
+  $this->put(route('admin.comandas.enviar-cocina',$c))->assertStatus(422);
+  $this->assertSame(300.0,$c->fresh()->total);
+  $this->put(route('admin.comandas.item-cancelar',[$c,$nuevo]),['motivo'=>'Error del pedido'])->assertRedirect();
+  $this->assertSame(100.0,$c->fresh()->total);
+ }
 }

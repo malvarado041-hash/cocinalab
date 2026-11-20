@@ -77,6 +77,8 @@ class Comanda extends Model
         return $this->estado === 'abierta';
     }
 
+    public function admiteCambios(): bool { return !$this->cerrada_at && $this->estado !== 'cancelada'; }
+
     public function esCancelada(): bool
     {
         return $this->estado === 'cancelada';
@@ -90,21 +92,13 @@ class Comanda extends Model
      */
     public function actualizarEstadoDesdeItems(): void
     {
-        if (in_array($this->estado, ['servida', 'cancelada'], true)) {
-            return;
-        }
-
-        $estados = $this->items()->where('estado', '!=', 'cancelado')->pluck('estado')->all();
-
-        if (empty($estados)) {
-            $this->estado = 'abierta';
-        } elseif (in_array('en_preparacion', $estados, true) || in_array('pendiente', $estados, true)) {
-            $this->estado = in_array('en_preparacion', $estados, true) || in_array('listo', $estados, true) || in_array('servido', $estados, true)
-                ? 'en_cocina'
-                : 'abierta';
-        } else {
-            $this->estado = 'lista';
-        }
+        if ($this->cerrada_at || $this->estado === 'cancelada') return;
+        $items = $this->items()->where('estado','!=','cancelado')->get();
+        if ($items->isEmpty()) $this->estado = 'abierta';
+        elseif ($items->every(fn($i)=>$i->estado==='servido')) $this->estado = 'servida';
+        elseif ($items->every(fn($i)=>in_array($i->estado,['listo','servido'],true))) $this->estado = 'lista';
+        elseif ($items->contains(fn($i)=>$i->enviada_at || $i->estado!=='pendiente')) $this->estado = 'en_cocina';
+        else $this->estado = 'abierta';
 
         $this->save();
     }

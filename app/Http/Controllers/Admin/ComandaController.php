@@ -179,27 +179,29 @@ class ComandaController extends Controller
         $this->exigirVer($comanda);
         $this->exigirOperar();
 
-        if (! $comanda->esAbierta()) {
-            abort(422, 'Solo se pueden agregar platillos a una cuenta abierta.');
+        if (! $comanda->admiteCambios()) {
+            abort(422, 'La cuenta está cerrada o cancelada.');
         }
 
         $data = $request->validate([
             'receta_id' => ['required', 'exists:recetas,id'],
             'cantidad' => ['required', 'integer', 'min:1', 'max:99'],
             'notas' => ['nullable', 'string', 'max:255'],
+            'comensal' => ['nullable','integer','min:1','max:100'],
         ]);
 
         $receta = Receta::findOrFail($data['receta_id']);
         $this->exigirConPrecio($receta);
 
         $this->conCuentaBloqueada($comanda, function ($comanda) use ($receta, $data) {
-            abort_unless($comanda->esAbierta(), 422, 'Solo se agregan platillos a cuentas abiertas.');
+            abort_unless($comanda->admiteCambios(), 422, 'La cuenta está cerrada.');
             $comanda->items()->create([
                 'receta_id' => $receta->id,
                 'cantidad' => $data['cantidad'],
                 'precio_unitario' => $receta->precio_platillo,
-                'notas' => $data['notas'] ?? null,
+                'notas' => $data['notas'] ?? null, 'comensal'=>$data['comensal'] ?? 1,
             ]);
+            $comanda->actualizarEstadoDesdeItems();
 
         });
 
@@ -235,23 +237,15 @@ class ComandaController extends Controller
         $this->exigirVer($comanda);
         $this->exigirOperar();
 
-        if (! $comanda->esAbierta()) {
-            abort(422, 'La cuenta ya fue enviada a cocina.');
-        }
-
-        if ($comanda->items()->where('estado', '!=', 'cancelado')->count() === 0) {
-            return back()->with('error', 'Agrega al menos un platillo antes de enviar a cocina.');
-        }
-
         DB::transaction(function () use ($comanda) {
-            $comanda = Comanda::lockForUpdate()->findOrFail($comanda->id);
-            abort_unless($comanda->esAbierta(), 422, 'La cuenta ya fue enviada.');
-            $this->exigirVer($comanda);
-            abort_unless($comanda->items()->where('estado', '!=', 'cancelado')->exists(), 422, 'Agrega al menos un platillo.');
-            $comanda->estado = 'en_cocina';
-            $comanda->enviada_at = now();
-            $comanda->save();
-            EventoOperacion::create(['user_id' => Auth::id(), 'comanda_id' => $comanda->id, 'accion' => 'enviada_cocina']);
+            $cuenta = Comanda::lockForUpdate()->findOrFail($comanda->id);
+            $this->exigirVer($cuenta);
+            abort_unless($cuenta->admiteCambios(),422,'Cuenta cerrada o cancelada.');
+            $pendientes = $cuenta->items()->where('estado','pendiente')->whereNull('enviada_at');
+            abort_unless((clone $pendientes)->exists(),422,'No hay platillos nuevos para enviar.');
+            $pendientes->update(['enviada_at'=>now()]);
+            $cuenta->estado='en_cocina'; $cuenta->enviada_at=now(); $cuenta->save();
+            EventoOperacion::create(['user_id'=>Auth::id(),'comanda_id'=>$cuenta->id,'accion'=>'enviada_cocina']);
         });
 
         return back()->with('success', 'Cuenta enviada a cocina.');
@@ -370,6 +364,29 @@ class ComandaController extends Controller
         });
 
         return redirect()->route('admin.comandas.show', $nueva)->with('success', 'Cuenta dividida.');
+    }
+
+    public function servirItem(Comanda $comanda, ComandaItem $item)
+    {
+        $this->exigirOperar();
+        $this->conCuentaBloqueada($comanda,function($c)use($item){
+            $i=$c->items()->lockForUpdate()->findOrFail($item->id);
+            abort_unless($c->admiteCambios() && $i->estado==='listo',422,'El platillo todavía no está listo.');
+            $i->update(['estado'=>'servido']);$c->actualizarEstadoDesdeItems();
+            EventoOperacion::create(['user_id'=>Auth::id(),'comanda_id'=>$c->id,'item_id'=>$i->id,'accion'=>'servido']);
+        });return back()->with('success','Platillo servido.');
+    }
+    public function cancelarItem(Request $request, Comanda $comanda, ComandaItem $item)
+    {
+        abort_unless(Auth::user()->isPrivileged() || Auth::user()->hasRole('capitan'),403);
+        $d=$request->validate(['motivo'=>'required|string|min:5|max:255']);
+        $this->conCuentaBloqueada($comanda,function($c)use($item,$d){
+            $i=$c->items()->lockForUpdate()->findOrFail($item->id);
+            abort_unless($c->admiteCambios() && $i->estado!=='cancelado',422);
+            if($i->consumido_at) MovimientoInventario::where('comanda_item_id',$i->id)->update(['tipo'=>'merma','motivo'=>$d['motivo']]);
+            $i->update(['estado'=>'cancelado','motivo_cancelacion'=>$d['motivo']]);$c->actualizarEstadoDesdeItems();
+            EventoOperacion::create(['user_id'=>Auth::id(),'comanda_id'=>$c->id,'item_id'=>$i->id,'accion'=>'platillo_cancelado','detalle'=>$d['motivo']]);
+        });return back()->with('success','Platillo cancelado con motivo.');
     }
 
     public function trashed()

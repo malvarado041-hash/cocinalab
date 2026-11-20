@@ -41,14 +41,14 @@
 
         @if ($puedeOperar ?? false)
         <div class="mt-4 flex flex-wrap items-center gap-2">
-            @if ($comanda->estado === 'abierta')
+            @if ($comanda->admiteCambios())
                 <a href="{{ route('admin.comandas.edit', $comanda) }}" class="btn-secondary text-sm px-4 py-2">
                     <i class="fas fa-edit mr-2"></i> Editar datos
                 </a>
                 <form action="{{ route('admin.comandas.enviar-cocina', $comanda) }}" method="POST" class="inline">
                     @csrf @method('PUT')
                     <button type="submit" class="btn-primary text-sm px-4 py-2">
-                        <i class="fas fa-fire mr-2"></i> Enviar a cocina
+                        <i class="fas fa-fire mr-2"></i> Enviar platillos nuevos
                     </button>
                 </form>
             @endif
@@ -90,7 +90,10 @@
                     <span class="inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-full bg-{{ $ic }}-100 text-{{ $ic }}-700">
                         {{ $item->estado_label }}
                     </span>
-                    <span class="font-semibold text-gray-800">${{ number_format($item->subtotal, 2) }}</span>
+                    <span class="font-semibold text-gray-800">${{ number_format($item->subtotal, 2) }} · Comensal {{ $item->comensal }}</span>
+                    @if(($puedeOperar ?? false) && $comanda->admiteCambios() && $item->estado==='listo')<form method="POST" action="{{ route('admin.comandas.item-servir',[$comanda,$item]) }}">@csrf @method('PUT')<button class="btn-primary">Servir platillo</button></form>@endif
+                    @if($comanda->admiteCambios() && $item->estado!=='cancelado' && (auth()->user()->isPrivileged() || auth()->user()->hasRole('capitan')))<form method="POST" action="{{ route('admin.comandas.item-cancelar',[$comanda,$item]) }}">@csrf @method('PUT')<label>Motivo de cancelación <input name="motivo" minlength="5" maxlength="255" required></label><button class="btn-danger">Autorizar cancelación</button></form>@endif
+                    @if($item->motivo_cancelacion)<p>{{ $item->motivo_cancelacion }}</p>@endif
                     @if (($puedeOperar ?? false) && $comanda->esAbierta() && $item->estado === 'pendiente')
                         <form action="{{ route('admin.comandas.items.destroy', [$comanda, $item]) }}" method="POST" class="inline">
                             @csrf @method('DELETE')
@@ -105,7 +108,7 @@
             @endforelse
         </div>
 
-        @if (($puedeOperar ?? false) && $comanda->esAbierta())
+        @if (($puedeOperar ?? false) && $comanda->admiteCambios())
         <div class="px-6 py-4 border-t border-gray-100">
             <form action="{{ route('admin.comandas.items.store', $comanda) }}" method="POST" class="comanda-item-grid grid grid-cols-12 gap-2 items-center">
                 @csrf
@@ -117,6 +120,7 @@
                 </select>
                 <input aria-label="Cantidad" type="number" name="cantidad" value="1" required min="1" max="99" class="col-span-2 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
                 <input aria-label="Notas del platillo" type="text" name="notas" placeholder="Notas" maxlength="255" class="col-span-3 px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+                <label class="col-span-3">Comensal <input type="number" name="comensal" value="1" min="1" max="100"></label>
                 <button type="submit" class="col-span-1 btn-primary text-sm px-3 py-2" aria-label="Agregar platillo" title="Agregar"><i class="fas fa-plus"></i></button>
             </form>
         </div>

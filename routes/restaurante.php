@@ -8,3 +8,7 @@ Route::middleware(['auth','role:admin'])->prefix('admin')->name('admin.')->group
 Route::middleware(['auth','role:mesero,capitan'])->prefix('admin/salon')->name('admin.salon.')->controller(\App\Http\Controllers\Admin\SalonController::class)->group(function(){
  Route::get('/','index')->name('index');Route::post('zonas','zona')->name('zona');Route::put('mesas/{mesa}','mesa')->name('mesa');Route::post('reservas','reserva')->name('reserva');Route::put('reservas/{reserva}','reservaEstado')->name('reserva-estado');Route::post('espera','espera')->name('espera');Route::put('espera/{espera}','atender')->name('atender');Route::put('mover/{comanda}','mover')->name('mover');
 });
+Route::middleware(['auth','role:mesero,capitan'])->prefix('admin/comandas/{comanda}/items/{item}')->name('admin.comandas.')->group(function(){
+ Route::put('servir',[\App\Http\Controllers\Admin\ComandaController::class,'servirItem'])->name('item-servir');
+ Route::put('cancelar',[\App\Http\Controllers\Admin\ComandaController::class,'cancelarItem'])->name('item-cancelar');
+});
