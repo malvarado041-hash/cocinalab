@@ -86,4 +86,15 @@ class RestauranteAreasTest extends TestCase {
   $this->put(route('admin.mantenimiento.completar',$id),['observaciones'=>'Superficies limpias'])->assertRedirect();$this->put(route('admin.mantenimiento.verificar',$id))->assertRedirect();
   $this->get(route('admin.mantenimiento.index'))->assertOk();
  }
+ public function test_pedido_externo_cobra_envio_y_exige_pago_para_entregar(): void {
+  $u=$this->admin();$r=$this->receta();$c=Comanda::create(['mesa'=>'Entrega QA','mesero_id'=>$u->id,'tipo'=>'llevar']);$item=$c->items()->create(['receta_id'=>$r->id,'cantidad'=>1,'precio_unitario'=>100]);
+  $this->post(route('admin.clientes.guardar'),['nombre'=>'Cliente QA','consentimiento_contacto'=>0])->assertRedirect();$cl=DB::table('clientes')->value('id');
+  $this->post(route('admin.clientes.pedido'),['comanda_id'=>$c->id,'cliente_id'=>$cl,'canal'=>'reparto','direccion'=>'Dirección ficticia','cargo_envio'=>20,'referencia'=>'EXT-QA'])->assertRedirect();$p=DB::table('pedidos_externos')->value('id');$this->assertEquals(120,$c->fresh()->total);
+  $this->put(route('admin.clientes.avanzar',$p),['estado'=>'preparando'])->assertStatus(422);
+  $this->put(route('admin.comandas.enviar-cocina',$c))->assertRedirect();$this->put(route('admin.clientes.avanzar',$p),['estado'=>'preparando'])->assertRedirect();
+  $this->put(route('admin.cocina.avanzar',$item),['estado_actual'=>'pendiente'])->assertRedirect();$this->put(route('admin.cocina.avanzar',$item),['estado_actual'=>'en_preparacion'])->assertRedirect();
+  $this->put(route('admin.clientes.avanzar',$p),['estado'=>'listo'])->assertRedirect();$this->put(route('admin.clientes.avanzar',$p),['estado'=>'en_ruta','repartidor'=>'Repartidor QA'])->assertRedirect();$this->put(route('admin.clientes.avanzar',$p),['estado'=>'entregado'])->assertStatus(422);
+  $this->put(route('admin.comandas.marcar-servida',$c))->assertRedirect();$this->post(route('admin.caja.abrir'),['fondo'=>0])->assertRedirect();$this->post(route('admin.caja.cobrar',$c),['pagos'=>[['metodo'=>'tarjeta','importe'=>120]]])->assertRedirect();
+  $this->put(route('admin.clientes.avanzar',$p),['estado'=>'entregado'])->assertRedirect();$this->get(route('admin.clientes.index'))->assertOk()->assertSee('Cliente QA');
+ }
 }

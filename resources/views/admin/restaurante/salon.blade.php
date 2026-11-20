@@ -2,7 +2,9 @@
 @section('title','Salón y reservas')
 @section('header-title','Salón y reservas')
 @section('content')
-<p>Reservas en la zona horaria del restaurante. Abre la cuenta al sentar al grupo.</p><div class="module-grid"><form class="module-card" method="POST" action="{{ route('admin.salon.reserva') }}">@csrf <h3>Nueva reserva</h3>@include('admin.partials.campo',['name'=>'mesa_id','label'=>'Mesa','type'=>'select','options'=>$mesas->pluck('nombre','id')])
+<p>Reservas en la zona horaria del restaurante. Abre la cuenta al sentar al grupo.</p><div class="module-grid"><form class="module-card" method="POST" action="{{ route('admin.salon.reserva') }}">@csrf <h3>Nueva reserva</h3>
+@include('admin.partials.campo',['name'=>'cliente_id','label'=>'Cliente registrado (opcional)','type'=>'select','options'=>[''=>'Sin vincular']+\Illuminate\Support\Facades\DB::table('clientes')->pluck('nombre','id')->all(),'required'=>false])
+@include('admin.partials.campo',['name'=>'mesa_id','label'=>'Mesa','type'=>'select','options'=>$mesas->pluck('nombre','id')])
 @include('admin.partials.campo',['name'=>'nombre','label'=>'Nombre','type'=>'text'])
 @include('admin.partials.campo',['name'=>'telefono','label'=>'Teléfono','type'=>'text','required'=>false])
 @include('admin.partials.campo',['name'=>'personas','label'=>'Personas','type'=>'number','min'=>1])

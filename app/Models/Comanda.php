@@ -26,7 +26,7 @@ class Comanda extends Model
     protected $casts = ['cerrada_at' => 'datetime', 'enviada_at' => 'datetime'];
 
     protected $fillable = [
-        'descuento', 'descuento_motivo', 'propina', 'mesa_id', 'comensales', 'cerrada_at',
+        'cliente_id', 'cargo_envio', 'descuento', 'descuento_motivo', 'propina', 'mesa_id', 'comensales', 'cerrada_at',
         'mesa',
         'tipo',
         'mesero_id',
@@ -58,7 +58,7 @@ class Comanda extends Model
             ->sum(fn ($i) => (int) $i->cantidad * (float) $i->precio_unitario), 2);
     }
 
-    public function getTotalAttribute(): float { return round(max(0,$this->subtotal-(float)$this->descuento),2); }
+    public function getTotalAttribute(): float { return round(max(0,$this->subtotal-(float)$this->descuento)+(float)$this->cargo_envio,2); }
 
     public function getEstadoLabelAttribute(): string
     {
