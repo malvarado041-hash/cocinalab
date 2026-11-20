@@ -133,3 +133,5 @@ Route::middleware(['auth', 'role:cajero'])->prefix('admin/caja')->name('admin.ca
     Route::post('comandas/{comanda}/cobrar', [CajaController::class, 'cobrar'])->name('cobrar');
     Route::get('comandas/{comanda}/ticket', [CajaController::class, 'ticket'])->name('ticket');
 });
+
+require __DIR__.'/restaurante.php';

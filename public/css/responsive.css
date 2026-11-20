@@ -117,3 +117,12 @@ img, video { max-width: 100%; }
     .table-scroll th:first-child, .table-scroll td:first-child { min-width: 12rem; }
     .table-scroll td :is(a,p,span) { overflow-wrap: break-word; }
 }
+
+.module-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:1rem; align-items:start; }
+.module-card { background:#fff; border:1px solid #e5e7eb; border-radius:1rem; padding:1rem; margin-bottom:1rem; min-width:0; overflow-wrap:anywhere; }
+.module-card h3,.module-card h4 { font-weight:700; margin-bottom:.75rem; }
+.module-field { display:flex; flex-direction:column; gap:.375rem; margin-block:.75rem; min-width:0; }
+.module-field :is(input,select,textarea) { width:100%; min-height:44px; padding:.6rem; border:1px solid #9ca3af; border-radius:.5rem; background:white; color:#111827; }
+.module-actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-block:1rem; align-items:center; }
+html.dark .module-card { background:#1e293b; border-color:#475569; color:#e2e8f0; }
+html.dark .module-field :is(input,select,textarea) { background:#0f172a; color:#e2e8f0; }
