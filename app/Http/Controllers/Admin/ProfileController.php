@@ -24,6 +24,7 @@ class ProfileController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'min:3', 'max:100', Rule::unique('users', 'name')->ignore($user->id)],
             'email' => ['nullable', 'email', 'max:200', Rule::unique('users', 'email')->ignore($user->id)],
+            'current_password' => ['required_with:password', 'current_password'],
             'password' => ['nullable', 'string', 'min:8', 'confirmed'],
         ]);
 

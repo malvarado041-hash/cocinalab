@@ -101,6 +101,8 @@
                 </div>
                 <div class="p-6 space-y-4">
                     <div>
+                        <label>Contraseña actual <input type="password" name="current_password" autocomplete="current-password"></label>
+                        @error('current_password')<p>{{ $message }}</p>@enderror
                         <label for="password" class="block text-sm font-medium text-gray-700 mb-1.5">Nueva contraseña</label>
                         <div class="relative">
                             <input type="password" id="password" name="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres"
@@ -181,7 +183,7 @@
                     </div>
                 </div>
                 <div class="p-6 flex flex-col sm:flex-row gap-3">
-                    <a href="{{ route('home') }}" class="btn-secondary px-6 py-2.5 text-center flex-1">
+                    <a href="{{ route(auth()->user()->isSistemas() ? 'admin.sistemas' : (auth()->user()->isAlmacen() ? 'admin.almacen.index' : 'admin.inicio')) }}" class="btn-secondary px-6 py-2.5 text-center flex-1">
                         <i class="fas fa-external-link-alt mr-2"></i> Ver sitio
                     </a>
                     <form action="{{ route('logout') }}" method="POST" class="flex-1">

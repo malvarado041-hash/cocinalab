@@ -57,8 +57,6 @@ Route::middleware(['auth', 'deny.almacen', 'role:admin'])->prefix('admin')->name
 
     Route::resource('recetas', AdminRecetaController::class);
 
-    Route::get('/perfil', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::put('/perfil', [ProfileController::class, 'update'])->name('profile.update');
 });
 
 // Módulos operativos: accesibles para admin, sistemas y rol almacen.
@@ -123,4 +121,9 @@ Route::middleware(['auth', 'role:sistemas'])->prefix('admin')->name('admin.')->g
     Route::get('comandas/dadas-de-baja', [ComandaController::class, 'trashed'])->name('comandas.trashed');
     Route::put('comandas/{id}/restaurar', [ComandaController::class, 'restore'])->name('comandas.restore');
     Route::delete('comandas/{id}/eliminar-definitivo', [ComandaController::class, 'forceDestroy'])->name('comandas.forceDestroy');
+});
+
+Route::middleware(['auth', 'role:admin,sistemas,mesero,cocinero,capitan,cajero,almacen'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('perfil', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('perfil', [ProfileController::class, 'update'])->name('profile.update');
 });
