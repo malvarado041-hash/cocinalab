@@ -12,7 +12,7 @@ En Nueva receta, el selector toma directamente los productos activos de `almacen
 
 Crear mesas desde Mesas; abrir cuentas desde una mesa libre. Para llevar se usa una etiqueta sin mesa registrada. Mesero opera sus cuentas, capitán puede asignarlas, cocinero usa Cocina y cajero usa Caja.
 
-Unir y dividir se permite antes de enviar a cocina. Al enviar, los pedidos aparecen en Cocina. Tomar inicia la preparación; Listo descuenta ingredientes una sola vez, dentro de la misma transacción. Si falta stock, unidades o vínculos, el pedido no avanza. Las salidas usan lotes por próxima caducidad; se rechazan lotes vencidos. El stock anterior sin lote sigue disponible sin trazabilidad por lote: registrar los nuevos ingresos con código y caducidad.
+Unir y dividir cantidades se permite antes de enviar a cocina. La separación por comensal también está disponible para cuentas servidas pendientes de cobro. Al enviar, los pedidos aparecen en Cocina. Tomar inicia la preparación; Listo descuenta ingredientes una sola vez, dentro de la misma transacción. Si falta stock, unidades o vínculos, el pedido no avanza. Las salidas usan lotes por próxima caducidad; se rechazan lotes vencidos. El stock anterior sin lote sigue disponible sin trazabilidad por lote: registrar los nuevos ingresos con código y caducidad.
 
 Cancelar una cuenta que contiene platos listos clasifica sus consumos como merma y no devuelve existencias. Marcar servida permite cobrarla. La mesa queda ocupada hasta cobrar todas sus cuentas. La división conserva la mesa para que esta permanezca ocupada mientras haya cuentas pendientes.
 
@@ -20,7 +20,7 @@ En Almacén → Movimientos se registran compras, ajustes y mermas. La compra co
 
 ## Caja
 
-Cada cajero abre una caja con fondo inicial. El cobro exige una cuenta servida y el importe exacto, distribuido en efectivo y/o tarjeta. Tarjeta significa registro de un pago realizado en terminal externa; CocinaLab no procesa tarjetas ni almacena sus números. El efectivo recibido calcula cambio. Al cerrar, se compara el contado con fondo + cobros en efectivo. Los pagos confirmados no se editan ni se cobran dos veces.
+Cada cajero abre una caja con fondo inicial. El cobro exige una cuenta servida y el importe exacto más la propina declarada, distribuido en efectivo y/o tarjeta. Tarjeta significa registro de un pago realizado en terminal externa; CocinaLab no procesa tarjetas ni almacena sus números. El efectivo recibido calcula cambio. Al cerrar, se compara el contado con fondo + cobros en efectivo. Los pagos confirmados no se editan ni se cobran dos veces.
 
 ## Reportes y configuración
 
@@ -39,3 +39,22 @@ Para recuperar:
 5. Ejecutar `php artisan up`.
 
 Para automatizar el respaldo en el servidor, configurar el planificador del sistema con la frecuencia y retención apropiadas. No se activa un cron automáticamente.
+
+## Áreas del restaurante
+
+Aplicar `php artisan migrate` antes de abrir los módulos nuevos. Las migraciones añaden estructura y valores iniciales sin inventar precios, costos o existencias. No es necesario volver a ejecutar el seeder.
+
+- **Puesta en marcha:** muestra mesas, precios, costos, inventario y cajero pendientes. Permite asignar precio y rendimiento; las cantidades y unidades se completan desde el editor de recetas.
+- **Salón y recepción:** zonas, coordenadas del plano, reservas con hora local y prevención de solapamientos, lista de espera y traslado de cuentas. Las mesas cobradas quedan pendientes de limpieza. El encargado las libera desde Salón.
+- **Comandas:** admite rondas mientras la cuenta no esté cobrada ni cancelada. Cada envío incluye únicamente los nuevos platillos. Se puede servir por platillo y separar por comensal al cobrar. Las cancelaciones individuales requieren capitán o administrador y motivo; lo ya consumido se clasifica como merma.
+- **Cocina y barra:** estaciones caliente, fría, barra y postres; cada platillo conserva la estación al pedirlo. La pantalla consulta actualizaciones cada diez segundos sin recargar la página. El mesero recibe un aviso dentro de la cuenta cuando hay platillos listos.
+- **Menú y producción:** productos directos de inventario, tamaños, combos, subrecetas y extras. Las composiciones se copian al crearse: editar una base posteriormente no cambia productos anteriores. Para recalcular una composición, editar sus ingredientes. El precio de un extra se captura en el pedido. La producción por lote descuenta ingredientes y da entrada al producto terminado con rendimiento real y costo calculado; usa siempre un lote nuevo.
+- **Compras:** el almacén solicita; el administrador aprueba. Las recepciones parciales actualizan stock, lotes y precios. Las devoluciones retiran del lote de recepción disponible en central. Los pagos son registros de operaciones ya realizadas externamente, no transferencias bancarias. El saldo considera recepciones, devoluciones y pagos; puede quedar a favor tras una devolución posterior al pago.
+- **Inventario por área:** el stock de la ficha es el total del restaurante. El central se calcula restando lo asignado a otras áreas. Los traslados conservan la trazabilidad por lote y no cambian el total. Al asociar un área a una estación, transferir existencias antes del siguiente servicio. Las compras y producciones ingresan al central. Los conteos ajustan diferencias y rechazan un stock teórico que cambió durante la captura.
+- **Caja y administración:** propinas separadas de ventas, descuentos autorizados, gastos, ingresos, retiros, devolución de pagos sin alterar el cobro original, arqueo por denominaciones y revisión de cierres. El importe de los pagos incluye la propina declarada. Separar por comensal mueve platillos completos y distribuye el descuento proporcionalmente; conserva los consumos originales.
+- **Personal:** el empleado registra su entrada y salida y consulta sus turnos. El administrador asigna horarios sin solapamientos, registra permisos y cambios y entrega propinas de una caja origen cerrada desde su caja actual abierta. La entrega se descuenta del efectivo esperado; no puede superar las propinas pendientes ni el efectivo disponible.
+- **Limpieza y mantenimiento:** configurar tareas diarias o semanales y generar la lista de la fecha. La generación es manual e idempotente; no hay un cron habilitado. El responsable completa con observaciones y el encargado verifica. Registrar equipos, estados, mantenimiento previsto y temperaturas con rangos configurados por el restaurante. Las lecturas fuera de rango generan incidencias visibles en la aplicación.
+- **Clientes y pedidos externos:** guardar clientes, vincular reservas y cuentas y registrar pedidos para recoger o repartir. Crear primero una cuenta de tipo Para llevar. El cargo de envío forma parte del total; el pedido no puede marcarse entregado antes de cobrar. El seguimiento de reparto es interno, sin integración con plataformas ni mensajes automáticos. El consentimiento comercial no autoriza envíos desde esta aplicación.
+- **Gerencia:** filtrar hasta 366 días por zona local; consultar ticket medio, ventas por mesero, rotación de mesas, preparación por estación, márgenes, gastos, mermas y alertas. Exportar el resumen en CSV. El resultado operativo estimado excluye impuestos y costos no registrados. No se presenta un resultado completo si faltan consumos históricos. Las propinas se separan de ventas; las devoluciones corresponden a la fecha en que se registran. Los pagos de compras no se vuelven a restar del resultado porque su costo se reconoce al consumir inventario.
+
+Los módulos se muestran según el rol. Las autorizaciones de acciones sensibles también se comprueban en el servidor; ocultar un botón no constituye el control de acceso.

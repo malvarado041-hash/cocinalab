@@ -97,4 +97,16 @@ class RestauranteAreasTest extends TestCase {
   $this->put(route('admin.comandas.marcar-servida',$c))->assertRedirect();$this->post(route('admin.caja.abrir'),['fondo'=>0])->assertRedirect();$this->post(route('admin.caja.cobrar',$c),['pagos'=>[['metodo'=>'tarjeta','importe'=>120]]])->assertRedirect();
   $this->put(route('admin.clientes.avanzar',$p),['estado'=>'entregado'])->assertRedirect();$this->get(route('admin.clientes.index'))->assertOk()->assertSee('Cliente QA');
  }
+ public function test_gerencia_separa_propinas_costos_gastos_y_oculta_modulo_a_meseros(): void {
+  $u=$this->admin();$r=$this->receta();$c=Comanda::create(['mesa'=>'QA','mesero_id'=>$u->id,'tipo'=>'mesa','estado'=>'en_cocina']);$it=$c->items()->create(['receta_id'=>$r->id,'cantidad'=>1,'precio_unitario'=>100,'estado'=>'en_preparacion','enviada_at'=>now()]);
+  $this->put(route('admin.cocina.avanzar',$it),['estado_actual'=>'en_preparacion'])->assertRedirect();$this->put(route('admin.comandas.marcar-servida',$c))->assertRedirect();$this->post(route('admin.caja.abrir'),['fondo'=>0]);$this->post(route('admin.caja.cobrar',$c),['propina'=>10,'pagos'=>[['metodo'=>'tarjeta','importe'=>110]]])->assertRedirect();
+  $this->post(route('admin.finanzas.gasto'),['fecha'=>\App\Models\Ajuste::hoy(),'categoria'=>'Servicios','importe'=>5,'descripcion'=>'Gasto de prueba','referencia'=>'G-QA']);
+  $this->get(route('admin.gerencia.index'))->assertOk()->assertViewHas('resumen',fn($x)=>$x['Ventas cobradas sin propina']===100.0&&$x['Costo de platillos vendidos']===20.0&&$x['Resultado operativo estimado']===75.0);
+  $this->get(route('admin.gerencia.csv'))->assertOk()->assertDownload('gerencia.csv');
+  $this->actingAs(User::factory()->create(['role'=>'mesero','status'=>'activo']))->get(route('admin.gerencia.index'))->assertForbidden();
+ }
+ public function test_pantallas_operativas_nuevas_renderizan_y_roles_respetan_areas(): void {
+  $this->admin();foreach(['admin.puesta-marcha','admin.dashboard','admin.salon.index','admin.menu.index','admin.compras.index','admin.existencias.index','admin.finanzas.index','admin.personal.index','admin.mantenimiento.index','admin.clientes.index','admin.gerencia.index'] as $ruta)$this->get(route($ruta))->assertOk();
+  $this->actingAs(User::factory()->create(['role'=>'almacen','status'=>'activo']))->get(route('admin.finanzas.index'))->assertForbidden();$this->get(route('admin.compras.index'))->assertOk();$this->get(route('admin.clientes.index'))->assertForbidden();
+ }
 }
