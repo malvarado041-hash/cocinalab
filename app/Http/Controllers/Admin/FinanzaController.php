@@ -16,7 +16,17 @@ class FinanzaController extends Controller
 {
     public function index()
     {
-        return view('admin.restaurante.finanzas', ['caja' => Caja::where('user_id', auth()->id())->whereNull('cerrada_at')->first(), 'cuentas' => Comanda::where('estado', '!=', 'cancelada')->whereNull('cerrada_at')->get(), 'cerradas' => Comanda::whereNotNull('cerrada_at')->whereHas('items')->latest('id')->limit(50)->get(), 'cierres' => Caja::whereNotNull('cerrada_at')->latest('id')->limit(50)->get(), 'gastos' => DB::table('gastos_restaurante')->latest('id')->limit(50)->get(), 'movimientos' => DB::table('movimientos_caja')->latest('id')->limit(50)->get(), 'devoluciones' => DB::table('devoluciones_caja')->latest('id')->limit(50)->get()]);
+        $propia = ! auth()->user()->isAdmin();
+        $cajas = Caja::query()->when($propia, fn ($q) => $q->where('user_id', auth()->id()))->select('id');
+        return view('admin.restaurante.finanzas', [
+            'caja' => Caja::where('user_id', auth()->id())->whereNull('cerrada_at')->first(),
+            'cuentas' => Comanda::where('estado', '!=', 'cancelada')->whereNull('cerrada_at')->get(),
+            'cerradas' => Comanda::whereNotNull('cerrada_at')->whereHas('items')->when($propia, fn ($q) => $q->whereIn('id', DB::table('cobros')->select('comanda_id')->whereIn('caja_id', clone $cajas)))->latest('id')->limit(50)->get(),
+            'cierres' => Caja::whereNotNull('cerrada_at')->when($propia, fn ($q) => $q->where('user_id', auth()->id()))->latest('id')->limit(50)->get(),
+            'gastos' => DB::table('gastos_restaurante')->when($propia, fn ($q) => $q->where('user_id', auth()->id()))->latest('id')->limit(50)->get(),
+            'movimientos' => DB::table('movimientos_caja')->when($propia, fn ($q) => $q->whereIn('caja_id', clone $cajas))->latest('id')->limit(50)->get(),
+            'devoluciones' => DB::table('devoluciones_caja')->when($propia, fn ($q) => $q->whereIn('caja_id', clone $cajas))->latest('id')->limit(50)->get(),
+        ]);
     }
 
     private function admin()
