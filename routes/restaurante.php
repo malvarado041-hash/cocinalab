@@ -35,6 +35,7 @@ Route::middleware(['auth', 'audit.area', 'role:mesero,capitan'])->prefix('admin/
 Route::get('admin/comandas/{comanda}/estado', [ComandaController::class, 'estado'])->middleware(['auth', 'audit.area', 'role:mesero,capitan,cajero,cocinero'])->name('admin.comandas.estado');
 Route::middleware(['auth', 'audit.area', 'role:cocinero,capitan'])->prefix('admin/menu')->name('admin.menu.')->controller(MenuController::class)->group(function () {
     Route::get('/', 'index')->name('index');
+    Route::get('fichas', 'fichas')->name('fichas');
     Route::post('/', 'crear')->name('crear');
     Route::put('{receta}', 'actualizar')->name('actualizar');
     Route::post('produccion/registrar', 'producir')->name('producir');

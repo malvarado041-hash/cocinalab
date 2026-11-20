@@ -23,6 +23,13 @@ class MenuController extends Controller
         return view('admin.restaurante.menu', ['listado' => Receta::when($request->filled('q'), fn ($q) => $q->where('Nombre', 'like', '%'.$request->q.'%'))->orderBy('Nombre')->paginate(12)->withQueryString(), 'recetas' => Receta::orderBy('Nombre')->get(), 'productos' => AlmacenProducto::orderBy('nombre')->get(), 'producciones' => DB::table('producciones')->latest('id')->limit(50)->get()]);
     }
 
+    public function fichas(Request $r)
+    {
+        $r->validate(['q' => 'nullable|string|max:100']);
+        $recetas = Receta::with('ingredientes')->when($r->filled('q'), fn ($q) => $q->where('Nombre', 'like', '%'.$r->q.'%'))->orderBy('Nombre')->paginate(12)->withQueryString();
+        return view('admin.restaurante.fichas', compact('recetas'));
+    }
+
     private function administrar()
     {
         abort_unless(auth()->user()->isPrivileged(), 403);

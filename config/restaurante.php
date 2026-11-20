@@ -1,5 +1,6 @@
 <?php
 return ['areas'=>[
+    ['titulo'=>'Fichas de recetas','ruta'=>'admin.menu.fichas','roles'=>['cocinero','capitan']],
     ['titulo'=>'Mis tareas','ruta'=>'admin.tareas.index','roles'=>['mesero','cocinero','capitan','cajero','almacen']],
     ['titulo'=>'Puesta en marcha','ruta'=>'admin.puesta-marcha','roles'=>[]],
     ['titulo'=>'Movimientos y lotes','ruta'=>'admin.movimientos.index','roles'=>['almacen']],

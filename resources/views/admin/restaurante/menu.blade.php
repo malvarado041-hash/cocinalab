@@ -2,6 +2,7 @@
 @section('title','Menú y producción')
 @section('header-title','Menú y producción')
 @section('content')
+<a class="btn-secondary" href="{{ route('admin.menu.fichas') }}">Consultar fichas de recetas y alérgenos</a>
 <form method="GET" class="module-card"><label>Buscar producto de menú <input name="q" value="{{ request('q') }}"></label><button class="btn-secondary">Buscar</button></form><p>Variantes, combos y subrecetas copian la composición de las bases al crearse. Los cambios posteriores a la base requieren editar la nueva receta. Registra alérgenos en cada producto.</p><div class="module-grid">@if(auth()->user()->isPrivileged())<form class="module-card" method="POST" action="{{ route('admin.menu.crear') }}">@csrf <h3>Producto, tamaño, combo o extra</h3>@include('admin.partials.campo',['name'=>'nombre','label'=>'Nombre de venta','type'=>'text'])
 @include('admin.partials.campo',['name'=>'clase','label'=>'Clase','type'=>'select','options'=>['producto'=>'Producto de inventario','variante'=>'Tamaño o variante','combo'=>'Combo','subreceta'=>'Subreceta','extra'=>'Extra']])
 @include('admin.partials.campo',['name'=>'precio','label'=>'Precio por unidad o porción','type'=>'number','step'=>'0.01','min'=>'0.01'])
