@@ -81,6 +81,7 @@ class RestauranteAreasTest extends TestCase
         $combo = Receta::where('Nombre', 'Combo QA')->firstOrFail();
         $this->assertEquals(40, $combo->costoEstimado()['total']);
         $salida = AlmacenProducto::create(['nombre' => 'Preparado QA', 'categoria' => 'ingrediente', 'subcategoria' => 'proteina_fresca', 'unidad' => 'kg', 'stock' => 0]);
+        $this->actingAs(User::factory()->create(['role' => 'cocinero', 'status' => 'activo']));
         $this->post(route('admin.menu.producir'), ['receta_id' => $r->id, 'producto_id' => $salida->id, 'porciones' => 2, 'cantidad_real' => 0.3, 'lote' => 'QA-1'])->assertRedirect();
         $this->assertEquals(0.3, $salida->fresh()->stock);
         $this->assertEquals(9.6, AlmacenProducto::where('nombre', 'Ingrediente QA')->firstOrFail()->stock);

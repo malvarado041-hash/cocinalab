@@ -60,6 +60,9 @@ class FlujoDemoTest extends TestCase
         $this->assertDatabaseCount('cobros', 2);
         $this->put(route('admin.caja.cerrar', $caja), ['efectivo_contado' => 1083])->assertRedirect();
         $this->assertEquals(0, $caja->fresh()->diferencia);
+        $this->actingAs($mesero)->put(route('admin.salon.limpiar', $mesa))->assertRedirect();
+        $this->assertSame('disponible', $mesa->fresh()->servicio);
+        $this->get(route('admin.mesas.index'))->assertOk()->assertSee(route('admin.comandas.create', ['mesa_id' => $mesa->id]), false);
     }
 
     public function test_mesas_reservadas_o_pendientes_de_limpieza_no_se_ofrecen_como_libres(): void
