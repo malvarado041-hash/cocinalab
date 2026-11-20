@@ -354,7 +354,7 @@ class ComandaController extends Controller
             abort_unless($item->estado === 'pendiente' && $d['cantidad'] <= $item->cantidad, 422);
             abort_if($c->items()->count() === 1 && $item->cantidad === $d['cantidad'], 422, 'Debe quedar al menos un platillo en la cuenta original.');
             $n = Comanda::create(['mesa' => $c->mesa.' (dividida)', 'mesa_id' => $c->mesa_id, 'tipo' => $c->tipo, 'mesero_id' => $c->mesero_id, 'comensales' => 1]);
-            $n->items()->create(['receta_id' => $item->receta_id, 'cantidad' => $d['cantidad'], 'precio_unitario' => $item->precio_unitario, 'notas' => $item->notas]);
+            $n->items()->create(['receta_id' => $item->receta_id, 'cantidad' => $d['cantidad'], 'precio_unitario' => $item->precio_unitario, 'notas' => $item->notas,'extra_receta_id'=>$item->extra_receta_id,'extra_nombre'=>$item->extra_nombre,'estacion'=>$item->estacion,'comensal'=>$item->comensal]);
             if ($d['cantidad'] === $item->cantidad) {
                 $item->delete();
             } else {

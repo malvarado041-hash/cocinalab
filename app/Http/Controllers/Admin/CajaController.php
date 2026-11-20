@@ -33,11 +33,13 @@ class CajaController extends Controller
     public function cerrar(Request $r, Caja $caja)
     {
         abort_unless($caja->user_id === auth()->id(), 403);
-        $d = $r->validate(['efectivo_contado' => 'required|numeric|min:0|max:99999999.99']);
+        $d = $r->validate(['efectivo_contado'=>'required_without:denominaciones|nullable|numeric|min:0|max:99999999.99','denominaciones'=>'nullable|array','denominaciones.*'=>'integer|min:0|max:10000']);
+        if(!empty($d['denominaciones'])) { $total=0;foreach($d['denominaciones'] as $centavos=>$cantidad){abort_unless(in_array((int)$centavos,[100000,50000,20000,10000,5000,2000,1000,500,200,100,50],true),422,'Denominación no válida.');$total+=(int)$centavos*$cantidad;} $d['efectivo_contado']=$total/100; }
         DB::transaction(function () use ($caja, $d) {
             $c = Caja::lockForUpdate()->findOrFail($caja->id);
             abort_if($c->cerrada_at, 422);
-            $esperado = round($c->fondo + Cobro::where('caja_id', $c->id)->where('metodo', 'efectivo')->sum('importe'), 2);
+            $esperado = app(CajaService::class)->esperado($c);
+            if(isset($d['denominaciones'])) $c->forceFill(['denominaciones'=>json_encode($d['denominaciones'])]);
             $c->update(['efectivo_contado' => $d['efectivo_contado'], 'efectivo_esperado' => $esperado, 'diferencia' => round($d['efectivo_contado'] - $esperado, 2), 'cerrada_at' => now()]);
         });
 
@@ -46,8 +48,8 @@ class CajaController extends Controller
 
     public function cobrar(Request $r, Comanda $comanda)
     {
-        $d = $r->validate(['pagos' => 'required|array|min:1|max:2', 'pagos.*.metodo' => 'required|in:efectivo,tarjeta', 'pagos.*.importe' => 'required|numeric|gt:0|max:9999999.99', 'pagos.*.recibido' => 'nullable|numeric|min:0|max:9999999.99']);
-        app(CajaService::class)->cobrar($comanda, $d['pagos']);
+        $d = $r->validate(['propina'=>'nullable|numeric|min:0|max:999999','pagos' => 'required|array|min:1|max:2', 'pagos.*.metodo' => 'required|in:efectivo,tarjeta', 'pagos.*.importe' => 'required|numeric|gt:0|max:9999999.99', 'pagos.*.recibido' => 'nullable|numeric|min:0|max:9999999.99']);
+        app(CajaService::class)->cobrar($comanda, $d['pagos'],(float)($d['propina']??0));
 
         return redirect()->route('admin.caja.ticket', $comanda)->with('success', 'Pago registrado.');
     }

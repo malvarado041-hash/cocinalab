@@ -19,9 +19,9 @@ class VentasController extends Controller
         $desde = Carbon::parse($d['desde'] ?? now($zona)->startOfMonth()->toDateString(), $zona)->startOfDay()->utc();
         $hasta = Carbon::parse($d['hasta'] ?? now($zona)->toDateString(), $zona)->endOfDay()->utc();
         $cobros = Cobro::whereBetween('created_at', [$desde, $hasta])->get();
-        $dias = $cobros->groupBy(fn ($p) => $p->created_at->copy()->timezone($zona)->format('Y-m-d'))->map(fn ($g) => $g->sum('importe'));
-        $metodos = $cobros->groupBy('metodo')->map(fn ($g) => $g->sum('importe'));
-        $turnos = $cobros->groupBy('caja_id')->map(fn ($g) => $g->sum('importe'));
+        $dias = $cobros->groupBy(fn ($p) => $p->created_at->copy()->timezone($zona)->format('Y-m-d'))->map(fn ($g) => $g->sum(fn($p)=>$p->importe-$p->propina));
+        $metodos = $cobros->groupBy('metodo')->map(fn ($g) => $g->sum(fn($p)=>$p->importe-$p->propina));
+        $turnos = $cobros->groupBy('caja_id')->map(fn ($g) => $g->sum(fn($p)=>$p->importe-$p->propina));
         $items = ComandaItem::with(['receta' => fn ($q) => $q->withTrashed()])->where('estado', '!=', 'cancelado')->whereIn('comanda_id', $cobros->pluck('comanda_id')->unique())->get();
         $costos = MovimientoInventario::whereIn('comanda_item_id', $items->pluck('id'))->get()->groupBy('comanda_item_id');
         $platillos = $items->groupBy('receta_id')->map(function ($g) use ($costos) {

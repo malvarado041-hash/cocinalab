@@ -26,7 +26,7 @@ class Comanda extends Model
     protected $casts = ['cerrada_at' => 'datetime', 'enviada_at' => 'datetime'];
 
     protected $fillable = [
-        'mesa_id', 'comensales', 'cerrada_at',
+        'descuento', 'descuento_motivo', 'propina', 'mesa_id', 'comensales', 'cerrada_at',
         'mesa',
         'tipo',
         'mesero_id',
@@ -50,13 +50,15 @@ class Comanda extends Model
     }
 
     /** Total calculado: suma cantidad × precio foto (sin cancelados). */
-    public function getTotalAttribute(): float
+    public function getSubtotalAttribute(): float
     {
         $items = $this->relationLoaded('items') ? $this->items : $this->items()->get();
 
         return round($items->where('estado', '!=', 'cancelado')
             ->sum(fn ($i) => (int) $i->cantidad * (float) $i->precio_unitario), 2);
     }
+
+    public function getTotalAttribute(): float { return round(max(0,$this->subtotal-(float)$this->descuento),2); }
 
     public function getEstadoLabelAttribute(): string
     {

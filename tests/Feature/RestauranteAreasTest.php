@@ -58,4 +58,17 @@ class RestauranteAreasTest extends TestCase {
   $this->post(route('admin.existencias.contar'),['producto_id'=>$p->id,'ubicacion_id'=>$a,'teorico'=>1.8,'real'=>1.5,'motivo'=>'Conteo físico'])->assertRedirect();$this->assertEquals(9.5,$p->fresh()->stock);
   $this->get(route('admin.existencias.index'))->assertOk();
  }
+ public function test_caja_propina_descuento_gasto_devolucion_y_arqueo_se_concilian(): void {
+  $u=$this->admin();$r=$this->receta();$c=Comanda::create(['mesa'=>'QA','mesero_id'=>$u->id,'tipo'=>'mesa','estado'=>'servida']);$c->items()->create(['receta_id'=>$r->id,'cantidad'=>1,'precio_unitario'=>100,'estado'=>'servido']);
+  $this->post(route('admin.caja.abrir'),['fondo'=>100])->assertRedirect();$caja=\App\Models\Caja::firstOrFail();
+  $this->put(route('admin.finanzas.descuento',$c),['descuento'=>10,'motivo'=>'Promoción autorizada'])->assertRedirect();
+  $this->post(route('admin.caja.cobrar',$c),['propina'=>10,'pagos'=>[['metodo'=>'efectivo','importe'=>100,'recibido'=>100]]])->assertRedirect();
+  $this->assertEquals(10,\App\Models\Cobro::sum('propina'));
+  $this->post(route('admin.finanzas.movimiento'),['tipo'=>'gasto','importe'=>20,'motivo'=>'Compra de limpieza','referencia'=>'GASTO-QA'])->assertRedirect();
+  $this->post(route('admin.finanzas.devolver',$c),['metodo'=>'efectivo','importe'=>5,'motivo'=>'Devolución parcial','referencia'=>'DEV-QA'])->assertRedirect();
+  $this->assertEquals(175,app(\App\Services\CajaService::class)->esperado($caja));
+  $this->post(route('admin.finanzas.devolver',$c),['metodo'=>'efectivo','importe'=>96,'motivo'=>'Exceso de devolución','referencia'=>'DEV-QA-2'])->assertStatus(422);
+  $this->put(route('admin.caja.cerrar',$caja),['denominaciones'=>[10000=>1,5000=>1,2000=>1,500=>1]])->assertRedirect();$this->assertEquals(0,$caja->fresh()->diferencia);
+  $this->get(route('admin.finanzas.index'))->assertOk();
+ }
 }
