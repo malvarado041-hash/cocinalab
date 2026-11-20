@@ -78,4 +78,12 @@ class RestauranteAreasTest extends TestCase {
   $this->post(route('admin.personal.marcar'),['accion'=>'salida'])->assertRedirect();$this->post(route('admin.personal.turno'),$d)->assertForbidden();
   $this->get(route('admin.personal.index'))->assertOk()->assertSee('Terraza');
  }
+ public function test_limpieza_no_duplica_listas_y_temperatura_fuera_de_rango_abre_incidencia(): void {
+  $u=$this->admin();$this->post(route('admin.mantenimiento.equipo'),['nombre'=>'Refrigerador QA','area'=>'Cocina','temperatura_min'=>1,'temperatura_max'=>5])->assertRedirect();$e=DB::table('equipos')->value('id');
+  $this->post(route('admin.mantenimiento.temperatura'),['equipo_id'=>$e,'temperatura'=>8])->assertRedirect();$this->assertDatabaseHas('incidencias_mantenimiento',['equipo_id'=>$e,'prioridad'=>'alta','estado'=>'abierta']);
+  $this->post(route('admin.mantenimiento.tarea'),['nombre'=>'Lavar superficies','tipo'=>'limpieza','area'=>'Cocina','responsable_id'=>$u->id,'frecuencia'=>'diaria','dia_semana'=>1])->assertRedirect();
+  foreach([1,2] as $x)$this->post(route('admin.mantenimiento.generar'),['fecha'=>\App\Models\Ajuste::hoy()])->assertRedirect();$this->assertDatabaseCount('tarea_registros',1);$id=DB::table('tarea_registros')->value('id');
+  $this->put(route('admin.mantenimiento.completar',$id),['observaciones'=>'Superficies limpias'])->assertRedirect();$this->put(route('admin.mantenimiento.verificar',$id))->assertRedirect();
+  $this->get(route('admin.mantenimiento.index'))->assertOk();
+ }
 }
