@@ -71,4 +71,11 @@ class RestauranteAreasTest extends TestCase {
   $this->put(route('admin.caja.cerrar',$caja),['denominaciones'=>[10000=>1,5000=>1,2000=>1,500=>1]])->assertRedirect();$this->assertEquals(0,$caja->fresh()->diferencia);
   $this->get(route('admin.finanzas.index'))->assertOk();
  }
+ public function test_turnos_no_solapan_y_empleado_solo_marca_su_asistencia(): void {
+  $this->admin();$empleado=User::factory()->create(['role'=>'mesero','status'=>'activo']);$d=['user_id'=>$empleado->id,'area'=>'Terraza','inicio'=>now()->addDay()->format('Y-m-d').'T10:00','fin'=>now()->addDay()->format('Y-m-d').'T18:00'];
+  $this->post(route('admin.personal.turno'),$d)->assertRedirect();$this->post(route('admin.personal.turno'),$d)->assertStatus(422);
+  $this->actingAs($empleado)->post(route('admin.personal.marcar'),['accion'=>'entrada'])->assertRedirect();$this->post(route('admin.personal.marcar'),['accion'=>'entrada'])->assertStatus(422);
+  $this->post(route('admin.personal.marcar'),['accion'=>'salida'])->assertRedirect();$this->post(route('admin.personal.turno'),$d)->assertForbidden();
+  $this->get(route('admin.personal.index'))->assertOk()->assertSee('Terraza');
+ }
 }
