@@ -66,3 +66,15 @@ Si se quitan o cancelan platillos, un descuento previo requiere nueva autorizaci
 La ampliación incluye pruebas de reservas solapadas, traslados a mesas ocupadas, rondas, preparación por área, producción, compras parciales, devoluciones, conteos con stock desactualizado, caja y propinas, permisos, limpieza, pedidos externos y conservación de importes al separar/unir cuentas. La suite completa pasó con 46 pruebas y 287 aserciones en una instancia temporal aislada de MariaDB. No se usó la base operativa para las pruebas destructivas.
 
 Se revisaron en Chromium las doce pantallas de áreas a 360 y 1280 px sin desbordamiento de página ni del contenido principal. Menú, inventario por área y puesta en marcha incluyen paginación. Las pruebas en dispositivos físicos y la conexión con terminales, impresoras o plataformas externas requieren una validación específica de esas integraciones.
+
+## Datos de demostración
+
+En un entorno `local` o `testing` conectado a una base local se puede ejecutar `php artisan demo:preparar`. Debe hacerse un respaldo antes de la primera carga. El comando no borra tablas y una segunda ejecución no reinicia stock ni duplica ventas, usuarios o movimientos.
+
+La carga completa únicamente los precios y vínculos/cantidades/unidades que estaban pendientes. Las medidas ambiguas antiguas se sustituyen por cantidades sintéticas explícitas, conservando una referencia al texto anterior y el respaldo original. No son recetas ni precios aptos para producción. El panel y los tickets muestran la leyenda DEMO.
+
+Crea siete cuentas locales: `DEMO Admin`, `DEMO Sistemas`, `DEMO Mesero`, `DEMO Cocina`, `DEMO Capitan`, `DEMO Cajero` y `DEMO Almacen`. La contraseña inicial de las cuentas nuevas es `DemoCocina2026!`. Estas credenciales son exclusivamente de demostración y no deben desplegarse en un servidor público.
+
+Incluye seis mesas en Salón/Terraza; productos y recetas para caliente, fría, barra y postres; extra y combo; producción por lote; existencias distribuidas por área; reserva y espera; compra solicitada y compra parcial con factura y pago; clientes y pedido externo; venta histórica y cierre de ejemplo; gastos y reparto de propinas; turnos, asistencia, permisos, equipos, temperaturas y tareas. Hay alertas intencionadas de stock bajo, lote vencido y temperatura fuera de rango para practicar su atención.
+
+Los importes de los productos del recorrido principal son: Pollo con arroz $150, Limonada $40, Ensalada $90 y Flan $60. La mesa `DEMO S1` está destinada al recorrido completo. El administrador puede comenzar desde Puesta en marcha y los demás usuarios solo ven las áreas permitidas por su rol.
