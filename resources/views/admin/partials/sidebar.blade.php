@@ -13,6 +13,11 @@
 
 <button type="button" id="sidebar-mobile-close" class="min-[1090px]:hidden mx-4 mb-2 btn-secondary" aria-label="Cerrar menú">Cerrar menú</button>
 <nav class="p-4 flex-1 min-h-0 overflow-y-auto" id="sidebar-nav">
+@if(auth()->user()->isSistemas())
+<a class="sidebar-link block px-4 py-3" href="{{ route('admin.sistemas') }}">Sistemas</a>
+<a class="sidebar-link block px-4 py-3" href="{{ route('admin.users.index') }}">Usuarios</a>
+<a class="sidebar-link block px-4 py-3" href="{{ route('admin.auditoria') }}">Auditoría</a>
+@else
         @php
             $rolActual = auth()->user()->role;
             $esPrivilegiado = auth()->user()->isPrivileged();
@@ -119,7 +124,8 @@
         </div>
         @endif
         @include('admin.partials.areas')
-    </nav>
+    @endif
+</nav>
 
     <div class="p-4 border-t sidebar-footer shrink-0">
         <div class="flex items-center gap-3 px-3 py-2">

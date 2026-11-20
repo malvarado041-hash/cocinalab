@@ -48,21 +48,13 @@ Route::middleware(['auth', 'deny.almacen', 'role:admin'])->prefix('admin')->name
 
     Route::get('configuracion', [ConfiguracionController::class, 'index'])->name('configuracion.index');
     Route::put('configuracion', [ConfiguracionController::class, 'update'])->name('configuracion.update');
-    Route::get('auditoria', [ConfiguracionController::class, 'auditoria'])->name('auditoria');
     Route::get('reportes/ventas', [VentasController::class, 'index'])->name('reportes.ventas');
     Route::get('ingredientes', [IngredienteController::class, 'index'])->name('ingredientes.index');
     Route::put('ingredientes/{ingrediente}', [IngredienteController::class, 'update'])->name('ingredientes.update');
     Route::get('reportes/inventario', [ReporteController::class, 'inventario'])->name('reportes.inventario');
     Route::get('reportes/inventario/csv', [ReporteController::class, 'inventarioCsv'])->name('reportes.inventario.csv');
 
-    Route::get('users/dados-de-baja', [UserController::class, 'trashed'])->name('users.trashed');
-    Route::put('users/{id}/restaurar', [UserController::class, 'restore'])->name('users.restore');
-    Route::delete('users/{id}/eliminar-definitivo', [UserController::class, 'forceDestroy'])->name('users.forceDestroy');
-    Route::resource('users', UserController::class)->except(['create', 'store']);
 
-    Route::get('recetas/dadas-de-baja', [AdminRecetaController::class, 'trashed'])->name('recetas.trashed');
-    Route::put('recetas/{id}/restaurar', [AdminRecetaController::class, 'restore'])->name('recetas.restore');
-    Route::delete('recetas/{id}/eliminar-definitivo', [AdminRecetaController::class, 'forceDestroy'])->name('recetas.forceDestroy');
     Route::resource('recetas', AdminRecetaController::class);
 
     Route::get('/perfil', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -74,14 +66,8 @@ Route::middleware(['auth', 'deny.almacen', 'role:admin'])->prefix('admin')->name
 Route::middleware(['auth', 'role:almacen'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('movimientos', [MovimientoController::class, 'index'])->name('movimientos.index');
     Route::post('movimientos', [MovimientoController::class, 'store'])->name('movimientos.store');
-    Route::get('almacen/dados-de-baja', [AlmacenController::class, 'trashed'])->name('almacen.trashed');
-    Route::put('almacen/{id}/restaurar', [AlmacenController::class, 'restore'])->name('almacen.restore');
-    Route::delete('almacen/{id}/eliminar-definitivo', [AlmacenController::class, 'forceDestroy'])->name('almacen.forceDestroy');
     Route::resource('almacen', AlmacenController::class);
 
-    Route::get('proveedores/dados-de-baja', [ProveedorController::class, 'trashed'])->name('proveedores.trashed');
-    Route::put('proveedores/{id}/restaurar', [ProveedorController::class, 'restore'])->name('proveedores.restore');
-    Route::delete('proveedores/{id}/eliminar-definitivo', [ProveedorController::class, 'forceDestroy'])->name('proveedores.forceDestroy');
     Route::resource('proveedores', ProveedorController::class)->parameters(['proveedores' => 'proveedor']);
 });
 
@@ -93,9 +79,6 @@ Route::middleware(['auth', 'deny.almacen', 'role:mesero,cocinero,capitan,cajero'
         Route::get('cocina', [CocinaController::class, 'index'])->name('cocina.index');
         Route::put('cocina/items/{item}/avanzar', [CocinaController::class, 'avanzar'])->name('cocina.avanzar');
 
-        Route::get('comandas/dadas-de-baja', [ComandaController::class, 'trashed'])->name('comandas.trashed');
-        Route::put('comandas/{id}/restaurar', [ComandaController::class, 'restore'])->name('comandas.restore');
-        Route::delete('comandas/{id}/eliminar-definitivo', [ComandaController::class, 'forceDestroy'])->name('comandas.forceDestroy');
         Route::put('comandas/{comanda}/enviar-cocina', [ComandaController::class, 'enviarCocina'])->name('comandas.enviar-cocina');
         Route::put('comandas/{comanda}/marcar-servida', [ComandaController::class, 'marcarServida'])->name('comandas.marcar-servida');
         Route::put('comandas/{comanda}/cancelar', [ComandaController::class, 'cancelar'])->name('comandas.cancelar');
@@ -120,3 +103,24 @@ Route::middleware(['auth', 'role:cajero'])->prefix('admin/caja')->name('admin.ca
 });
 
 require __DIR__.'/restaurante.php';
+
+Route::middleware(['auth', 'role:sistemas'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('sistemas', [\App\Http\Controllers\Admin\SistemaController::class, 'index'])->name('sistemas');
+    Route::get('auditoria', [ConfiguracionController::class, 'auditoria'])->name('auditoria');
+    Route::get('users/dados-de-baja', [UserController::class, 'trashed'])->name('users.trashed');
+    Route::put('users/{id}/restaurar', [UserController::class, 'restore'])->name('users.restore');
+    Route::delete('users/{id}/eliminar-definitivo', [UserController::class, 'forceDestroy'])->name('users.forceDestroy');
+    Route::resource('users', UserController::class)->except(['create', 'store']);
+    Route::get('recetas/dadas-de-baja', [AdminRecetaController::class, 'trashed'])->name('recetas.trashed');
+    Route::put('recetas/{id}/restaurar', [AdminRecetaController::class, 'restore'])->name('recetas.restore');
+    Route::delete('recetas/{id}/eliminar-definitivo', [AdminRecetaController::class, 'forceDestroy'])->name('recetas.forceDestroy');
+    Route::get('almacen/dados-de-baja', [AlmacenController::class, 'trashed'])->name('almacen.trashed');
+    Route::put('almacen/{id}/restaurar', [AlmacenController::class, 'restore'])->name('almacen.restore');
+    Route::delete('almacen/{id}/eliminar-definitivo', [AlmacenController::class, 'forceDestroy'])->name('almacen.forceDestroy');
+    Route::get('proveedores/dados-de-baja', [ProveedorController::class, 'trashed'])->name('proveedores.trashed');
+    Route::put('proveedores/{id}/restaurar', [ProveedorController::class, 'restore'])->name('proveedores.restore');
+    Route::delete('proveedores/{id}/eliminar-definitivo', [ProveedorController::class, 'forceDestroy'])->name('proveedores.forceDestroy');
+    Route::get('comandas/dadas-de-baja', [ComandaController::class, 'trashed'])->name('comandas.trashed');
+    Route::put('comandas/{id}/restaurar', [ComandaController::class, 'restore'])->name('comandas.restore');
+    Route::delete('comandas/{id}/eliminar-definitivo', [ComandaController::class, 'forceDestroy'])->name('comandas.forceDestroy');
+});
