@@ -29,6 +29,7 @@ class RestauranteDemoTest extends TestCase
         $this->assertTrue(Hash::check(RestauranteDemoSeeder::PASSWORD, User::where('name', 'DEMO Mesero')->firstOrFail()->password));
         $u = User::where('name', 'DEMO Admin')->firstOrFail();
         $this->actingAs($u)->get(route('admin.puesta-marcha'))->assertOk()->assertViewHas('checks', fn ($checks) => ! in_array(false, $checks, true));
+        $this->get(route('admin.reportes.inventario'))->assertOk()->assertViewHas('kpi', fn ($k) => $k['vencidos'] === 1 && $k['en7'] >= 1)->assertSee('DEMO-VENCIDO');
         $tablas = ['users', 'mesas', 'recetas', 'movimientos_inventario', 'traslados_inventario', 'producciones', 'compra_recepciones', 'cobros', 'movimientos_caja', 'tarea_registros'];
         $antes = collect($tablas)->mapWithKeys(fn ($t) => [$t => DB::table($t)->count()])->all();
         $stocks = AlmacenProducto::pluck('stock', 'id')->all();

@@ -14,7 +14,7 @@ class MesaController extends Controller
 {
     public function index()
     {
-        return view('admin.mesas', ['mesas' => Mesa::where('activa', true)->orderBy('nombre')->get(), 'cuentas' => Comanda::with('mesero')->whereNull('cerrada_at')->where('estado', '!=', 'cancelada')->get(), 'meseros' => User::where('status', 'activo')->whereIn('role', ['mesero', 'capitan', 'admin'])->get()]);
+        return view('admin.mesas', ['reservasActuales' => DB::table('reservas')->where('estado', 'confirmada')->where('inicio', '<=', now())->where('fin', '>', now())->pluck('mesa_id'), 'mesas' => Mesa::where('activa', true)->orderBy('nombre')->get(), 'cuentas' => Comanda::with('mesero')->whereNull('cerrada_at')->where('estado', '!=', 'cancelada')->get(), 'meseros' => User::where('status', 'activo')->whereIn('role', ['mesero', 'capitan', 'admin'])->get()]);
     }
 
     public function store(Request $r)
@@ -38,6 +38,6 @@ class MesaController extends Controller
             EventoOperacion::create(['user_id' => auth()->id(), 'comanda_id' => $c->id, 'accion' => 'mesero_asignado', 'detalle' => (string) $d['mesero_id']]);
         });
 
-        return back()->with('success','Mesero asignado.');
+        return back()->with('success', 'Mesero asignado.');
     }
 }

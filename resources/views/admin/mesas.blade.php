@@ -5,10 +5,15 @@
 <div class="operation-mobile">
 <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
 @foreach($mesas as $m)
-@php $activas=$cuentas->where('mesa_id',$m->id); @endphp
+@php
+$activas=$cuentas->where('mesa_id',$m->id);
+$reservada=$reservasActuales->contains($m->id);
+$libre=$activas->isEmpty() && $m->servicio==='disponible' && !$reservada;
+$estado=$activas->isNotEmpty() ? ($activas->every(fn($c)=>$c->estado==='servida') ? 'Pendiente de cobro' : 'Ocupada') : ($m->servicio==='limpieza' ? 'Pendiente de limpieza' : ($reservada ? 'Reservada' : 'Libre'));
+@endphp
 <section class="bg-white rounded-xl p-5 border"><h3>{{ $m->nombre }} · {{ $m->capacidad }} lugares</h3>
-<p>{{ $activas->isEmpty() ? 'Libre' : ($activas->every(fn($c)=>$c->estado==='servida') ? 'Pendiente de cobro' : 'Ocupada') }}</p>
-@if($activas->isEmpty())<a href="{{ route('admin.comandas.create',['mesa_id'=>$m->id]) }}" class="btn-primary mt-3">Abrir cuenta</a>@endif
+<p>{{ $estado }}</p>
+@if($libre)<a href="{{ route('admin.comandas.create',['mesa_id'=>$m->id]) }}" class="btn-primary mt-3">Abrir cuenta</a>@endif
 @foreach($activas as $c)<p><a href="{{ route('admin.comandas.show',$c) }}">Cuenta #{{ $c->id }} · {{ $c->comensales }} comensales · {{ $c->mesero?->name }}</a></p>
 @if(auth()->user()->isPrivileged() || auth()->user()->hasRole('capitan'))
 <form action="{{ route('admin.mesas.asignar',$c) }}" method="POST">@csrf @method('PUT')<select name="mesero_id" class="border rounded p-2">@foreach($meseros as $u)<option value="{{ $u->id }}" @selected($c->mesero_id===$u->id)>{{ $u->name }}</option>@endforeach</select><button class="btn-secondary p-2">Asignar mesero</button></form>

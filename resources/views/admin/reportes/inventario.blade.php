@@ -159,7 +159,7 @@
     <article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-shadow fade-in" style="animation-delay: 0.25s;">
         <div class="flex items-center justify-between gap-3">
             <div class="min-w-0">
-                <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Por vencer (≤ 30 días)</p>
+                <p class="text-sm font-medium text-gray-500 uppercase tracking-wider">Vencidos o próximos (≤ 30 días)</p>
                 <p class="text-3xl font-bold text-purple-600 mt-1">{{ $kpi['porVencer'] }}</p>
             </div>
             <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center flex-shrink-0">
@@ -457,9 +457,9 @@
     <div class="px-4 sm:px-6 py-4 border-b border-gray-100 flex items-center justify-between gap-3 flex-wrap">
         <div class="min-w-0">
             <h2 class="text-base font-semibold text-gray-800"><i class="fas fa-hourglass-half text-purple-500 mr-2"></i>Caducidades</h2>
-            <p class="text-xs text-gray-500 mt-0.5">Productos perecederos con fecha de caducidad registrada</p>
+            <p class="text-xs text-gray-500 mt-0.5">Lotes con existencias. Se usa la fecha de ficha solo cuando no hay lotes disponibles.</p>
         </div>
-        <span class="text-xs text-gray-400">{{ $caducidades->count() }} productos con fecha</span>
+        <span class="text-xs text-gray-400">{{ $caducidades->count() }} registros con fecha</span>
     </div>
 
     <div class="hidden md:block">
@@ -477,7 +477,7 @@
                 @forelse ($caducidades as $p)
                     <tr class="hover:bg-gray-50 transition-colors {{ $p->dias_restantes < 0 ? 'bg-red-50/60' : '' }}">
                         <td class="px-3 py-4">
-                            <a href="{{ route('admin.almacen.show', $p->id) }}" class="font-medium text-gray-800 hover:text-primary-600 truncate block">{{ $p->nombre }}</a>
+                            <a href="{{ route('admin.almacen.show', $p->id) }}" class="font-medium text-gray-800 hover:text-primary-600 truncate block">{{ $p->nombre }}</a><span class="text-xs text-gray-500">{{ $p->lote_codigo ? 'Lote: '.$p->lote_codigo : 'Fecha de ficha anterior' }}</span>
                         </td>
                         <td class="px-3 py-4">
                             <span class="inline-flex items-center px-3 py-1 text-xs font-medium rounded-full bg-blue-100 text-blue-700">{{ $catLabel($p->categoria) }}</span>
@@ -509,7 +509,7 @@
                 @empty
                     <tr>
                         <td colspan="5" class="px-6 py-10 text-center text-sm text-gray-500">
-                            No hay perecederos con fecha de caducidad registrada.
+                            No hay existencias con fecha de caducidad registrada.
                         </td>
                     </tr>
                 @endforelse
@@ -521,7 +521,7 @@
         @forelse ($caducidades as $p)
             <div class="px-4 py-4 space-y-2">
                 <div class="flex items-start justify-between gap-3">
-                    <a href="{{ route('admin.almacen.show', $p->id) }}" class="font-medium text-gray-800 min-w-0">{{ $p->nombre }}</a>
+                    <a href="{{ route('admin.almacen.show', $p->id) }}" class="font-medium text-gray-800 min-w-0">{{ $p->nombre }}</a><span class="text-xs text-gray-500">{{ $p->lote_codigo ? 'Lote: '.$p->lote_codigo : 'Fecha de ficha anterior' }}</span>
                     <span class="inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-full bg-blue-100 text-blue-700 flex-shrink-0">
                         {{ $catLabel($p->categoria) }}
                     </span>
@@ -557,7 +557,7 @@
             </div>
         @empty
             <div class="px-6 py-10 text-center text-sm text-gray-500">
-                No hay perecederos con fecha de caducidad registrada.
+                No hay existencias con fecha de caducidad registrada.
             </div>
         @endforelse
     </div>

@@ -43,15 +43,19 @@
         @if ($puedeOperar ?? false)
         <div class="mt-4 flex flex-wrap items-center gap-2">
             @if ($comanda->admiteCambios())
+                @if($comanda->estado !== 'servida')
                 <a href="{{ route('admin.comandas.edit', $comanda) }}" class="btn-secondary text-sm px-4 py-2">
                     <i class="fas fa-edit mr-2"></i> Editar datos
                 </a>
+                @endif
+                @if($comanda->items->contains(fn($i)=>$i->estado==='pendiente' && !$i->enviada_at))
                 <form action="{{ route('admin.comandas.enviar-cocina', $comanda) }}" method="POST" class="inline">
                     @csrf @method('PUT')
                     <button type="submit" class="btn-primary text-sm px-4 py-2">
                         <i class="fas fa-fire mr-2"></i> Enviar platillos nuevos
                     </button>
                 </form>
+                @endif
             @endif
             @if ($comanda->estado === 'lista')
                 <form action="{{ route('admin.comandas.marcar-servida', $comanda) }}" method="POST" class="inline">

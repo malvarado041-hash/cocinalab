@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Ajuste;
 use App\Models\AlmacenProducto;
+use App\Models\LoteInventario;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -33,12 +35,12 @@ class ReporteController extends Controller
         )->first();
 
         $porCategoria = (clone $base)->selectRaw(
-            "categoria,
+            'categoria,
              COUNT(*) AS productos,
              COALESCE(SUM(stock * precio_unitario), 0) AS valor,
              SUM(CASE WHEN stock_minimo > 0 AND stock < stock_minimo THEN 1 ELSE 0 END) AS bajos,
              SUM(CASE WHEN stock <= 0 THEN 1 ELSE 0 END) AS agotados,
-             SUM(CASE WHEN precio_unitario IS NULL THEN 1 ELSE 0 END) AS sin_precio"
+             SUM(CASE WHEN precio_unitario IS NULL THEN 1 ELSE 0 END) AS sin_precio'
         )->groupBy('categoria')->orderBy('categoria')->get();
 
         $topValor = (clone $base)
@@ -59,22 +61,23 @@ class ReporteController extends Controller
             ->orderBy('nombre')
             ->get();
 
-        $hoy = now()->startOfDay();
-        $caducidades = (clone $base)
-            ->where('perecedero', true)
-            ->whereNotNull('fecha_caducidad')
-            ->select('id', 'nombre', 'categoria', 'unidad', 'stock', 'fecha_caducidad')
-            ->orderBy('fecha_caducidad')
-            ->get()
-            ->each(function ($p) use ($hoy) {
-                $fecha = Carbon::parse($p->fecha_caducidad);
-                // Carbon 3 devuelve diffInDays con signo: se toma el valor absoluto
-                // y la dirección se decide por la comparación de fechas.
-                $dias = (int) abs($fecha->diffInDays($hoy));
+        $hoy = Carbon::parse(Ajuste::hoy())->startOfDay();
+        $ids = (clone $base)->select('id');
+        $lotes = LoteInventario::with('producto')->whereIn('almacen_producto_id', $ids)
+            ->where('disponible', '>', 0)->whereNotNull('caducidad')->get();
+        $conLotes = LoteInventario::where('disponible', '>', 0)->select('almacen_producto_id');
+        $legacy = (clone $base)->where('stock', '>', 0)->where('perecedero', true)
+            ->whereNotNull('fecha_caducidad')->whereNotIn('id', $conLotes)->get();
+        $caducidades = $lotes->map(function ($l) {
+            $p = clone $l->producto;
+            $p->stock = $l->disponible;
+            $p->fecha_caducidad = $l->caducidad;
+            $p->lote_codigo = $l->codigo;
 
-                // Positivo = días restantes; negativo = días vencidos.
-                $p->dias_restantes = $fecha->lte($hoy) ? -$dias : $dias;
-            });
+            return $p;
+        })->concat($legacy)->sortBy('fecha_caducidad')->values()->each(function ($p) use ($hoy) {
+            $p->dias_restantes = (int) $hoy->diffInDays(Carbon::parse($p->fecha_caducidad)->startOfDay(), false);
+        });
 
         $vencidos = $caducidades->filter(fn ($p) => $p->dias_restantes < 0)->count();
         $en7 = $caducidades->filter(fn ($p) => $p->dias_restantes >= 0 && $p->dias_restantes <= 7)->count();
@@ -100,7 +103,7 @@ class ReporteController extends Controller
             'caducidades' => $caducidades,
             'categorias' => AlmacenProducto::CATEGORIAS,
             'categoria' => $request->categoria,
-            'generado' => now()->format('d/m/Y H:i'),
+            'generado' => now(Ajuste::valor('zona_horaria', 'America/Tijuana'))->format('d/m/Y H:i'),
         ]);
     }
 
@@ -111,7 +114,7 @@ class ReporteController extends Controller
         ]);
 
         $base = $this->base($request);
-        $nombre = 'reporte-inventario-' . ($request->categoria ?: 'todas') . '-' . now()->format('Ymd-His') . '.csv';
+        $nombre = 'reporte-inventario-'.($request->categoria ?: 'todas').'-'.now()->format('Ymd-His').'.csv';
 
         return response()->streamDownload(function () use ($base) {
             $out = fopen('php://output', 'w');

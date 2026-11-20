@@ -78,3 +78,20 @@ Crea siete cuentas locales: `DEMO Admin`, `DEMO Sistemas`, `DEMO Mesero`, `DEMO 
 Incluye seis mesas en Salón/Terraza; productos y recetas para caliente, fría, barra y postres; extra y combo; producción por lote; existencias distribuidas por área; reserva y espera; compra solicitada y compra parcial con factura y pago; clientes y pedido externo; venta histórica y cierre de ejemplo; gastos y reparto de propinas; turnos, asistencia, permisos, equipos, temperaturas y tareas. Hay alertas intencionadas de stock bajo, lote vencido y temperatura fuera de rango para practicar su atención.
 
 Los importes de los productos del recorrido principal son: Pollo con arroz $150, Limonada $40, Ensalada $90 y Flan $60. La mesa `DEMO S1` está destinada al recorrido completo. El administrador puede comenzar desde Puesta en marcha y los demás usuarios solo ven las áreas permitidas por su rol.
+
+### Recorrido DEMO verificado
+
+El 20/11/2026 se completó en el navegador el recorrido con cuentas separadas de mesero, cocina y cajero. Registro local resultante: cuenta **#6**, mesa **DEMO S1**, ticket en `/admin/caja/comandas/6/ticket`.
+
+1. Mesero: abrió la mesa para dos comensales y pidió dos pollos con arroz, dos limonadas y una ensalada. Primera ronda: $470.
+2. Cocina: recibió y preparó la ronda en caliente, barra y fría. El mesero probó servicio parcial y terminó de servirla.
+3. Mesero: agregó un flan como segunda ronda para el comensal 2. Postres lo preparó y el mesero lo sirvió. Consumo total: $530.
+4. Cajero: abrió caja con fondo $500; registró $53 de propina y un pago en efectivo por $583, con recibido de $600 y cambio de $17. Se generó el ticket DEMO con sus cuatro líneas.
+5. Se confirmó un solo cobro, nueve movimientos de consumo por $74.25 y descuentos de stock coherentes: pollo 0.4 kg, arroz 0.2 kg, agua 0.6 L, azúcar 0.06 kg, limón 0.08 kg, verduras 0.15 kg, leche 0.15 L y un huevo.
+6. El cajero cerró la caja #3 con esperado y contado de $1,083 y diferencia cero. La mesa quedó pendiente de limpieza; el encargado puede liberarla desde Salón y reservas. La interfaz ya no la ofrece como libre mientras siga así.
+
+Se revisaron las doce áreas con los datos cargados. Gerencia muestra dos ventas DEMO: $680 de ventas sin propina y $68 de propinas; $97.25 de costo de platillos vendidos, $20 de gastos y $0.30 de merma. Su resultado operativo estimado es $562.45. La otra venta es el ejemplo histórico incluido en la carga; no se cobraron las cuentas antiguas preexistentes.
+
+La revisión corrigió la presentación de mesas reservadas/en limpieza, los botones de envío cuando no hay nuevos platillos y las caducidades del reporte de inventario, que ahora toman los lotes disponibles y usan la zona horaria local. Se muestran las alertas DEMO de lote vencido y de producción próxima a vencer.
+
+Validación automática final: **49 pruebas aprobadas, 349 aserciones**, en la base temporal de pruebas, incluyendo idempotencia de la carga, flujo por roles, segunda ronda, descuento de inventario, rechazo de doble cobro, ticket y cierre sin diferencias. El ticket HTML es imprimible; no se envió un trabajo a una impresora física.
