@@ -17,6 +17,15 @@ class MantenimientoController extends Controller
         abort_unless(auth()->user()->isPrivileged() || auth()->user()->hasRole('capitan'), 403);
     }
 
+    public function misTareas()
+    {
+        $registros = DB::table('tarea_registros as r')
+            ->join('tareas_operacion as t', 't.id', '=', 'r.tarea_id')
+            ->where('t.responsable_id', auth()->id())
+            ->select('r.*', 't.nombre', 't.area')->orderByDesc('r.fecha')->limit(100)->get();
+        return view('admin.restaurante.mis-tareas', compact('registros'));
+    }
+
     public function index()
     {
         return view('admin.restaurante.mantenimiento', ['equipos' => DB::table('equipos')->get(), 'usuarios' => User::where('status', 'activo')->get(), 'tareas' => DB::table('tareas_operacion')->get(), 'registros' => DB::table('tarea_registros as r')->join('tareas_operacion as t', 't.id', '=', 'r.tarea_id')->select('r.*', 't.nombre', 't.area', 't.responsable_id')->orderByDesc('r.fecha')->limit(200)->get(), 'lecturas' => DB::table('lecturas_temperatura')->latest('id')->limit(50)->get(), 'incidencias' => DB::table('incidencias_mantenimiento')->latest('id')->limit(100)->get()]);

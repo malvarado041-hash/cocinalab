@@ -94,3 +94,8 @@ Route::middleware(['auth', 'audit.area', 'role:admin'])->prefix('admin/gerencia'
     Route::get('/','index')->name('index');
     Route::get('csv','csv')->name('csv');
 });
+
+Route::middleware(['auth', 'audit.area', 'role:mesero,cocinero,capitan,cajero,almacen'])->prefix('admin/mis-tareas')->name('admin.tareas.')->group(function () {
+    Route::get('/', [MantenimientoController::class, 'misTareas'])->name('index');
+    Route::put('{registro}', [MantenimientoController::class, 'completar'])->name('completar');
+});
