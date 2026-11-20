@@ -19,6 +19,11 @@ class PersonalController extends Controller
         abort_unless(auth()->user()->isPrivileged(), 403);
     }
 
+    private function encargado()
+    {
+        abort_unless(auth()->user()->isAdmin() || auth()->user()->hasRole('capitan'), 403);
+    }
+
     public function disponible(Caja $c): float
     {
         $ids = Cobro::where('caja_id', $c->id)->pluck('comanda_id');
@@ -28,17 +33,17 @@ class PersonalController extends Controller
 
     public function index()
     {
-        $admin = auth()->user()->isPrivileged();
+        $admin = auth()->user()->isAdmin() || auth()->user()->hasRole('capitan');
         $turnos = DB::table('turnos_personal')->when(! $admin, fn ($q) => $q->where('user_id', auth()->id()))->orderByDesc('inicio')->limit(100)->get();
         $asistencias = DB::table('asistencias')->when(! $admin, fn ($q) => $q->where('user_id', auth()->id()))->latest('id')->limit(100)->get();
-        $cajas = $admin ? Caja::whereNotNull('cerrada_at')->latest('id')->limit(30)->get() : collect();
+        $cajas = auth()->user()->isAdmin() ? Caja::whereNotNull('cerrada_at')->latest('id')->limit(30)->get() : collect();
 
-        return view('admin.restaurante.personal', compact('admin', 'turnos', 'asistencias', 'cajas') + ['usuarios' => $admin ? User::where('status', 'activo')->get() : collect([auth()->user()]), 'incidencias' => DB::table('incidencias_personal')->when(! $admin, fn ($q) => $q->where('user_id', auth()->id()))->latest('id')->limit(50)->get(), 'repartos' => DB::table('repartos_propinas')->when(! $admin, fn ($q) => $q->where('user_id', auth()->id()))->latest('id')->limit(50)->get(), 'servicio' => $this]);
+        return view('admin.restaurante.personal', compact('admin', 'turnos', 'asistencias', 'cajas') + ['usuarios' => $admin ? User::where('status', 'activo')->get() : collect([auth()->user()]), 'incidencias' => DB::table('incidencias_personal')->when(! $admin, fn ($q) => $q->where('user_id', auth()->id()))->latest('id')->limit(50)->get(), 'repartos' => DB::table('repartos_propinas')->when(! auth()->user()->isAdmin(), fn ($q) => $q->where('user_id', auth()->id()))->latest('id')->limit(50)->get(), 'servicio' => $this]);
     }
 
     public function turno(Request $r)
     {
-        $this->admin();
+        $this->encargado();
         $d = $r->validate(['user_id' => 'required|exists:users,id', 'area' => 'required|string|max:100', 'inicio' => 'required|date', 'fin' => 'required|date|after:inicio']);
         $z = Ajuste::valor('zona_horaria', 'America/Tijuana');
         $d['inicio'] = Carbon::parse($d['inicio'], $z)->utc();
@@ -55,7 +60,7 @@ class PersonalController extends Controller
 
     public function cancelar(Request $r, int $turno)
     {
-        $this->admin();
+        $this->encargado();
         $d = $r->validate(['motivo' => 'required|string|min:5|max:255']);
         $n = DB::table('turnos_personal')->where('id', $turno)->where('estado', 'asignado')->update($d + ['estado' => 'cancelado', 'updated_at' => now()]);
         abort_unless($n, 422);
@@ -83,7 +88,7 @@ class PersonalController extends Controller
 
     public function incidencia(Request $r)
     {
-        $this->admin();
+        $this->encargado();
         $d = $r->validate(['user_id' => 'required|exists:users,id', 'fecha' => 'required|date', 'tipo' => 'required|in:permiso,ausencia,cambio_turno', 'detalle' => 'required|string|min:5|max:255']);
         User::findOrFail($d['user_id']);
         DB::table('incidencias_personal')->insert($d + ['registrada_por' => auth()->id(), 'created_at' => now(), 'updated_at' => now()]);
