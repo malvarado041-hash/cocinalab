@@ -36,4 +36,16 @@ class RestauranteAreasTest extends TestCase {
   $this->post(route('admin.menu.producir'),['receta_id'=>$r->id,'producto_id'=>$salida->id,'porciones'=>2,'cantidad_real'=>0.3,'lote'=>'QA-1'])->assertStatus(422);
   $this->get(route('admin.menu.index'))->assertOk();
  }
+ public function test_compra_parcial_no_sobrerrecibe_y_devolucion_reduce_saldo(): void {
+  $this->admin();$r=$this->receta();$p=AlmacenProducto::firstOrFail();$v=\App\Models\Proveedor::create(['nombre'=>'Proveedor QA']);
+  $this->post(route('admin.compras.crear'),['proveedor_id'=>$v->id,'motivo'=>'Reponer inventario','lineas'=>[['producto_id'=>$p->id,'cantidad'=>5,'precio'=>10]]])->assertRedirect();
+  $o=DB::table('ordenes_compra')->first();$l=DB::table('compra_lineas')->first();
+  $this->put(route('admin.compras.aprobar',$o->id))->assertRedirect();
+  $d=['cantidad'=>2,'referencia'=>'REC-QA-1','lote'=>'QA-1'];$this->post(route('admin.compras.recibir',$l->id),$d)->assertRedirect();
+  $this->assertEquals(12,$p->fresh()->stock);$this->assertDatabaseHas('ordenes_compra',['id'=>$o->id,'estado'=>'parcial']);
+  $this->post(route('admin.compras.recibir',$l->id),['cantidad'=>4,'referencia'=>'REC-QA-2','lote'=>'QA-2'])->assertStatus(422);
+  $a=DB::table('compra_recepciones')->first();$this->post(route('admin.compras.devolver',$a->id),['cantidad'=>1,'motivo'=>'Producto dañado'])->assertRedirect();$this->assertEquals(11,$p->fresh()->stock);
+  $this->post(route('admin.compras.pago'),['proveedor_id'=>$v->id,'importe'=>11,'referencia'=>'PAGO-1'])->assertStatus(422);
+  $this->get(route('admin.compras.index'))->assertOk();
+ }
 }
