@@ -30,6 +30,6 @@ class Ajuste extends Model
 
     public static function fecha($fecha, string $formato = 'd/m/Y H:i'): string
     {
-        return $fecha ? $fecha->copy()->timezone(static::valor('zona_horaria', 'America/Tijuana'))->format($formato) : '—';
+        return $fecha ? \Illuminate\Support\Carbon::parse($fecha)->timezone(static::valor('zona_horaria', 'America/Tijuana'))->format($formato) : '—';
     }
 }

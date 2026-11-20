@@ -111,6 +111,8 @@ class ComandaController extends Controller
                 abort_if(Comanda::where('mesa_id', $mesa->id)->whereNull('cerrada_at')->where('estado', '!=', 'cancelada')->exists(), 422, 'La mesa está ocupada.');
                 abort_if(($data['comensales'] ?? 1) > $mesa->capacidad, 422, 'Se excede la capacidad de la mesa.');
                 abort_unless($data['tipo'] === 'mesa', 422, 'Una cuenta para llevar no puede ocupar una mesa.');
+                abort_if($mesa->servicio === 'limpieza', 422, 'La mesa está pendiente de limpieza.');
+                abort_if(DB::table('reservas')->where('mesa_id',$mesa->id)->where('estado','confirmada')->where('inicio','<=',now())->where('fin','>',now())->exists(),422,'La mesa está reservada.');
                 $data['mesa'] = $mesa->nombre;
             }
             $comanda = Comanda::create([
