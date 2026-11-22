@@ -15,9 +15,8 @@
 <nav class="p-4 flex-1 min-h-0 overflow-y-auto" id="sidebar-nav">
 @if(auth()->user()->isSistemas())
 <a class="sidebar-link block px-4 py-3" href="{{ route('admin.sistemas') }}">Sistemas</a>
-<a class="sidebar-link block px-4 py-3" href="{{ route('admin.users.index') }}">Usuarios</a>
 <a class="sidebar-link block px-4 py-3" href="{{ route('admin.auditoria') }}">Auditoría</a>
-@else
+@endif
 <a class="sidebar-link block px-4 py-3" href="{{ route('admin.inicio') }}">Mi operación</a>
         @php
             $rolActual = auth()->user()->role;
@@ -125,7 +124,6 @@
         </div>
         @endif
         @include('admin.partials.areas')
-    @endif
 </nav>
 
     <div class="p-4 border-t sidebar-footer shrink-0">

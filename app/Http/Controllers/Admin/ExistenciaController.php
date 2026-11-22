@@ -43,7 +43,7 @@ class ExistenciaController extends Controller
 
     public function aprobar(Request $r, int $solicitud)
     {
-        abort_unless(auth()->user()->isAdmin(), 403);
+        abort_unless(auth()->user()->isPrivileged(), 403);
         return DB::transaction(function () use ($r, $solicitud) {
             $conteo = DB::table('solicitudes_conteo')->where('id', $solicitud)->lockForUpdate()->first();
             abort_unless($conteo, 404);
@@ -58,7 +58,7 @@ class ExistenciaController extends Controller
     public function contar(Request $r)
     {
         $d = $r->validate(['producto_id' => 'required|exists:almacen_productos,id', 'ubicacion_id' => 'nullable|exists:ubicaciones,id', 'teorico' => 'required|numeric|min:0', 'real' => 'required|numeric|min:0|max:999999', 'motivo' => 'required|string|min:5|max:255']);
-        if (! auth()->user()->isAdmin()) {
+        if (! auth()->user()->isPrivileged()) {
             DB::table('solicitudes_conteo')->insert($d + ['user_id' => auth()->id(), 'created_at' => now(), 'updated_at' => now()]);
             return back()->with('success', 'Conteo enviado a administración. El stock no cambia hasta su aprobación.');
         }

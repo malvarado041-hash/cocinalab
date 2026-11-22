@@ -14,7 +14,7 @@
 @include('admin.partials.campo',['name'=>'tipo','label'=>'Tipo','type'=>'select','options'=>['permiso'=>'Permiso','ausencia'=>'Ausencia','cambio_turno'=>'Cambio de turno']])
 @include('admin.partials.campo',['name'=>'detalle','label'=>'Detalle','type'=>'text'])
 <button class="btn-primary">Guardar</button></form>
-@if(auth()->user()->isAdmin())<form class="module-card" method="POST" action="{{ route('admin.personal.propina') }}">@csrf <h3>Entregar propinas en efectivo</h3>@include('admin.partials.campo',['name'=>'caja_origen_id','label'=>'Caja cerrada de origen','type'=>'select','options'=>$cajas->mapWithKeys(fn($c)=>[$c->id=>'Caja #'.$c->id.' · pendiente $'.$servicio->disponible($c)])])
+@if(auth()->user()->isPrivileged())<form class="module-card" method="POST" action="{{ route('admin.personal.propina') }}">@csrf <h3>Entregar propinas en efectivo</h3>@include('admin.partials.campo',['name'=>'caja_origen_id','label'=>'Caja cerrada de origen','type'=>'select','options'=>$cajas->mapWithKeys(fn($c)=>[$c->id=>'Caja #'.$c->id.' · pendiente $'.$servicio->disponible($c)])])
 @include('admin.partials.campo',['name'=>'user_id','label'=>'Empleado','type'=>'select','options'=>$usuarios->pluck('name','id')])
 @include('admin.partials.campo',['name'=>'importe','label'=>'Importe entregado','type'=>'number','step'=>'0.01','min'=>'0.01'])
 @include('admin.partials.campo',['name'=>'referencia','label'=>'Referencia única','type'=>'text'])

@@ -39,7 +39,7 @@ class FlujosRolesTest extends TestCase
                 $this->get($a->getAttribute('href'))->assertOk();
             }
             foreach (config('restaurante.areas') as $area) {
-                $permitido = $rol === 'admin' || in_array($rol, $area['roles'], true);
+                $permitido = in_array($rol, ['admin', 'sistemas'], true) || in_array($rol, $area['roles'], true);
                 $this->getJson(route($area['ruta']))->assertStatus($permitido ? 200 : 403);
             }
             if (in_array($rol, ['mesero', 'cocinero', 'capitan', 'cajero', 'almacen'], true)) {
@@ -160,7 +160,7 @@ class FlujosRolesTest extends TestCase
         $this->assertDatabaseHas('reservas', ['id' => $reserva, 'estado' => 'cancelada']);
     }
 
-    public function test_sistemas_gestiona_usuarios_y_restauraciones_sin_operar_caja(): void
+    public function test_sistemas_gestiona_usuarios_restauraciones_y_operacion_completa(): void
     {
         $sys = $this->usuario('sistemas');
         $baja = $this->usuario('mesero');
@@ -181,9 +181,9 @@ class FlujosRolesTest extends TestCase
             $this->assertNotSoftDeleted($registro);
         }
         foreach (['admin.caja.index', 'admin.dashboard', 'admin.compras.index', 'admin.gerencia.index'] as $ruta) {
-            $this->get(route($ruta))->assertForbidden();
+            $this->get(route($ruta))->assertOk();
         }
-        $this->post(route('admin.caja.abrir'), ['fondo' => 100])->assertForbidden();
+        $this->post(route('admin.caja.abrir'), ['fondo' => 100])->assertRedirect();
         $this->get(route('admin.auditoria'))->assertOk();
     }
 

@@ -28,7 +28,7 @@ class CheckUserStatus
         }
 
         // Acepta uno o varios roles separados por coma: role:admin,almacen
-        // Administración supervisa las áreas; Sistemas requiere autorización explícita.
+        // Administración y Sistemas supervisan todas las áreas.
         if (!empty($roles)) {
             $allowed = [];
             foreach ($roles as $group) {
@@ -40,7 +40,7 @@ class CheckUserStatus
                 }
             }
             $hasAccess = in_array($user->role, $allowed, true)
-                || $user->isAdmin();
+                || $user->isPrivileged();
 
             if (!$hasAccess) {
                 abort(403, 'No tienes permisos para acceder a esta sección.');

@@ -13,17 +13,24 @@ use Database\Seeders\RestauranteDemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class FlujoDemoTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_flujo_demo_por_roles_cuatro_estaciones_ronda_cobro_y_ticket(): void
+    public static function operadoresServicio(): array
+    {
+        return ['roles operativos' => [false], 'sistemas con acceso completo' => [true]];
+    }
+
+    #[DataProvider('operadoresServicio')]
+    public function test_flujo_demo_por_roles_cuatro_estaciones_ronda_cobro_y_ticket(bool $soloSistemas): void
     {
         $this->seed(RestauranteDemoSeeder::class);
-        $mesero = User::where('name', 'DEMO Mesero')->firstOrFail();
-        $cocinero = User::where('name', 'DEMO Cocina')->firstOrFail();
-        $cajero = User::where('name', 'DEMO Cajero')->firstOrFail();
+        $mesero = User::where('name', $soloSistemas ? 'DEMO Sistemas' : 'DEMO Mesero')->firstOrFail();
+        $cocinero = User::where('name', $soloSistemas ? 'DEMO Sistemas' : 'DEMO Cocina')->firstOrFail();
+        $cajero = User::where('name', $soloSistemas ? 'DEMO Sistemas' : 'DEMO Cajero')->firstOrFail();
         $mesa = Mesa::where('nombre', 'DEMO S1')->firstOrFail();
         $pollo = Receta::where('Nombre', '[DEMO] Pollo con arroz')->firstOrFail();
         $limonada = Receta::where('Nombre', '[DEMO] Limonada')->firstOrFail();

@@ -21,7 +21,7 @@ class PersonalController extends Controller
 
     private function encargado()
     {
-        abort_unless(auth()->user()->isAdmin() || auth()->user()->hasRole('capitan'), 403);
+        abort_unless(auth()->user()->isPrivileged() || auth()->user()->hasRole('capitan'), 403);
     }
 
     public function disponible(Caja $c): float
@@ -33,12 +33,12 @@ class PersonalController extends Controller
 
     public function index()
     {
-        $admin = auth()->user()->isAdmin() || auth()->user()->hasRole('capitan');
+        $admin = auth()->user()->isPrivileged() || auth()->user()->hasRole('capitan');
         $turnos = DB::table('turnos_personal')->when(! $admin, fn ($q) => $q->where('user_id', auth()->id()))->orderByDesc('inicio')->limit(100)->get();
         $asistencias = DB::table('asistencias')->when(! $admin, fn ($q) => $q->where('user_id', auth()->id()))->latest('id')->limit(100)->get();
-        $cajas = auth()->user()->isAdmin() ? Caja::whereNotNull('cerrada_at')->latest('id')->limit(30)->get() : collect();
+        $cajas = auth()->user()->isPrivileged() ? Caja::whereNotNull('cerrada_at')->latest('id')->limit(30)->get() : collect();
 
-        return view('admin.restaurante.personal', compact('admin', 'turnos', 'asistencias', 'cajas') + ['usuarios' => $admin ? User::where('status', 'activo')->get() : collect([auth()->user()]), 'incidencias' => DB::table('incidencias_personal')->when(! $admin, fn ($q) => $q->where('user_id', auth()->id()))->latest('id')->limit(50)->get(), 'repartos' => DB::table('repartos_propinas')->when(! auth()->user()->isAdmin(), fn ($q) => $q->where('user_id', auth()->id()))->latest('id')->limit(50)->get(), 'servicio' => $this]);
+        return view('admin.restaurante.personal', compact('admin', 'turnos', 'asistencias', 'cajas') + ['usuarios' => $admin ? User::where('status', 'activo')->get() : collect([auth()->user()]), 'incidencias' => DB::table('incidencias_personal')->when(! $admin, fn ($q) => $q->where('user_id', auth()->id()))->latest('id')->limit(50)->get(), 'repartos' => DB::table('repartos_propinas')->when(! auth()->user()->isPrivileged(), fn ($q) => $q->where('user_id', auth()->id()))->latest('id')->limit(50)->get(), 'servicio' => $this]);
     }
 
     public function turno(Request $r)

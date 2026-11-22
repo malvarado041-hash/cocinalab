@@ -14,7 +14,7 @@ class MesaController extends Controller
 {
     public function index()
     {
-        return view('admin.mesas', ['reservasActuales' => DB::table('reservas')->where('estado', 'confirmada')->where('inicio', '<=', now())->where('fin', '>', now())->pluck('mesa_id'), 'mesas' => Mesa::where('activa', true)->orderBy('nombre')->get(), 'cuentas' => Comanda::with('mesero')->whereNull('cerrada_at')->where('estado', '!=', 'cancelada')->get(), 'meseros' => User::where('status', 'activo')->whereIn('role', ['mesero', 'capitan', 'admin'])->get()]);
+        return view('admin.mesas', ['reservasActuales' => DB::table('reservas')->where('estado', 'confirmada')->where('inicio', '<=', now())->where('fin', '>', now())->pluck('mesa_id'), 'mesas' => Mesa::where('activa', true)->orderBy('nombre')->get(), 'cuentas' => Comanda::with('mesero')->whereNull('cerrada_at')->where('estado', '!=', 'cancelada')->get(), 'meseros' => User::where('status', 'activo')->whereIn('role', ['mesero', 'capitan', 'admin', 'sistemas'])->get()]);
     }
 
     public function store(Request $r)
@@ -30,7 +30,7 @@ class MesaController extends Controller
         abort_unless(auth()->user()->isPrivileged() || auth()->user()->hasRole('capitan'), 403);
         $d = $r->validate(['mesero_id' => 'required|exists:users,id']);
         $u = User::findOrFail($d['mesero_id']);
-        abort_unless($u->isActive() && in_array($u->role, ['mesero', 'capitan', 'admin']), 422);
+        abort_unless($u->isActive() && in_array($u->role, ['mesero', 'capitan', 'admin', 'sistemas']), 422);
         DB::transaction(function () use ($comanda, $d) {
             $c = Comanda::lockForUpdate()->findOrFail($comanda->id);
             abort_if($c->cerrada_at || $c->estado === 'cancelada', 422);

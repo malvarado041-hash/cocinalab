@@ -16,7 +16,7 @@ class FinanzaController extends Controller
 {
     public function index()
     {
-        $propia = ! auth()->user()->isAdmin();
+        $propia = ! auth()->user()->isPrivileged();
         $cajas = Caja::query()->when($propia, fn ($q) => $q->where('user_id', auth()->id()))->select('id');
         return view('admin.restaurante.finanzas', [
             'caja' => Caja::where('user_id', auth()->id())->whereNull('cerrada_at')->first(),
