@@ -137,6 +137,28 @@ class FlujosRolesTest extends TestCase
         $pagina->assertDontSee('data-tooltip="Ver sitio"', false)->assertSee('Cerrar sesión');
     }
 
+    public function test_menu_de_sistemas_oculta_las_areas_solicitadas_sin_quitar_permisos(): void
+    {
+        $pagina = $this->actingAs($this->usuario('sistemas'))->get(route('admin.sistemas'))->assertOk();
+        $dom = new \DOMDocument;
+        @$dom->loadHTML($pagina->getContent());
+        $xpath = new \DOMXPath($dom);
+        $enlaces = array_map(fn ($enlace) => $enlace->getAttribute('href'), iterator_to_array(
+            $xpath->query('//nav[@id="sidebar-nav"]//a[@href]')
+        ));
+        foreach (['admin.clientes.index', 'admin.mantenimiento.index', 'admin.personal.index', 'admin.finanzas.index', 'admin.existencias.index', 'admin.compras.index', 'admin.menu.index', 'admin.movimientos.index', 'admin.puesta-marcha', 'admin.tareas.index'] as $ruta) {
+            $this->assertNotContains(route($ruta), $enlaces);
+            $this->get(route($ruta))->assertOk();
+        }
+        foreach (['admin.menu.fichas', 'admin.reportes.ventas', 'admin.salon.index', 'admin.gerencia.index', 'admin.caja.index', 'admin.almacen.index'] as $ruta) {
+            $this->assertContains(route($ruta), $enlaces);
+        }
+        $admin = $this->actingAs($this->usuario('admin'))->get(route('admin.dashboard'))->assertOk();
+        foreach (config('restaurante.areas') as $area) {
+            $admin->assertSee('href="'.route($area['ruta']).'"', false);
+        }
+    }
+
     public function test_mesero_libera_mesa_limpia_pero_no_edita_plano(): void
     {
         $u = $this->usuario('mesero');
