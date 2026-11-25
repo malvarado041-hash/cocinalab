@@ -19,7 +19,7 @@ use Illuminate\Validation\Rule;
 
 /**
  * Cuentas del restaurante (cada cuenta es una "mesa", incluidas las de llevar).
- * Mesero, capitán, admin y sistemas operan; cajero y cocinero solo consultan
+ * Mesero, cajero, capitán, admin y sistemas operan; cocinero solo consulta
  * (cobro en Fase 2, cocina en el KDS). Solo sistemas restaura y elimina.
  */
 class ComandaController extends Controller
@@ -29,7 +29,7 @@ class ComandaController extends Controller
     {
         $u = Auth::user();
 
-        return $u->isPrivileged() || $u->hasRole('mesero') || $u->hasRole('capitan');
+        return $u->isPrivileged() || $u->hasRole('mesero') || $u->hasRole('cajero') || $u->hasRole('capitan');
     }
 
     private function exigirOperar(): void

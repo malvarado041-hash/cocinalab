@@ -5,7 +5,7 @@ return ['areas'=>[
     ['titulo'=>'Puesta en marcha','ruta'=>'admin.puesta-marcha','roles'=>[]],
     ['titulo'=>'Movimientos y lotes','ruta'=>'admin.movimientos.index','roles'=>['almacen']],
     ['titulo'=>'Ventas y costos','ruta'=>'admin.reportes.ventas','roles'=>[]],
-    ['titulo'=>'Salón y reservas','ruta'=>'admin.salon.index','roles'=>['mesero','capitan']],
+    ['titulo'=>'Salón y reservas','ruta'=>'admin.salon.index','roles'=>['mesero','capitan','cajero']],
     ['titulo'=>'Menú y producción','ruta'=>'admin.menu.index','roles'=>['cocinero','capitan']],
     ['titulo'=>'Compras','ruta'=>'admin.compras.index','roles'=>['almacen']],
     ['titulo'=>'Inventario por área','ruta'=>'admin.existencias.index','roles'=>['almacen']],

@@ -13,7 +13,7 @@ $estado=$activas->isNotEmpty() ? ($activas->every(fn($c)=>$c->estado==='servida'
 @endphp
 <section class="bg-white rounded-xl p-5 border"><h3>{{ $m->nombre }} · {{ $m->capacidad }} lugares</h3>
 <p>{{ $estado }}</p>
-@if($libre && !auth()->user()->hasRole('cajero'))<a href="{{ route('admin.comandas.create',['mesa_id'=>$m->id]) }}" class="btn-primary mt-3">Abrir cuenta</a>@endif
+@if($libre)<a href="{{ route('admin.comandas.create',['mesa_id'=>$m->id]) }}" class="btn-primary mt-3">Abrir cuenta</a>@endif
 @foreach($activas as $c)<p>@if(!auth()->user()->hasRole('mesero') || $c->mesero_id === auth()->id())<a href="{{ route('admin.comandas.show',$c) }}">@endif
 Cuenta #{{ $c->id }} · {{ $c->comensales }} comensales · {{ $c->mesero?->name }}
 @if(!auth()->user()->hasRole('mesero') || $c->mesero_id === auth()->id())</a>@endif</p>

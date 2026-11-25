@@ -17,7 +17,7 @@ Route::middleware(['auth', 'audit.area', 'role:admin'])->prefix('admin')->name('
     Route::get('puesta-marcha', [PuestaMarchaController::class, 'index'])->name('puesta-marcha');
     Route::put('puesta-marcha/recetas/{receta}', [PuestaMarchaController::class, 'precio'])->name('puesta-marcha.precio');
 });
-Route::middleware(['auth', 'audit.area', 'role:mesero,capitan'])->prefix('admin/salon')->name('admin.salon.')->controller(SalonController::class)->group(function () {
+Route::middleware(['auth', 'audit.area', 'role:mesero,capitan,cajero'])->prefix('admin/salon')->name('admin.salon.')->controller(SalonController::class)->group(function () {
     Route::get('/', 'index')->name('index');
     Route::post('zonas', 'zona')->name('zona');
     Route::put('mesas/{mesa}', 'mesa')->name('mesa');
@@ -28,7 +28,7 @@ Route::middleware(['auth', 'audit.area', 'role:mesero,capitan'])->prefix('admin/
     Route::put('espera/{espera}', 'atender')->name('atender');
     Route::put('mover/{comanda}', 'mover')->name('mover');
 });
-Route::middleware(['auth', 'audit.area', 'role:mesero,capitan'])->prefix('admin/comandas/{comanda}/items/{item}')->name('admin.comandas.')->group(function () {
+Route::middleware(['auth', 'audit.area', 'role:mesero,capitan,cajero'])->prefix('admin/comandas/{comanda}/items/{item}')->name('admin.comandas.')->group(function () {
     Route::put('servir', [ComandaController::class, 'servirItem'])->name('item-servir');
     Route::put('cancelar', [ComandaController::class, 'cancelarItem'])->name('item-cancelar');
 });

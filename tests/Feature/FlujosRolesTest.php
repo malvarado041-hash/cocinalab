@@ -123,8 +123,36 @@ class FlujosRolesTest extends TestCase
         DB::table('reservas')->delete();
         $this->put(route('admin.salon.limpiar', $mesa))->assertStatus(422);
         $this->actingAs($this->usuario('cajero'))->get(route('admin.mesas.index'))->assertOk()
-            ->assertDontSee('href="'.route('admin.comandas.create', ['mesa_id' => $libre->id]).'"', false)
+            ->assertSee('href="'.route('admin.comandas.create', ['mesa_id' => $libre->id]).'"', false)
             ->assertSee(route('admin.comandas.show', $cuenta), false);
+    }
+
+    public function test_cajero_accede_al_servicio_y_puede_recibir_mesas_asignadas(): void
+    {
+        $cajero = $this->usuario('cajero');
+        $mesero = $this->usuario('mesero');
+        $mesa = Mesa::create(['nombre' => 'Mesa de servicio caja', 'capacidad' => 4]);
+        $cuenta = Comanda::create(['mesa' => $mesa->nombre, 'mesa_id' => $mesa->id, 'mesero_id' => $mesero->id, 'tipo' => 'mesa']);
+        $this->actingAs($cajero)->get(route('admin.caja.index'))->assertOk()
+            ->assertSee(route('admin.salon.index'), false)->assertSee(route('admin.comandas.index'), false);
+        $this->get(route('admin.comandas.index'))->assertOk()->assertSee('Nueva cuenta');
+        $this->get(route('admin.comandas.create'))->assertOk();
+        $this->get(route('admin.comandas.edit', $cuenta))->assertOk();
+        $this->get(route('admin.salon.index'))->assertOk()->assertDontSee('action="'.route('admin.salon.mesa', $mesa).'"', false);
+        $this->put(route('admin.salon.mesa', $mesa), ['pos_x' => 2, 'pos_y' => 2, 'servicio' => 'disponible'])->assertForbidden();
+        $this->post(route('admin.mesas.store'), ['nombre' => 'Mesa no autorizada', 'capacidad' => 4])->assertForbidden();
+        $this->delete(route('admin.comandas.destroy', $cuenta))->assertForbidden();
+        $this->get(route('admin.users.index'))->assertForbidden();
+        $this->get(route('admin.inicio'))->assertOk()->assertSee('Mis mesas y pedidos');
+        $this->post(route('admin.salon.espera'), ['nombre' => 'Grupo caja', 'personas' => 2])->assertRedirect();
+        $this->assertDatabaseHas('lista_espera', ['nombre' => 'Grupo caja']);
+        $this->post(route('admin.salon.reserva'), ['mesa_id' => $mesa->id, 'nombre' => 'Reserva caja', 'personas' => 2, 'inicio' => now()->addDays(2)->toIso8601String(), 'fin' => now()->addDays(2)->addHour()->toIso8601String()])->assertRedirect();
+        $this->assertDatabaseHas('reservas', ['nombre' => 'Reserva caja']);
+        $this->actingAs($this->usuario('capitan'))->get(route('admin.mesas.index'))->assertOk()
+            ->assertViewHas('meseros', fn ($usuarios) => $usuarios->contains('id', $cajero->id));
+        $this->put(route('admin.mesas.asignar', $cuenta), ['mesero_id' => $cajero->id])->assertRedirect();
+        $this->assertSame($cajero->id, $cuenta->fresh()->mesero_id);
+        $this->actingAs($cajero)->get(route('admin.inicio'))->assertOk()->assertSee($mesa->nombre);
     }
 
     public function test_tareas_asignadas_se_completan_por_cada_rol_operativo_y_capitan_verifica(): void
