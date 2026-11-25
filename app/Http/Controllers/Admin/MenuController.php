@@ -26,7 +26,7 @@ class MenuController extends Controller
     public function fichas(Request $r)
     {
         $r->validate(['q' => 'nullable|string|max:100']);
-        $recetas = Receta::with('ingredientes')->when($r->filled('q'), fn ($q) => $q->where('Nombre', 'like', '%'.$r->q.'%'))->orderBy('Nombre')->paginate(12)->withQueryString();
+        $recetas = Receta::with(['ingredientes', 'imagenes'])->when($r->filled('q'), fn ($q) => $q->where('Nombre', 'like', '%'.$r->q.'%'))->orderByDesc('id')->paginate(12)->withQueryString();
         return view('admin.restaurante.fichas', compact('recetas'));
     }
 
