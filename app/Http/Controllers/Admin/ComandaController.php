@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Ajuste;
 use App\Models\Cobro;
 use App\Models\Comanda;
 use App\Models\ComandaItem;
@@ -11,6 +12,7 @@ use App\Models\Mesa;
 use App\Models\MovimientoInventario;
 use App\Models\Receta;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -43,9 +45,17 @@ class ComandaController extends Controller
             'estado' => ['nullable', Rule::in(array_keys(Comanda::ESTADOS))],
             'tipo' => ['nullable', Rule::in(array_keys(Comanda::TIPOS))],
             'q' => ['nullable', 'string', 'max:100'],
+            'fecha' => ['nullable', 'date_format:Y-m-d'],
         ]);
 
+        $zona = Ajuste::valor('zona_horaria', 'America/Tijuana');
+        $fecha = $request->filled('fecha') ? $request->string('fecha')->toString() : Ajuste::hoy();
+        $inicio = Carbon::parse($fecha, $zona)->startOfDay();
+        $fin = $inicio->copy()->addDay();
+
         $query = Comanda::query()
+            ->where('created_at', '>=', $inicio->copy()->utc())
+            ->where('created_at', '<', $fin->copy()->utc())
             ->with(['mesero', 'items'])
             ->withCount('items')
             ->porEstado($request->estado);
@@ -66,13 +76,15 @@ class ComandaController extends Controller
         $comandas = $query->orderByRaw("FIELD(estado, 'abierta', 'en_cocina', 'lista', 'servida', 'cancelada')")
             ->latest()
             ->paginate(10)
-            ->withQueryString();
+            ->withQueryString()
+            ->appends(['fecha' => $fecha]);
 
         return view('admin.comandas.index', [
             'comandas' => $comandas,
             'estados' => Comanda::ESTADOS,
             'tipos' => Comanda::TIPOS,
-            'filtros' => $request->only(['estado', 'tipo', 'q']),
+            'filtros' => $request->only(['estado', 'tipo', 'q']) + ['fecha' => $fecha],
+            'zona' => $zona,
             'puedeOperar' => $this->puedeOperar(),
         ]);
     }

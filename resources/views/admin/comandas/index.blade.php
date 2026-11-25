@@ -11,9 +11,15 @@
         'servida' => 'gray', 'cancelada' => 'red',
     ];
 @endphp
+<p class="mb-4 text-sm text-gray-600">Comandas por fecha de apertura · {{ \Illuminate\Support\Carbon::parse($filtros['fecha'])->format('d/m/Y') }} · {{ $zona }}</p>
 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden fade-in flex flex-col min-h-full">
     <div class="px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:flex-wrap lg:items-center gap-3 border-b border-gray-100">
-        <form method="GET" action="{{ route('admin.comandas.index') }}" class="flex-[1_1_auto] min-w-0 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:items-center gap-3">
+        <form method="GET" action="{{ route('admin.comandas.index') }}" class="flex-[1_1_auto] min-w-0 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-center gap-3">
+            <div>
+                <label for="fecha-comandas" class="block text-sm text-gray-600">Fecha de apertura</label>
+                <input id="fecha-comandas" type="date" name="fecha" value="{{ $filtros['fecha'] }}" required
+                       class="px-3 py-2 border border-gray-200 rounded-lg text-sm w-full">
+            </div>
             <div class="relative sm:col-span-2 lg:w-56">
                 <i class="fas fa-search text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
                 <input type="text" name="q" value="{{ $filtros['q'] ?? '' }}" placeholder="Buscar mesa / cuenta..."
@@ -33,8 +39,10 @@
                     <option value="{{ $key }}" @selected(($filtros['tipo'] ?? '') === $key)>{{ $label }}</option>
                 @endforeach
             </select>
+            <button type="submit" class="btn-secondary px-4 py-2 text-sm">Consultar</button>
+            <a href="{{ route('admin.comandas.index', array_merge($filtros, ['fecha' => \App\Models\Ajuste::hoy()])) }}" class="text-sm text-gray-500 px-2 py-2">Hoy</a>
             @if (!empty($filtros['q']) || !empty($filtros['estado']) || !empty($filtros['tipo']))
-                <a href="{{ route('admin.comandas.index') }}" class="text-sm text-gray-500 hover:text-gray-700 px-2 py-2 whitespace-nowrap">Limpiar</a>
+                <a href="{{ route('admin.comandas.index', ['fecha' => $filtros['fecha']]) }}" class="text-sm text-gray-500 hover:text-gray-700 px-2 py-2 whitespace-nowrap">Limpiar</a>
             @endif
         </form>
         @if ($puedeOperar ?? false)
@@ -71,7 +79,7 @@
                     </div>
                     <div class="flex items-center justify-between text-sm">
                         <span class="text-gray-500">Hora</span>
-                        <span class="text-gray-700">{{ $c->created_at->format('H:i') }}</span>
+                        <span class="text-gray-700">{{ \App\Models\Ajuste::fecha($c->created_at, 'H:i') }}</span>
                     </div>
                     <div class="pt-2 border-t border-gray-50 flex items-center justify-between">
                         <span class="text-xs text-gray-400 uppercase tracking-wider">Total</span>
@@ -85,9 +93,9 @@
                     <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center">
                         <i class="fas fa-receipt text-3xl text-gray-400"></i>
                     </div>
-                    <p class="text-lg font-medium text-gray-800">No hay cuentas</p>
+                    <p class="text-lg font-medium text-gray-800">No hay cuentas para el día seleccionado</p>
                     @if ($puedeOperar ?? false)
-                    <a href="{{ route('admin.comandas.create') }}" class="btn-primary text-sm px-4 py-2">Abrir la primera</a>
+                    <a href="{{ route('admin.comandas.create') }}" class="btn-primary text-sm px-4 py-2">Nueva cuenta</a>
                     @endif
                 </div>
             </div>
