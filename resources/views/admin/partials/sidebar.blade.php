@@ -17,7 +17,7 @@
 <a class="sidebar-link block px-4 py-3" href="{{ route('admin.sistemas') }}">Sistemas</a>
 <a class="sidebar-link block px-4 py-3" href="{{ route('admin.auditoria') }}">Auditoría</a>
 @endif
-@unless(in_array(auth()->user()->role, ['cocinero', 'almacen', 'mesero', 'cajero'], true))
+@unless(in_array(auth()->user()->role, ['cocinero', 'almacen', 'mesero', 'cajero', 'capitan'], true))
 <a class="sidebar-link block px-4 py-3" href="{{ route('admin.inicio') }}">Mi operación</a>
 @endunless
         @php
@@ -101,13 +101,13 @@
                     </a>
                 </li>
                 @endif
-                @if($rolActual === 'cocinero')
+                @if(in_array($rolActual, ['cocinero', 'capitan'], true))
                 <li>
                     <a href="{{ route('admin.menu.fichas') }}"
                        class="sidebar-link flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-xl transition-all duration-200 {{ request()->routeIs('admin.menu.fichas') ? 'bg-primary-50 text-primary-600' : '' }}"
-                       data-tooltip="Recetario">
+                       data-tooltip="{{ $rolActual === 'capitan' ? 'Fichas' : 'Recetario' }}">
                         <i class="fas fa-book-open sidebar-icon w-6 text-center text-lg"></i>
-                        <span class="sidebar-text">Recetario</span>
+                        <span class="sidebar-text">{{ $rolActual === 'capitan' ? 'Fichas' : 'Recetario' }}</span>
                     </a>
                 </li>
                 @endif
@@ -135,11 +135,11 @@
             </ul>
         </div>
         @endif
-        @if(in_array($rolActual, ['mesero', 'cajero'], true))
+        @if(in_array($rolActual, ['mesero', 'cajero', 'capitan'], true))
         <div class="sidebar-section px-3 py-2">
             <h3 class="sidebar-text text-xs font-semibold text-gray-400 uppercase">Áreas del restaurante</h3>
             <ul class="space-y-1 mt-2">
-                <li><a href="{{ route('admin.salon.index') }}" class="sidebar-link flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50" data-tooltip="Salón y reservas"><i class="fas fa-layer-group sidebar-icon w-6 text-center"></i><span class="sidebar-text">Salón y reservas</span></a></li>
+                <li><a href="{{ route('admin.salon.index') }}" class="sidebar-link flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50" data-tooltip="{{ $rolActual === 'capitan' ? 'Salón' : 'Salón y reservas' }}"><i class="fas fa-layer-group sidebar-icon w-6 text-center"></i><span class="sidebar-text">{{ $rolActual === 'capitan' ? 'Salón' : 'Salón y reservas' }}</span></a></li>
             </ul>
         </div>
         @elseif(!in_array($rolActual, ['cocinero', 'almacen'], true))
@@ -158,7 +158,7 @@
             </div>
         </div>
         <div class="mt-3 space-y-2">
-            @if(!in_array(auth()->user()->role, ['almacen', 'cocinero', 'cajero'], true))
+            @if(!in_array(auth()->user()->role, ['almacen', 'cocinero', 'cajero', 'capitan'], true))
             <a href="{{ route('home') }}" class="sidebar-link flex items-center gap-3 px-4 py-2 text-gray-500 hover:text-gray-700 hover:bg-gray-50 rounded-lg transition" data-tooltip="Ver sitio">
                 <i class="fas fa-external-link-alt w-5 text-center"></i>
                 <span class="sidebar-text">Ver sitio</span>

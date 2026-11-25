@@ -117,6 +117,26 @@ class FlujosRolesTest extends TestCase
         $pagina->assertDontSee('data-tooltip="Ver sitio"', false)->assertSee('Cerrar sesión');
     }
 
+    public function test_menu_de_capitan_solo_muestra_mesas_comandas_cocina_fichas_y_salon(): void
+    {
+        $pagina = $this->actingAs($this->usuario('capitan'))->get(route('admin.salon.index'))->assertOk();
+        $dom = new \DOMDocument;
+        @$dom->loadHTML($pagina->getContent());
+        $xpath = new \DOMXPath($dom);
+        $enlaces = iterator_to_array($xpath->query('//nav[@id="sidebar-nav"]//a[@href]'));
+        $this->assertSame([
+            route('admin.mesas.index'),
+            route('admin.comandas.index'),
+            route('admin.cocina.index'),
+            route('admin.menu.fichas'),
+            route('admin.salon.index'),
+        ], array_map(fn ($enlace) => $enlace->getAttribute('href'), $enlaces));
+        $this->assertSame(['Mesas', 'Comandas', 'Cocina', 'Fichas', 'Salón'], array_map(
+            fn ($enlace) => trim($enlace->textContent), $enlaces
+        ));
+        $pagina->assertDontSee('data-tooltip="Ver sitio"', false)->assertSee('Cerrar sesión');
+    }
+
     public function test_mesero_libera_mesa_limpia_pero_no_edita_plano(): void
     {
         $u = $this->usuario('mesero');
