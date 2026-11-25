@@ -49,16 +49,21 @@ class ComandaController extends Controller
         ]);
 
         $zona = Ajuste::valor('zona_horaria', 'America/Tijuana');
-        $fecha = $request->filled('fecha') ? $request->string('fecha')->toString() : Ajuste::hoy();
-        $inicio = Carbon::parse($fecha, $zona)->startOfDay();
-        $fin = $inicio->copy()->addDay();
+        $fecha = array_key_exists('fecha', $request->query())
+            ? $request->string('fecha')->toString()
+            : Ajuste::hoy();
 
         $query = Comanda::query()
-            ->where('created_at', '>=', $inicio->copy()->utc())
-            ->where('created_at', '<', $fin->copy()->utc())
             ->with(['mesero', 'items'])
             ->withCount('items')
             ->porEstado($request->estado);
+
+        if ($fecha !== '') {
+            $inicio = Carbon::parse($fecha, $zona)->startOfDay();
+            $fin = $inicio->copy()->addDay();
+            $query->where('created_at', '>=', $inicio->copy()->utc())
+                ->where('created_at', '<', $fin->copy()->utc());
+        }
 
         // El mesero solo ve sus propias cuentas.
         if (Auth::user()->hasRole('mesero')) {

@@ -60,6 +60,27 @@ class ComandasPorDiaTest extends TestCase
         $this->get(route('admin.comandas.index', ['fecha' => '2026-02-30']))->assertSessionHasErrors('fecha');
     }
 
+    public function test_fecha_vacia_muestra_todos_los_dias_y_se_conserva_al_paginar(): void
+    {
+        $u = User::factory()->create(['role' => 'mesero', 'status' => 'activo']);
+        $otro = User::factory()->create(['role' => 'mesero', 'status' => 'activo']);
+        for ($i = 0; $i < 11; $i++) {
+            $this->cuenta($u, 'Histórica '.$i, Carbon::parse('2026-10-01', 'UTC')->addDays($i), ['estado' => 'servida']);
+        }
+        $this->cuenta($otro, 'Histórica ajena', Carbon::parse('2026-10-01', 'UTC'), ['estado' => 'servida']);
+        $this->cuenta($u, 'Histórica abierta', Carbon::parse('2026-10-01', 'UTC'));
+        $filtros = ['fecha' => '', 'q' => 'Histórica', 'estado' => 'servida'];
+        $respuesta = $this->actingAs($u)->get(route('admin.comandas.index', $filtros))->assertOk()
+            ->assertViewHas('filtros', fn ($f) => $f['fecha'] === '')
+            ->assertViewHas('comandas', fn ($c) => $c->total() === 11)
+            ->assertSee('Todas las fechas')->assertDontSee('Histórica ajena')->assertDontSee('Histórica abierta');
+        $siguiente = $respuesta->viewData('comandas')->nextPageUrl();
+        $this->assertStringContainsString('fecha=', $siguiente);
+        $this->get($siguiente)->assertOk()
+            ->assertViewHas('filtros', fn ($f) => $f['fecha'] === '')
+            ->assertViewHas('comandas', fn ($c) => $c->total() === 11 && $c->count() === 1);
+    }
+
     public function test_el_dia_del_cambio_de_horario_incluye_ambas_horas_repetidas(): void
     {
         Ajuste::create(['clave' => 'zona_horaria', 'valor' => 'America/Tijuana']);

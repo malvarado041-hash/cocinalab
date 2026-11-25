@@ -11,13 +11,13 @@
         'servida' => 'gray', 'cancelada' => 'red',
     ];
 @endphp
-<p class="mb-4 text-sm text-gray-600">Comandas por fecha de apertura · {{ \Illuminate\Support\Carbon::parse($filtros['fecha'])->format('d/m/Y') }} · {{ $zona }}</p>
+<p class="mb-4 text-sm text-gray-600">Comandas por fecha de apertura · {{ $filtros['fecha'] !== '' ? \Illuminate\Support\Carbon::parse($filtros['fecha'])->format('d/m/Y') : 'Todas las fechas' }} · {{ $zona }}</p>
 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden fade-in flex flex-col min-h-full">
     <div class="px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:flex-wrap lg:items-center gap-3 border-b border-gray-100">
         <form method="GET" action="{{ route('admin.comandas.index') }}" class="flex-[1_1_auto] min-w-0 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-center gap-3">
             <div>
                 <label for="fecha-comandas" class="block text-sm text-gray-600">Fecha de apertura</label>
-                <input id="fecha-comandas" type="date" name="fecha" value="{{ $filtros['fecha'] }}" required
+                <input id="fecha-comandas" type="date" name="fecha" value="{{ $filtros['fecha'] }}" onchange="this.form.submit()"
                        class="px-3 py-2 border border-gray-200 rounded-lg text-sm w-full">
             </div>
             <div class="relative sm:col-span-2 lg:w-56">
@@ -93,7 +93,7 @@
                     <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center">
                         <i class="fas fa-receipt text-3xl text-gray-400"></i>
                     </div>
-                    <p class="text-lg font-medium text-gray-800">No hay cuentas para el día seleccionado</p>
+                    <p class="text-lg font-medium text-gray-800">{{ $filtros['fecha'] !== '' ? 'No hay cuentas para el día seleccionado' : 'No hay cuentas con los filtros seleccionados' }}</p>
                     @if ($puedeOperar ?? false)
                     <a href="{{ route('admin.comandas.create') }}" class="btn-primary text-sm px-4 py-2">Nueva cuenta</a>
                     @endif
