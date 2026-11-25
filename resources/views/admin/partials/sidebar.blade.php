@@ -17,7 +17,9 @@
 <a class="sidebar-link block px-4 py-3" href="{{ route('admin.sistemas') }}">Sistemas</a>
 <a class="sidebar-link block px-4 py-3" href="{{ route('admin.auditoria') }}">Auditoría</a>
 @endif
+@unless(auth()->user()->hasRole('cocinero'))
 <a class="sidebar-link block px-4 py-3" href="{{ route('admin.inicio') }}">Mi operación</a>
+@endunless
         @php
             $rolActual = auth()->user()->role;
             $esPrivilegiado = auth()->user()->isPrivileged();
@@ -99,6 +101,16 @@
                     </a>
                 </li>
                 @endif
+                @if($rolActual === 'cocinero')
+                <li>
+                    <a href="{{ route('admin.menu.fichas') }}"
+                       class="sidebar-link flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-gray-900 rounded-xl transition-all duration-200 {{ request()->routeIs('admin.menu.fichas') ? 'bg-primary-50 text-primary-600' : '' }}"
+                       data-tooltip="Recetario">
+                        <i class="fas fa-book-open sidebar-icon w-6 text-center text-lg"></i>
+                        <span class="sidebar-text">Recetario</span>
+                    </a>
+                </li>
+                @endif
             </ul>
         </div>
 
@@ -123,7 +135,9 @@
             </ul>
         </div>
         @endif
+        @unless($rolActual === 'cocinero')
         @include('admin.partials.areas')
+        @endunless
 </nav>
 
     <div class="p-4 border-t sidebar-footer shrink-0">
@@ -137,7 +151,7 @@
             </div>
         </div>
         <div class="mt-3 space-y-2">
-            @if(!auth()->user()->isAlmacen())
+            @if(!auth()->user()->isAlmacen() && !auth()->user()->hasRole('cocinero'))
             <a href="{{ route('home') }}" class="sidebar-link flex items-center gap-3 px-4 py-2 text-gray-500 hover:text-gray-700 hover:bg-gray-50 rounded-lg transition" data-tooltip="Ver sitio">
                 <i class="fas fa-external-link-alt w-5 text-center"></i>
                 <span class="sidebar-text">Ver sitio</span>
