@@ -15,7 +15,7 @@
         @if ($receta->imagenes->isNotEmpty())
             <div class="grid grid-cols-2 md:grid-cols-3 gap-2 p-4">
                 @foreach ($receta->imagenes as $img)
-                    <img src="{{ asset('storage/' . $img->path) }}" alt="{{ $receta->Nombre }}" class="w-full h-40 object-cover rounded-xl bg-gray-100" loading="lazy">
+                    <img src="{{ $img->url }}" alt="{{ $receta->Nombre }}" class="w-full h-40 object-cover rounded-xl bg-gray-100" loading="lazy">
                 @endforeach
             </div>
         @else

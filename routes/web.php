@@ -58,6 +58,7 @@ Route::middleware(['auth', 'role:sistemas'])->prefix('admin')->name('admin.')->g
 Route::middleware(['auth', 'deny.almacen'])->group(function () {
     Route::get('/home', [HomeController::class, 'index'])->name('home');
     Route::get('/recetas', [RecetaController::class, 'index'])->name('recetas.index');
+    Route::get('/recetas/imagenes/{imagen}', [RecetaController::class, 'imagen'])->name('recetas.imagenes.show');
     Route::get('/filtrar', [RecetaController::class, 'filtrar'])->name('recetas.filtrar');
     Route::get('/procedimiento', [RecetaController::class, 'show'])->name('recetas.show');
     Route::get('/usuario', [HomeController::class, 'usuario'])->name('usuario');

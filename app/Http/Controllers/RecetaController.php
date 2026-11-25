@@ -4,10 +4,19 @@ namespace App\Http\Controllers;
 
 use App\Models\Ingrediente;
 use App\Models\Receta;
+use App\Models\RecetaImagen;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class RecetaController extends Controller
 {
+    public function imagen(RecetaImagen $imagen)
+    {
+        abort_unless(Storage::disk('public')->exists($imagen->path), 404);
+
+        return Storage::disk('public')->response($imagen->path);
+    }
+
     private array $excluir = ['agua', 'aceite', 'aceite de oliva', 'sal', 'pimienta', 'azucar', 'canela', 'cebolla blanca', 'cebolla morada', 'cilantro', 'diente ajo', 'diente de ajo', 'ajo en polvo', 'chile serrano', 'chiles serranos', 'pan de caja', 'pan integral', 'tomate rojo', 'tomate verde', 'salsa al gusto', 'aderezo cesar', 'oregano', 'soja', 'arvejas', 'ciabatta', 'jugo de limon', 'vinagre balsamico', 'mayonesa'];
 
     // Ingredientes por tipo

@@ -57,6 +57,43 @@ class FlujosRolesTest extends TestCase
         }
     }
 
+    public function test_menu_de_almacen_solo_muestra_almacen_y_proveedores(): void
+    {
+        $pagina = $this->actingAs($this->usuario('almacen'))->get(route('admin.almacen.index'))->assertOk();
+        $dom = new \DOMDocument;
+        @$dom->loadHTML($pagina->getContent());
+        $xpath = new \DOMXPath($dom);
+        $enlaces = [];
+
+        foreach ($xpath->query('//nav[@id="sidebar-nav"]//a[@href]') as $enlace) {
+            $enlaces[] = $enlace->getAttribute('href');
+        }
+
+        $this->assertSame([
+            route('admin.almacen.index'),
+            route('admin.proveedores.index'),
+        ], $enlaces);
+    }
+
+    public function test_menu_de_mesero_solo_muestra_mesas_comandas_y_salon(): void
+    {
+        $pagina = $this->actingAs($this->usuario('mesero'))->get(route('admin.inicio'))->assertOk();
+        $dom = new \DOMDocument;
+        @$dom->loadHTML($pagina->getContent());
+        $xpath = new \DOMXPath($dom);
+        $enlaces = [];
+
+        foreach ($xpath->query('//nav[@id="sidebar-nav"]//a[@href]') as $enlace) {
+            $enlaces[] = $enlace->getAttribute('href');
+        }
+
+        $this->assertSame([
+            route('admin.mesas.index'),
+            route('admin.comandas.index'),
+            route('admin.salon.index'),
+        ], $enlaces);
+    }
+
     public function test_mesero_libera_mesa_limpia_pero_no_edita_plano(): void
     {
         $u = $this->usuario('mesero');

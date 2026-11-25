@@ -53,7 +53,7 @@
         <div id="image-previews" class="recipe-previews" aria-live="polite"></div>
         <p id="image-error" class="recipe-error" role="alert" hidden></p>
         @if($isEdit && $receta->imagenes->isNotEmpty())
-        <div class="recipe-previews">@foreach($receta->imagenes as $img)<label><img src="{{ asset('storage/'.$img->path) }}" alt="Foto actual del platillo"><span><input type="checkbox" name="eliminar_imagenes[]" value="{{ $img->id }}"> Eliminar foto</span></label>@endforeach</div>
+        <div class="recipe-previews">@foreach($receta->imagenes as $img)<label><img src="{{ $img->url }}" alt="Foto actual del platillo"><span><input type="checkbox" name="eliminar_imagenes[]" value="{{ $img->id }}"> Eliminar foto</span></label>@endforeach</div>
         @endif
     </section>
 </div>

@@ -36,7 +36,7 @@ class Receta extends Model
             : $this->imagenes()->first();
 
         if ($primera) {
-            return asset('storage/'.$primera->path);
+            return $primera->url;
         }
 
         if (! empty($this->Imagenes)) {

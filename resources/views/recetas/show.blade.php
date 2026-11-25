@@ -8,7 +8,7 @@
     @if ($receta->imagenes->isNotEmpty())
         <div class="receta-galeria">
             @foreach ($receta->imagenes as $img)
-                <img src="{{ asset('storage/' . $img->path) }}" alt="{{ $receta->Nombre }}" loading="lazy">
+                <img src="{{ $img->url }}" alt="{{ $receta->Nombre }}" loading="lazy">
             @endforeach
         </div>
     @elseif (!empty($receta->Imagenes))

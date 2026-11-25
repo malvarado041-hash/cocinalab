@@ -22,7 +22,7 @@
                         </a>
                     @endforeach
                 </div>
-            @elseif(filled($r->Imagenes))
+            @else
                 <a href="{{ $r->portada }}" target="_blank" rel="noopener noreferrer" aria-label="Ver imagen de {{ $r->Nombre }}">
                     <img src="{{ $r->portada }}" alt="{{ $r->Nombre }}" loading="lazy" style="width:100%;height:200px;object-fit:contain;border-radius:12px;margin-bottom:12px">
                 </a>

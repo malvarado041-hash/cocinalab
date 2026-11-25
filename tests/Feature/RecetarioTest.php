@@ -6,6 +6,7 @@ use App\Models\AlmacenProducto;
 use App\Models\Receta;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class RecetarioTest extends TestCase
@@ -58,17 +59,28 @@ class RecetarioTest extends TestCase
         \App\Models\Ajuste::updateOrCreate(['clave' => 'demo_activo'], ['valor' => '1']);
         $cocinero = User::factory()->create(['role' => 'cocinero', 'status' => 'activo']);
         $galeria = Receta::create(['Nombre' => 'Receta con galería']);
-        $galeria->imagenes()->create(['path' => 'recetas/segunda.jpg', 'orden' => 1]);
-        $galeria->imagenes()->create(['path' => 'recetas/primera.jpg', 'orden' => 0]);
+        $segunda = $galeria->imagenes()->create(['path' => 'recetas/segunda.jpg', 'orden' => 1]);
+        $primera = $galeria->imagenes()->create(['path' => 'recetas/primera.jpg', 'orden' => 0]);
         Receta::create(['Nombre' => 'Receta con foto anterior', 'Imagenes' => 'img/foto-anterior.jpg']);
         Receta::create(['Nombre' => 'Receta sin imagen']);
         $this->actingAs($cocinero)->get(route('admin.menu.fichas'))->assertOk()
-            ->assertSee('src="'.asset('storage/recetas/primera.jpg').'"', false)
-            ->assertSee('src="'.asset('storage/recetas/segunda.jpg').'"', false)
-            ->assertSeeInOrder(['Ver imagen 1 de Receta con galería', 'storage/recetas/primera.jpg', 'Ver imagen 2 de Receta con galería', 'storage/recetas/segunda.jpg'])
+            ->assertSee('src="'.route('recetas.imagenes.show', $primera).'"', false)
+            ->assertSee('src="'.route('recetas.imagenes.show', $segunda).'"', false)
+            ->assertSeeInOrder(['Ver imagen 1 de Receta con galería', route('recetas.imagenes.show', $primera), 'Ver imagen 2 de Receta con galería', route('recetas.imagenes.show', $segunda)])
             ->assertSee('src="'.asset('img/foto-anterior.jpg').'"', false)
-            ->assertSee('Receta sin imagen')->assertDontSee('src="'.asset('img/01.jpg').'"', false)
+            ->assertSee('Receta sin imagen')->assertSee('src="'.asset('img/01.jpg').'"', false)
             ->assertDontSee('ENTORNO DEMO')->assertDontSee('Datos ficticios de prueba');
+    }
+
+    public function test_recetario_entrega_las_imagenes_guardadas_sin_enlace_simbolico(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('recetas/platillo.jpg', 'contenido-de-imagen');
+        $cocinero = User::factory()->create(['role' => 'cocinero', 'status' => 'activo']);
+        $receta = Receta::create(['Nombre' => 'Platillo con foto']);
+        $imagen = $receta->imagenes()->create(['path' => 'recetas/platillo.jpg', 'orden' => 0]);
+
+        $this->actingAs($cocinero)->get(route('recetas.imagenes.show', $imagen))->assertOk();
     }
 
 }

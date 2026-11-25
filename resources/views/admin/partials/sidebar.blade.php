@@ -17,7 +17,7 @@
 <a class="sidebar-link block px-4 py-3" href="{{ route('admin.sistemas') }}">Sistemas</a>
 <a class="sidebar-link block px-4 py-3" href="{{ route('admin.auditoria') }}">Auditoría</a>
 @endif
-@unless(auth()->user()->hasRole('cocinero'))
+@unless(in_array(auth()->user()->role, ['cocinero', 'almacen', 'mesero'], true))
 <a class="sidebar-link block px-4 py-3" href="{{ route('admin.inicio') }}">Mi operación</a>
 @endunless
         @php
@@ -135,9 +135,16 @@
             </ul>
         </div>
         @endif
-        @unless($rolActual === 'cocinero')
+        @if($rolActual === 'mesero')
+        <div class="sidebar-section px-3 py-2">
+            <h3 class="sidebar-text text-xs font-semibold text-gray-400 uppercase">Áreas del restaurante</h3>
+            <ul class="space-y-1 mt-2">
+                <li><a href="{{ route('admin.salon.index') }}" class="sidebar-link flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50" data-tooltip="Salón y reservas"><i class="fas fa-layer-group sidebar-icon w-6 text-center"></i><span class="sidebar-text">Salón y reservas</span></a></li>
+            </ul>
+        </div>
+        @elseif(!in_array($rolActual, ['cocinero', 'almacen'], true))
         @include('admin.partials.areas')
-        @endunless
+        @endif
 </nav>
 
     <div class="p-4 border-t sidebar-footer shrink-0">
