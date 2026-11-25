@@ -17,7 +17,7 @@
 <a class="sidebar-link block px-4 py-3" href="{{ route('admin.sistemas') }}">Sistemas</a>
 <a class="sidebar-link block px-4 py-3" href="{{ route('admin.auditoria') }}">Auditoría</a>
 @endif
-@unless(in_array(auth()->user()->role, ['cocinero', 'almacen', 'mesero'], true))
+@unless(in_array(auth()->user()->role, ['cocinero', 'almacen', 'mesero', 'cajero'], true))
 <a class="sidebar-link block px-4 py-3" href="{{ route('admin.inicio') }}">Mi operación</a>
 @endunless
         @php
@@ -79,7 +79,7 @@
                 <li><a href="{{ route('admin.mesas.index') }}" class="sidebar-link flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50" data-tooltip="Mesas"><i class="fas fa-chair sidebar-icon w-6 text-center"></i><span class="sidebar-text">Mesas</span></a></li>
                 @endif
                 @if($esPrivilegiado || $rolActual==='cajero')
-                <li><a href="{{ route('admin.caja.index') }}" class="sidebar-link flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50" data-tooltip="Caja"><i class="fas fa-cash-register sidebar-icon w-6 text-center"></i><span class="sidebar-text">Caja y cobros</span></a></li>
+                <li><a href="{{ route('admin.caja.index') }}" class="sidebar-link flex items-center gap-3 px-4 py-3 text-gray-600 rounded-xl hover:bg-gray-50" data-tooltip="Caja"><i class="fas fa-cash-register sidebar-icon w-6 text-center"></i><span class="sidebar-text">{{ $rolActual === 'cajero' ? 'Caja' : 'Caja y cobros' }}</span></a></li>
                 @endif
                 @if($veComandas)
                 <li>
@@ -135,7 +135,7 @@
             </ul>
         </div>
         @endif
-        @if($rolActual === 'mesero')
+        @if(in_array($rolActual, ['mesero', 'cajero'], true))
         <div class="sidebar-section px-3 py-2">
             <h3 class="sidebar-text text-xs font-semibold text-gray-400 uppercase">Áreas del restaurante</h3>
             <ul class="space-y-1 mt-2">
@@ -158,7 +158,7 @@
             </div>
         </div>
         <div class="mt-3 space-y-2">
-            @if(!auth()->user()->isAlmacen() && !auth()->user()->hasRole('cocinero'))
+            @if(!in_array(auth()->user()->role, ['almacen', 'cocinero', 'cajero'], true))
             <a href="{{ route('home') }}" class="sidebar-link flex items-center gap-3 px-4 py-2 text-gray-500 hover:text-gray-700 hover:bg-gray-50 rounded-lg transition" data-tooltip="Ver sitio">
                 <i class="fas fa-external-link-alt w-5 text-center"></i>
                 <span class="sidebar-text">Ver sitio</span>

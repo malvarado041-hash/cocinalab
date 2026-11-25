@@ -94,6 +94,29 @@ class FlujosRolesTest extends TestCase
         ], $enlaces);
     }
 
+    public function test_menu_de_cajero_solo_muestra_mesas_caja_comandas_y_salon(): void
+    {
+        $pagina = $this->actingAs($this->usuario('cajero'))->get(route('admin.caja.index'))->assertOk();
+        $dom = new \DOMDocument;
+        @$dom->loadHTML($pagina->getContent());
+        $xpath = new \DOMXPath($dom);
+        $enlaces = [];
+        foreach ($xpath->query('//nav[@id="sidebar-nav"]//a[@href]') as $enlace) {
+            $enlaces[] = $enlace->getAttribute('href');
+        }
+        $this->assertSame([
+            route('admin.mesas.index'),
+            route('admin.caja.index'),
+            route('admin.comandas.index'),
+            route('admin.salon.index'),
+        ], $enlaces);
+        $this->assertSame(['Mesas', 'Caja', 'Comandas', 'Salón y reservas'], array_map(
+            fn ($enlace) => trim($enlace->textContent),
+            iterator_to_array($xpath->query('//nav[@id="sidebar-nav"]//a[@href]'))
+        ));
+        $pagina->assertDontSee('data-tooltip="Ver sitio"', false)->assertSee('Cerrar sesión');
+    }
+
     public function test_mesero_libera_mesa_limpia_pero_no_edita_plano(): void
     {
         $u = $this->usuario('mesero');
