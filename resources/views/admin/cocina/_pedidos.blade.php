@@ -39,6 +39,7 @@
                                         hace {{ $item->created_at->diffForHumans(null, true) }}
                                     </p>
                                 </div>
+                                @if($puedeModificar)
                                 <form action="{{ route('admin.cocina.avanzar', $item) }}" method="POST" class="flex-shrink-0">
                                     @csrf @method('PUT')
                                     <input type="hidden" name="estado_actual" value="{{ $item->estado }}">
@@ -50,6 +51,7 @@
                                         @endif
                                     </button>
                                 </form>
+                                @endif
                             </div>
                         @endforeach
                     </div>

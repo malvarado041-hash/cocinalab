@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * KDS: pantalla de cocina con los platillos pendientes y en preparación,
- * agrupados por cuenta. Cocina, capitán, admin y sistemas.
+ * agrupados por cuenta. El capitán consulta; cocina, admin y sistemas operan.
  */
 class CocinaController extends Controller
 {
@@ -24,6 +24,11 @@ class CocinaController extends Controller
         if (! $u->isPrivileged() && ! $u->hasRole('cocinero') && ! $u->hasRole('capitan')) {
             abort(403, 'No tienes permisos para la pantalla de cocina.');
         }
+    }
+
+    private function puedeModificar(): bool
+    {
+        return Auth::user()->isPrivileged() || Auth::user()->hasRole('cocinero');
     }
 
     public function index(Request $request)
@@ -41,14 +46,16 @@ class CocinaController extends Controller
             ->get()
             ->groupBy('comanda_id');
 
-        if($request->boolean('fragmento')) return response()->json(['html'=>view('admin.cocina._pedidos',compact('items'))->render()]);
-        return view('admin.cocina.index', compact('items','estacion'));
+        $puedeModificar = $this->puedeModificar();
+
+        if($request->boolean('fragmento')) return response()->json(['html'=>view('admin.cocina._pedidos',compact('items', 'puedeModificar'))->render()]);
+        return view('admin.cocina.index', compact('items','estacion', 'puedeModificar'));
     }
 
     /** Avanza pendiente → en preparación → listo y recalcula la cuenta. */
     public function avanzar(Request $request, ComandaItem $item)
     {
-        $this->exigirCocina();
+        abort_unless($this->puedeModificar(), 403, 'Solo cocina, administración y sistemas pueden modificar los platillos.');
         $data = $request->validate(['estado_actual' => 'required|in:pendiente,en_preparacion']);
         DB::transaction(function () use ($item, $data) {
             $cuenta = Comanda::lockForUpdate()->findOrFail($item->comanda_id);

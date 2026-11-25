@@ -32,6 +32,26 @@ class OperacionTest extends TestCase
         return [$user, $p, $c, $i];
     }
 
+    public function test_capitan_consulta_cocina_y_sus_actualizaciones_sin_modificar_platillos(): void
+    {
+        [$cocinero, $producto, $cuenta, $item] = $this->escenario();
+        $capitan = $this->usuario('capitan');
+        $accion = route('admin.cocina.avanzar', $item);
+        $this->actingAs($capitan)->get(route('admin.cocina.index'))->assertOk()
+            ->assertSee('Pollo')->assertDontSee('action="'.$accion.'"', false);
+        $fragmento = $this->getJson(route('admin.cocina.index', ['fragmento' => 1, 'estacion' => $item->estacion]))->assertOk();
+        $this->assertStringContainsString('Pollo', $fragmento->json('html'));
+        $this->assertStringNotContainsString($accion, $fragmento->json('html'));
+        $this->put($accion, ['estado_actual' => 'en_preparacion'])->assertForbidden();
+        $this->assertSame('en_preparacion', $item->fresh()->estado);
+        $this->assertNull($item->fresh()->listo_at);
+        $this->assertEquals(2, $producto->fresh()->stock);
+        $this->assertDatabaseCount('eventos_operacion', 0);
+        $this->actingAs($cocinero)->get(route('admin.cocina.index'))->assertOk()->assertSee('action="'.$accion.'"', false);
+        $this->put($accion, ['estado_actual' => 'en_preparacion'])->assertRedirect();
+        $this->assertSame('listo', $item->fresh()->estado);
+    }
+
     public function test_listo_descuenta_una_sola_vez(): void
     {
         [$u,$p,$c,$i] = $this->escenario();
