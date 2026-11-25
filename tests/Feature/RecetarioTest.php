@@ -53,4 +53,22 @@ class RecetarioTest extends TestCase
         $this->get(route('admin.menu.fichas', ['q' => 'Receta publicada', 'page' => 2]))->assertOk()
             ->assertViewHas('recetas', fn ($lista) => $lista->count() === 1 && $lista->first()->Nombre === 'Receta publicada 1');
     }
+    public function test_recetario_muestra_toda_la_galeria_y_la_imagen_anterior_sin_aviso_demo(): void
+    {
+        \App\Models\Ajuste::updateOrCreate(['clave' => 'demo_activo'], ['valor' => '1']);
+        $cocinero = User::factory()->create(['role' => 'cocinero', 'status' => 'activo']);
+        $galeria = Receta::create(['Nombre' => 'Receta con galería']);
+        $galeria->imagenes()->create(['path' => 'recetas/segunda.jpg', 'orden' => 1]);
+        $galeria->imagenes()->create(['path' => 'recetas/primera.jpg', 'orden' => 0]);
+        Receta::create(['Nombre' => 'Receta con foto anterior', 'Imagenes' => 'img/foto-anterior.jpg']);
+        Receta::create(['Nombre' => 'Receta sin imagen']);
+        $this->actingAs($cocinero)->get(route('admin.menu.fichas'))->assertOk()
+            ->assertSee('src="'.asset('storage/recetas/primera.jpg').'"', false)
+            ->assertSee('src="'.asset('storage/recetas/segunda.jpg').'"', false)
+            ->assertSeeInOrder(['Ver imagen 1 de Receta con galería', 'storage/recetas/primera.jpg', 'Ver imagen 2 de Receta con galería', 'storage/recetas/segunda.jpg'])
+            ->assertSee('src="'.asset('img/foto-anterior.jpg').'"', false)
+            ->assertSee('Receta sin imagen')->assertDontSee('src="'.asset('img/01.jpg').'"', false)
+            ->assertDontSee('ENTORNO DEMO')->assertDontSee('Datos ficticios de prueba');
+    }
+
 }

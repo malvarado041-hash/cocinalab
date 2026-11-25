@@ -14,8 +14,18 @@
 <div class="module-grid">
     @forelse($recetas as $r)
         <article class="module-card">
-            @if($r->imagenes->isNotEmpty() || filled($r->Imagenes))
-                <img src="{{ $r->portada }}" alt="{{ $r->Nombre }}" loading="lazy" style="width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:12px">
+            @if($r->imagenes->isNotEmpty())
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:12px">
+                    @foreach($r->imagenes as $imagen)
+                        <a href="{{ $imagen->url }}" target="_blank" rel="noopener noreferrer" aria-label="Ver imagen {{ $loop->iteration }} de {{ $r->Nombre }}">
+                            <img src="{{ $imagen->url }}" alt="{{ $r->Nombre }} · Imagen {{ $loop->iteration }}" loading="lazy" style="width:100%;height:200px;object-fit:contain;border-radius:12px">
+                        </a>
+                    @endforeach
+                </div>
+            @elseif(filled($r->Imagenes))
+                <a href="{{ $r->portada }}" target="_blank" rel="noopener noreferrer" aria-label="Ver imagen de {{ $r->Nombre }}">
+                    <img src="{{ $r->portada }}" alt="{{ $r->Nombre }}" loading="lazy" style="width:100%;height:200px;object-fit:contain;border-radius:12px;margin-bottom:12px">
+                </a>
             @endif
             <h3>{{ $r->Nombre }}</h3>
             <p>{{ $r->TipoC }} · Estación: {{ $r->estacion }} · Porciones: {{ $r->porciones }}</p>
